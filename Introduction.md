@@ -1,0 +1,82 @@
+[Cesil](https://github.com/kevin-montrose/Cesil) is a modern .NET library for reading and writing [Delimiter-Separated Values](https://en.wikipedia.org/wiki/Delimiter-separated_values) (DSVs), the most common of which is [Comma-Separated Values](https://en.wikipedia.org/wiki/Comma-separated_values) (CSVs).
+
+# Quick Start
+
+ 1. Install the latest Cesil off of [Nuget](https://www.nuget.org/packages/Cesil/).
+ 2. Add `using Cesil;` to your C# file
+ 3. Create a configuration (with default Options) with either `Configuration.For<TYourType>()` or `Configuration.ForDynamic()`, as appropriate for your use case
+ 4. Create a reader or writer using one of the `CreateReader`, `CreateAsyncReader`, `CreateWriter`, or `CreateAsyncWriter` methods on the configuration.
+    * Each of these methods has a number of overloads, supporting using `TextReaders`, `Pipes`, and so on.
+ 5. Use the methods on the `IReader`, `IAsyncReader`, `IWriter`, or `IAsyncWriter` interface to read or write your data.
+
+## Example: Reading Synchronously
+
+TODO
+
+## Example: Reading Asynchronously
+
+TODO
+
+## Example: Writing Synchronously
+
+TODO
+
+## Example: Writing Asynchronously
+
+TODO
+
+# Customization
+
+By default when dealing with concrete types, Cesil will use `Options.Default` which assumes:
+
+ - You're working with CSVs
+   * The value delimiter is a `,`
+ - Rows end in `\r\n`
+ - Cells can be escaped with `"`
+ - Within a cell, `"` can be escaped with another `"`
+ - Headers are optional, and thus automatically detected, when reading
+ - Headers are always written
+ - Types are (de)serialized in keeping with "normal" .NET conventions
+   * This is covered in more detail in [the Default Type Describer](TODO)
+ - The final row is NOT ended with a new line, when writing
+ - Allocations come out of [`MemoryPool<char>.Shared`](TODO)
+ - Comments are not supported
+ - Write buffering is enabled, but no size hint is given
+ - Read buffering (which is always enabled) is not given a size hint
+ - Dynamically read rows are disposed when the IReader or IAsyncReader that last returned them is disposed
+ - Whitespace is preserved
+
+When dealing with `dynamic` (ie. using configurations obtained via [`Configuration.ForDynamic`](TODO)), Cesil will us `Options.DynamicDefault` which is identical to `Options.Default` _except_ that headers are not optional when reading, and are assumed to be present.
+
+Every method on `Configuration` accepts an optional `Options`, which will be used instead of the defaults documented above if set.  Custom `Options` can be built with an `OptionsBuilder`.  `Options` are immutable, thread-safe, and can be safely used by many readers or writers at the same time.
+
+# Type Describers
+
+Cesil's default Options will use `TypeDescribers.Default`, as noted above.  This `ITypeDesciber` is a shared instance of [`DefaultTypeDescriber`](TODO) which implements "normal" .NET conventions around (de)serializing.
+
+You can read more about what Cesil considers ["normal" here](TODO), but in brief:
+
+ - Requires any constructed types have a parameter-less constructor
+ - Public properties are (de)serialized, provided they have public setters (for reading) and getters (for writing), and their type is a [built-in Cesil can read/write](TODO)
+ - Any properties or fields with [`DataMemberAttribute`](TODO) are (de)serialized, subject to the same setter/getter and type rules as above
+ - Name, Order, and IsRequired on [`DataMemberAtribute`](TODO) are respected
+ - Any properties or fields with [`IgnoreDataMemberAttribute`](TODO) are ignored
+ - `ShouldSerializeXXX()` and `ResetXXX()` methods are discovered and used for (de)serialized properties
+
+The above behavior applies to concrete types, when (de)serializing in a dynamic context Cesil falls back to that behavior for types that don't participate in the Dynamic Language Runtime.  For more details on dynamic behaviors, [read here](TODO).
+
+`DefaultTypeDescriber` is extensible, with a [number of virtual methods documented here](TODO).  Cesil actually works in terms of the [`ITypeDescriber` interface](TODO), which allows for behaviors that are completely unrelated to the "normal" .NET way.
+
+# Performance
+
+TODO
+
+# Contributing
+
+Cesil is open source, under the [TODO](TODO) license.  It uses the latest C# (8.0 at time of writing) and the latest .NET Core runtime (3.0 at time of writing), and being relatively cutting edge is the point.
+
+Further reading
+
+ - [Style rules](TODO)
+ - [Testing and coverage](TODO)
+ - [Opinionated things](TODO)
