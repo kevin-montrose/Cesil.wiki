@@ -1,0 +1,102 @@
+Cesil _mostly_ follows Microsoft's published [framework design guidelines](https://docs.microsoft.com/en-us/dotnet/standard/design-guidelines/).
+
+However, Cesil follows a few additional rules and modifies or discards some others.  This page documents and justifies them.
+
+# Additional Guidelines
+
+These are further restrictions on top of Microsoft's guidelines.
+
+## Prefer a file per code unit (class, struct, interface, etc.), _except_ for delegates
+
+Discourages extermely large files, and imposes consistency in structure.  It is acceptable to split a code unit into multiple files if needed.
+
+## Use the builder pattern (templated on Immutable collections) rather than a mutable class
+
+For thread safety, all instances actually used during reading and writing need to be immutable.  Explicitly delimiting between "making a thing" and "the thing" facilitates this.
+
+`PublicInterfaceTests.Builders()` checks that builders expose the expected interface.
+
+## Immutable types should implement [`IEquatable<T>`](TODO) and the `==` and `!=` operators
+
+Immutable types conceptually have value semantics - implementing these methods allows users (and Cesil's own code) to benefit from those
+value semantics.
+
+## Use [`HashCode`](TODO) rather than a custom `GetHashCode()` implementation
+
+Implementing `GetHashCode()` correctly is non-trivial, the built in class should be preferred.
+
+## Use [`Throw`](TODO) members instead of throwing exceptions directly
+
+Exceptions should be rare, and occur in cases where performance isn't a concern.  Additionally, `throw` can prevent some JIT optimizations from being made.
+
+By using the `Throw` helper, we shrink some methods and enable some optimizations at the cost of imperceptibly slowing down exceptional passes.
+
+## Do not expose primitive types in public interfaces
+
+[Primitive types](TODO) (int, bool, byte, etc.) moves the burden of correct interpretation and use onto the user, when a fair amount can be enforced by the type system.
+
+For example, rather than taking or returning `ints` using a [`ColumnIdentifier`](TODO) helps a user correctly interpret and use Cesil.
+
+Exceptions can be made for `IsXXX` properties returning bool, or creating helper types (provided appropriate checks are in place).  Apply the [`IntentionallyExposedPrimitiveAttribute`](TODO) to suppress checks in `PublicInterfaceTests`.
+
+## Do not expose arrays in public interfaces
+
+Arrays are mutable, which means correctly exposing arrays imposes protective copies.
+
+Use `IEnumerable<T>`, `(ReadOnly)Span<T>`, `(ReadOnly)Memory<T>`, or `ReadOnlySequence<T>` as appropriate.
+
+## Do not expose nullable references in public interfaces
+
+With [C# 8's introduction of nullable reference types](TODO) we can now distinguish between references that can and cannot be null.
+
+Null introduces lots of potential errors, and (for users who have enabled nullable reference checking) imposes the burden of null checks on the user.  Accoridingly, if at all possible reference types exposed by Cesil should be non-nullable.
+
+For exceptions where a reference type truly is nullable (like passing back context objects, which are optional and thus `object?`), apply the [`NullableExposedAttribute`](TODO) attribute.
+
+## Check non-nullable reference types for null at interface boundaries
+
+Despite [C# 8's introduction of nullable reference types](TODO), users who have not enabled nullable reference checking can still pass `null` in places Cesil has documented that is illegal.
+
+All public methods taking non-nullable reference type parameters must assert that the type is truly non-null as soon as reasonably possible.
+
+Use [`Utils.CheckArgumentNull<T>(T, string)`](TODO) to implement these checks.
+
+## Parameter names must be whitelisted
+
+As of [C# 4? introduction of named parameters](TODO), parameter names are now part of a library's public interface.  To prevent a proliferation of parameter names, all Cesil's paramters are white listed in `PublicInterfaceTests.ParameterNamesApproved()`.
+
+If it makes sense, use an already whitelisted name for any new parameters.
+
+## Helpful ToString() overrides for public types
+
+To aid in debugging, all public types or types implemented public interfaces must have a helpful ToString() override.
+
+This override must _begin_ with the type name.  This is checked in `PublicInterfaceTests.HelpfulToString`
+
+# Changed Guidelines
+
+These are changes to Microsoft's guidelines.
+
+Some guidelines were laid down two decards ago, and don't make a ton of sense if you're starting from scratch.  Others don't make much sense in the context of Cesil, and some I just personally disagree with (and, to be clear, I could be wrong).
+
+## Prefer to seal public classes in
+
+Inheritence as an extension point requires really careful planing, and the use cases that made more sense in the past can now be handled with extension methods or generics.
+
+In the rare cases where a class has many logical extension points, and subclassing thus makes sense, apply `IntentionallyExtensibleAttribute`.
+
+As an example, there is a single case of this in Cesil currently, and that's [`DefaultTypeDescriber`](TODO) - which implements "normal" .NET (de)serialization rules.  These rules are complicated, and have about a dozen decision making points that a user might want to augment.
+
+Internally, unsealed classes and inheritence are fine as implementation details.
+
+## No 0 value for non-Flags public enums
+
+`default` and value types can sneak `0` values into unexpected places, so Cesil make a distinction between initialized and defaulted enumeration values.  This ony works if there is no `0` value for public enums.
+
+## Prefer `byte` sized enums
+
+.NET is finding itself placed in more places where minimizing allocations and maximizing performance are paramount.  While it is certainly _unusual_ to create large allocations of Cesil's enums, either directly or indirectly, we cannot prohibit.
+
+Therefore, if possible, prefer to add `: byte` to `enum` declartions.
+
+Do _not_ do this for a public enum if it is reasonable to expect that 7 or more variants will be needed in the future, resizing a public enum is a breaking change.

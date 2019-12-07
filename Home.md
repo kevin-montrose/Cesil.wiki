@@ -73,10 +73,10 @@ TODO
 
 # Contributing
 
-Cesil is open source, under the [TODO](TODO) license.  It uses the latest C# (8.0 at time of writing) and the latest .NET Core runtime (3.0 at time of writing), and being relatively cutting edge is the point.
+Cesil is open source, under the [MIT](https://github.com/kevin-montrose/Cesil/blob/master/LICENSE) license.  It uses the latest C# (8.0 at time of writing) and the latest .NET Core runtime (3.0 at time of writing), and being relatively cutting edge is the point.
 
 Further reading
 
  - [Style rules](TODO)
  - [Testing and coverage](TODO)
- - [Opinionated things](TODO)
+ - [[Opinionated things|Opinions]]
