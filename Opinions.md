@@ -79,7 +79,7 @@ These are changes to Microsoft's guidelines.
 
 Some guidelines were laid down two decards ago, and don't make a ton of sense if you're starting from scratch.  Others don't make much sense in the context of Cesil, and some I just personally disagree with (and, to be clear, I could be wrong).
 
-## Prefer to seal public classes in
+## Prefer to seal public classes
 
 Inheritence as an extension point requires really careful planing, and the use cases that made more sense in the past can now be handled with extension methods or generics.
 
