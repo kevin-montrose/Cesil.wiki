@@ -1,3 +1,10 @@
+# Cesil
+
+.. contents::
+   :local:
+
+# Introduction
+
 [Cesil](https://github.com/kevin-montrose/Cesil) is a modern .NET library for reading and writing [Delimiter-Separated Values](https://en.wikipedia.org/wiki/Delimiter-separated_values) (DSVs), the most common of which is [Comma-Separated Values](https://en.wikipedia.org/wiki/Comma-separated_values) (CSVs).
 
 # Quick Start

@@ -1,3 +1,10 @@
+# Opinions
+
+.. contents::
+   :local:
+
+# Introduction
+
 Cesil _mostly_ follows Microsoft's published [framework design guidelines](https://docs.microsoft.com/en-us/dotnet/standard/design-guidelines/).
 
 However, Cesil follows a few additional rules and modifies or discards some others.  This page documents and justifies them.
