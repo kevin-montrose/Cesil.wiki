@@ -1,7 +1,24 @@
 # Opinions
 
-.. contents::
-   :local:
+ - [Introduction](#introduction)
+ - [Additional Guidelines](#additional-guidelines)
+   - [Prefer a file per code unit (class, struct, interface, etc.), _except_ for delegates](#file)
+   - [Use the builder pattern (templated on Immutable collections) rather than a mutable class](#builder)
+   - [Immutable types should implement `IEquatable<T>` and the `==` and `!=` operators](#equatable)
+   - [Use `HashCode` rather than a custom `GetHashCode()` implementation](#hashcode)
+   - [Use `Throw` members instead of throwing exceptions directly](#throw)
+   - [Do not expose primitive types in public interfaces](#primitives)
+   - [Do not expose arrays in public interfaces](#arrays)
+   - [Do not expose nullable references in public interfaces](#nullable)
+   - [Check non-nullable reference types for null at interface boundaries](#null-checks)
+   - [Parameter names must be whitelisted](#parameters)
+   - [Helpful ToString() overrides for public types](#tostring)
+ - [Changed Guidelines](#changed-guidelines)
+   - [Prefer to seal public classes](#seal)
+   - [No 0 value for non-Flags public enums](#zero-enums)
+   - [Prefer `byte` sized enums](#byte-sized)
+
+<a name="introduction" />
 
 # Introduction
 
@@ -9,13 +26,19 @@ Cesil _mostly_ follows Microsoft's published [framework design guidelines](https
 
 However, Cesil follows a few additional rules and modifies or discards some others.  This page documents and justifies them.
 
+<a name="additional-guidelines" />
+
 # Additional Guidelines
 
 These are further restrictions on top of Microsoft's guidelines.
 
+<a name="file" />
+
 ## Prefer a file per code unit (class, struct, interface, etc.), _except_ for delegates
 
 Discourages extermely large files, and imposes consistency in structure.  It is acceptable to split a code unit into multiple files if needed.
+
+<a name="builder" />
 
 ## Use the builder pattern (templated on Immutable collections) rather than a mutable class
 
@@ -23,20 +46,28 @@ For thread safety, all instances actually used during reading and writing need t
 
 `PublicInterfaceTests.Builders()` checks that builders expose the expected interface.
 
+<a name="equatable" />
+
 ## Immutable types should implement [`IEquatable<T>`](TODO) and the `==` and `!=` operators
 
 Immutable types conceptually have value semantics - implementing these methods allows users (and Cesil's own code) to benefit from those
 value semantics.
 
+<a name="hashcode" />
+
 ## Use [`HashCode`](TODO) rather than a custom `GetHashCode()` implementation
 
 Implementing `GetHashCode()` correctly is non-trivial, the built in class should be preferred.
+
+<a name="throw" />
 
 ## Use [`Throw`](TODO) members instead of throwing exceptions directly
 
 Exceptions should be rare, and occur in cases where performance isn't a concern.  Additionally, `throw` can prevent some JIT optimizations from being made.
 
 By using the `Throw` helper, we shrink some methods and enable some optimizations at the cost of imperceptibly slowing down exceptional passes.
+
+<a name="primitives" />
 
 ## Do not expose primitive types in public interfaces
 
@@ -46,11 +77,15 @@ For example, rather than taking or returning `ints` using a [`ColumnIdentifier`]
 
 Exceptions can be made for `IsXXX` properties returning bool, or creating helper types (provided appropriate checks are in place).  Apply the [`IntentionallyExposedPrimitiveAttribute`](TODO) to suppress checks in `PublicInterfaceTests`.
 
+<a name="arrays" />
+
 ## Do not expose arrays in public interfaces
 
 Arrays are mutable, which means correctly exposing arrays imposes protective copies.
 
 Use `IEnumerable<T>`, `(ReadOnly)Span<T>`, `(ReadOnly)Memory<T>`, or `ReadOnlySequence<T>` as appropriate.
+
+<a name="nullable" />
 
 ## Do not expose nullable references in public interfaces
 
@@ -60,6 +95,8 @@ Null introduces lots of potential errors, and (for users who have enabled nullab
 
 For exceptions where a reference type truly is nullable (like passing back context objects, which are optional and thus `object?`), apply the [`NullableExposedAttribute`](TODO) attribute.
 
+<a name="null-checks" />
+
 ## Check non-nullable reference types for null at interface boundaries
 
 Despite [C# 8's introduction of nullable reference types](TODO), users who have not enabled nullable reference checking can still pass `null` in places Cesil has documented that is illegal.
@@ -68,11 +105,15 @@ All public methods taking non-nullable reference type parameters must assert tha
 
 Use [`Utils.CheckArgumentNull<T>(T, string)`](TODO) to implement these checks.
 
+<a name="parameters" />
+
 ## Parameter names must be whitelisted
 
 As of [C# 4? introduction of named parameters](TODO), parameter names are now part of a library's public interface.  To prevent a proliferation of parameter names, all Cesil's paramters are white listed in `PublicInterfaceTests.ParameterNamesApproved()`.
 
 If it makes sense, use an already whitelisted name for any new parameters.
+
+<a name="tostring" />
 
 ## Helpful ToString() overrides for public types
 
@@ -80,11 +121,15 @@ To aid in debugging, all public types or types implemented public interfaces mus
 
 This override must _begin_ with the type name.  This is checked in `PublicInterfaceTests.HelpfulToString`
 
+<a name="changed-guidelines" />
+
 # Changed Guidelines
 
 These are changes to Microsoft's guidelines.
 
 Some guidelines were laid down two decards ago, and don't make a ton of sense if you're starting from scratch.  Others don't make much sense in the context of Cesil, and some I just personally disagree with (and, to be clear, I could be wrong).
+
+<a name="seal" />
 
 ## Prefer to seal public classes
 
@@ -96,9 +141,13 @@ As an example, there is a single case of this in Cesil currently, and that's [`D
 
 Internally, unsealed classes and inheritence are fine as implementation details.
 
+<a name="zero-enums" />
+
 ## No 0 value for non-Flags public enums
 
 `default` and value types can sneak `0` values into unexpected places, so Cesil make a distinction between initialized and defaulted enumeration values.  This ony works if there is no `0` value for public enums.
+
+<a name="byte-sized" />
 
 ## Prefer `byte` sized enums
 
