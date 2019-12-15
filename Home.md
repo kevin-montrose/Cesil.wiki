@@ -1,11 +1,23 @@
 # Cesil
 
-.. contents::
-   :local:
+ - [Introduction](#introduction)
+ - [Quick Start](#quick-start)
+   - [Example: Reading Synchronously](#reading-sync)
+   - [Example: Reading Asynchronously](#reading-async)
+   - [Example: Writing Synchronously](#writing-sync)
+   - [Example: Writing Asynchronously](#writing-async)
+ - [Customization](#customization)
+ - [Type Describers](#type-describers)
+ - [Performance](#performance)
+ - [Contributing](#contributing)
+
+<a name="introduction" />
 
 # Introduction
 
 [Cesil](https://github.com/kevin-montrose/Cesil) is a modern .NET library for reading and writing [Delimiter-Separated Values](https://en.wikipedia.org/wiki/Delimiter-separated_values) (DSVs), the most common of which is [Comma-Separated Values](https://en.wikipedia.org/wiki/Comma-separated_values) (CSVs).
+
+<a name="quick-start" />
 
 # Quick Start
 
@@ -16,21 +28,31 @@
     * Each of these methods has a number of overloads, supporting using `TextReaders`, `Pipes`, and so on.
  5. Use the methods on the `IReader`, `IAsyncReader`, `IWriter`, or `IAsyncWriter` interface to read or write your data.
 
+<a name="reading-sync" />
+
 ## Example: Reading Synchronously
 
 TODO
+
+<a name="reading-async" />
 
 ## Example: Reading Asynchronously
 
 TODO
 
+<a name="writing-sync" />
+
 ## Example: Writing Synchronously
 
 TODO
 
+<a name="writing-async" />
+
 ## Example: Writing Asynchronously
 
 TODO
+
+<a name="customization" />
 
 # Customization
 
@@ -57,6 +79,8 @@ When dealing with `dynamic` (ie. using configurations obtained via [`Configurati
 
 Every method on `Configuration` accepts an optional `Options`, which will be used instead of the defaults documented above if set.  Custom `Options` can be built with an `OptionsBuilder`.  `Options` are immutable, thread-safe, and can be safely used by many readers or writers at the same time.
 
+<a name="type-describers" />
+
 # Type Describers
 
 Cesil's default Options will use `TypeDescribers.Default`, as noted above.  This `ITypeDesciber` is a shared instance of [`DefaultTypeDescriber`](TODO) which implements "normal" .NET conventions around (de)serializing.
@@ -74,9 +98,13 @@ The above behavior applies to concrete types, when (de)serializing in a dynamic 
 
 `DefaultTypeDescriber` is extensible, with a [number of virtual methods documented here](TODO).  Cesil actually works in terms of the [`ITypeDescriber` interface](TODO), which allows for behaviors that are completely unrelated to the "normal" .NET way.
 
+<a name="performance" />
+
 # Performance
 
 TODO
+
+<a name="contributing" />
 
 # Contributing
 
