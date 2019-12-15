@@ -56,7 +56,7 @@ TODO
 
 # Customization
 
-By default when dealing with concrete types, Cesil will use `Options.Default` which assumes:
+By default when dealing with concrete types, Cesil will use [`Options.Default`](TODO) which assumes:
 
  - You're working with CSVs
    * The value delimiter is a `,`
@@ -66,7 +66,7 @@ By default when dealing with concrete types, Cesil will use `Options.Default` wh
  - Headers are optional, and thus automatically detected, when reading
  - Headers are always written
  - Types are (de)serialized in keeping with "normal" .NET conventions
-   * This is covered in more detail in [the Default Type Describer](TODO)
+   * This is covered in more detail in [[the Default Type Describer|Default Type Describer]]
  - The final row is NOT ended with a new line, when writing
  - Allocations come out of [`MemoryPool<char>.Shared`](TODO)
  - Comments are not supported
@@ -77,13 +77,13 @@ By default when dealing with concrete types, Cesil will use `Options.Default` wh
 
 When dealing with `dynamic` (ie. using configurations obtained via [`Configuration.ForDynamic`](TODO)), Cesil will us `Options.DynamicDefault` which is identical to `Options.Default` _except_ that headers are not optional when reading, and are assumed to be present.
 
-Every method on `Configuration` accepts an optional `Options`, which will be used instead of the defaults documented above if set.  Custom `Options` can be built with an `OptionsBuilder`.  `Options` are immutable, thread-safe, and can be safely used by many readers or writers at the same time.
+Every method on `Configuration` accepts an optional [[`Options`|Options]], which will be used instead of the defaults documented above if set.  Custom [[`Options`|Options]] can be built with an [[`OptionsBuilder`|Options#building]]. [[`Options`|Options]] are immutable, thread-safe, and can be safely used by many readers or writers at the same time.
 
 <a name="type-describers" />
 
 # Type Describers
 
-Cesil's default Options will use `TypeDescribers.Default`, as noted above.  This `ITypeDesciber` is a shared instance of [`DefaultTypeDescriber`](TODO) which implements "normal" .NET conventions around (de)serializing.
+Cesil's default Options will use `TypeDescribers.Default`, as noted above.  This `ITypeDesciber` is a shared instance of [[`DefaultTypeDescriber`|Default Type Describer]] which implements "normal" .NET conventions around (de)serializing.
 
 You can read more about what Cesil considers ["normal" here](TODO), but in brief:
 
@@ -96,7 +96,7 @@ You can read more about what Cesil considers ["normal" here](TODO), but in brief
 
 The above behavior applies to concrete types, when (de)serializing in a dynamic context Cesil falls back to that behavior for types that don't participate in the Dynamic Language Runtime.  For more details on dynamic behaviors, [read here](TODO).
 
-`DefaultTypeDescriber` is extensible, with a [number of virtual methods documented here](TODO).  Cesil actually works in terms of the [`ITypeDescriber` interface](TODO), which allows for behaviors that are completely unrelated to the "normal" .NET way.
+`DefaultTypeDescriber` is extensible, with a [[number of virtual methods documented here|Default Type Describer]].  Cesil actually works in terms of the [`ITypeDescriber` interface](TODO), which allows for behaviors that are completely unrelated to the "normal" .NET way.
 
 <a name="performance" />
 
