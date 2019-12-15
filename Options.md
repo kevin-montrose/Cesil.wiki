@@ -116,7 +116,7 @@ Which [`ITypeDescriber`](TODO) to use to control what is read or written for a g
 
 [`ITypeDescriber`](TODO) allows for extensive customization, [read more about it here](TODO).
 
-[[`DefaultTypeDescriber`|Default Type Describer]] implements "normal" .NET behavior, and should accomidate most needs.
+[[DefaultTypeDescriber|Default Type Describer]] implements "normal" .NET behavior, and should accomidate most needs.
 
 This option is required.
 

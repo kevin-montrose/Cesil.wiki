@@ -77,13 +77,13 @@ By default when dealing with concrete types, Cesil will use [`Options.Default`](
 
 When dealing with `dynamic` (ie. using configurations obtained via [`Configuration.ForDynamic`](TODO)), Cesil will us `Options.DynamicDefault` which is identical to `Options.Default` _except_ that headers are not optional when reading, and are assumed to be present.
 
-Every method on `Configuration` accepts an optional [[`Options`|Options]], which will be used instead of the defaults documented above if set.  Custom [[`Options`|Options]] can be built with an [[`OptionsBuilder`|Options#building]]. [[`Options`|Options]] are immutable, thread-safe, and can be safely used by many readers or writers at the same time.
+Every method on `Configuration` accepts an optional [[Options|Options]], which will be used instead of the defaults documented above if set.  Custom [[Options|Options]] can be built with an [[OptionsBuilder|Options#building]]. [[Options|Options]] are immutable, thread-safe, and can be safely used by many readers or writers at the same time.
 
 <a name="type-describers" />
 
 # Type Describers
 
-Cesil's default Options will use `TypeDescribers.Default`, as noted above.  This `ITypeDesciber` is a shared instance of [[`DefaultTypeDescriber`|Default Type Describer]] which implements "normal" .NET conventions around (de)serializing.
+Cesil's default Options will use `TypeDescribers.Default`, as noted above.  This `ITypeDesciber` is a shared instance of [[DefaultTypeDescriber|Default Type Describer]] which implements "normal" .NET conventions around (de)serializing.
 
 You can read more about what Cesil considers ["normal" here](TODO), but in brief:
 
