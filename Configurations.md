@@ -8,7 +8,7 @@
 
 # Introduction
 
-Cesil distinguishes between [[`Options`|Options]] and configurations:
+Cesil distinguishes between [[Options|Options]] and configurations:
 
  - A set of [[`Options`|Options]] described the format being read or written
  - A configuration binds a set of [[`Options`|Options]] to a type
