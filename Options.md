@@ -1,0 +1,250 @@
+# Options & Options Builder
+
+ - [Introduction](#introduction)
+ - [Available Options](#available-options)
+   - [Value Separator](#value-separator)
+   - [Row Ending](#row-ending)
+   - [Escaped Value Start And End](#escape-start-end)
+   - [Escaped Value Escape Character](#escape-character)
+   - [Read Header](#read-header)
+   - [Write Header](#write-header)
+   - [Type Describer](#type-describer)
+   - [Write Trailing Row Ending](#write-trailing)
+   - [Memory Pool](#memory-pool)
+   - [Write Buffer Size Hint](#write-buffer-hint)
+   - [Comment Character](#comment-char)
+   - [Read Buffer Size Hint](#read-buffer-hint)
+   - [Dynamic Row Disposal](#dynamic-disposal)
+   - [Whitespace Treatment](#whitespace)
+ - [Building Options](#building)
+   - [Creating An `OptionsBuilder`](#create-builder)
+   - [Setting Options](#setting-options)
+   - [Creating Options](#creating-options)
+ - [Thread Safety](#thread-safety)
+
+<a name="introduction" />
+
+# Introduction
+
+`Options` are immutable classes, instances of which describe how to read and write a specific [Delimiter-Separated Value](https://en.wikipedia.org/wiki/Delimiter-separated_values) (DSV) format.  As an immutable class, `Options` instances are thread safe and equatable.
+
+They are created using the [`OptionBuilder`](TODO) class.  `OptionsBuilders` are mutable, and therefore neither thread safe nor equatable.
+
+<a name="available-options" />
+
+# Available Options
+
+The available options are as follows
+
+<a name="value-separator" />
+
+## Value Separator
+
+The character used to separate different cells in a row.
+
+For comma separated values (CSV) this is `,`, while for tab separated values (TSV) this is `\t`.
+
+This option is required, and must not be the same as [`Escaped Value Start And End`](#escape-start-end) or [`Comment Character`](#comment-char)
+
+<a name="row-ending" />
+
+## Row Ending
+
+What character sequence ends a row, one of `RowEnding.CarriageReturn` (`\r`), `RowEnding.LineFeed` (`\n`), or `RowEnding.CarriageReturnLineFeed` (`\r\n`).
+
+Typically this value is `RowEnding.CarriageReturnLineFeed`.
+
+Cesil supports [automatically detecting the row ending](TODO) on a per `IReader<T>`/`IAsyncReader<T>` basis with `RowEnding.Detect`.
+
+This option is required.
+
+<a name="escape-start-end" />
+
+## Escaped Value Start And End
+
+If a cell has a value that needs escaping (typically because the value contains a special character, like the [row ending](#row-ending) or [value separator](#value-separator)), what character starts and ends an escaped value.
+
+For CSV this is typically `"`, so a value of `Hello, World` would be rendered as `"Hello, World"`.
+
+This option is not required, but if set it must not be the same as [`Value Separator`](#value-separator) or [`Comment Character`](#comment-char).
+
+If not set, attempting to write a value that requires escaping will throw an exception.
+
+<a name="escape-character">
+
+## Escaped Value Escape Character
+
+If a cell is escaped, but contains [Escaped Value Start And End](#escape-start-end), the character that is written before [Escaped Value Start And End](#escape-start-end) to escape it.
+
+For CSV this is typically also `"`, so a value of `Billy "Bob" Bobson` would be rendered as `"Billy ""Bob"" Bobson"`.
+
+This option is not required, but if set then [Escaped Value Start And End](#escape-start-end) must also be set.
+
+If not set, attempting to write a value that contains [Escaped Value Start And End](#escape-start-end) will throw an exception.
+
+<a name="read-header">
+
+## Read Header
+
+When reading, whether or not a header is expected to be present.
+
+If `ReadHeader.Never` and a header is present, will raise an exception.
+
+If `ReadHeader.Always` and a header is _not_ present, will raise an exception.
+
+If `ReadHeader.Detect` then Cesil will [automatically detect if a header is present](TODO).
+
+For `ReadHeader.Always` and `ReaderHeader.Detect` the order of columns in the header will influence the members set when reading, while with `ReadHeader.Never` whatever is returned by the configured [Type Describer](#type-describer) will be used unaltered.
+
+This option is required.
+
+<a name="write-header" />
+
+## Write Header
+
+Whether or not to write headers, either `WriteHeader.Always` or `WriteHeader.Never` respectively.
+
+The order of columns in a header is determined by the configured [Type Describer](#type-describer).
+
+This option is required.
+
+<a name="type-describer" />
+
+## Type Describer
+
+Which [`ITypeDescriber`](TODO) to use to control what is read or written for a given type or `dynamic` instance.
+
+[`ITypeDescriber`](TODO) allows for extensive customization, [read more about it here](TODO).
+
+[[`DefaultTypeDescriber`|Default Type Describer]] implements "normal" .NET behavior, and should accomidate most needs.
+
+This option is required.
+
+<a name="write-trailing" />
+
+## Write Trailing Row Ending
+
+Whether or not to end the last written row with a row ending, either `WriteTrailingRowEnding.Always` or `WriteTrailingRowEnding.Never` respectively.
+
+This option is required.
+
+<a name="memory-pool" />
+
+## Memory Pool
+
+The [`MemoryPool<char>`](TODO) Cesil will use during normal operations.
+
+While there are cases where Cesil still has to allocate "normally" (via `new` or similar), considerable effort is taken to avoid allocations.  For cases where temporary scratch space (including the buffers documented below) is needed, it is rented from the configured `MemoryPool<char>`.
+
+This option is required.
+
+<a name="write-buffer-hint" />
+
+## Write Buffer Size Hint
+
+Cesil can buffer writes before flushing to the underlying stream, pipe writer, buffer writer, etc.  This can result in increased performance, but requires some amount of memory be allocated per-writer.
+
+Setting the write buffer size hint to `0` will disable write buffering, setting it to `null` will make Cesil use a "reasonable" default value.
+
+This option is not required.
+
+<a name="comment-char" />
+
+## Comment Character
+
+Comments are a non-standard extension to CSV, and are present in some other DSV formats.
+
+Cesil supports whole line comments which are prefixed by a specific character, typically `#`.
+
+This option is not required, but if set it must not be the same as [`Value Separator`](#value-separator) or [Escaped Value Start And End](#escape-start-end).
+
+<a name="read-buffer-hint" />
+
+## Read Buffer Size Hint
+
+Cesil reads from the underlying stream, pipe reader, read only sequence, etc. into read buffers.
+
+This setting is used to influence the size of the read buffers.  If set to `0`, a reasonable default size is used instead.
+
+This option is not required.
+
+<a name="dynamic-disposal" />
+
+## Dynamic Row Disposal
+
+When reading `dynamic` rows, resources may be allocated to back those rows.  This option controls when those resources are released.
+
+For `DynamicRowDisposal.OnReaderDispose` all rows returned by an `IReader<dynamic>` or `IAsyncReader<dynamic>` are automatically disposed when the reader is disposed.
+
+For `DynamicRowDisposal.OnExplicitDispose` each row must be explicitly disposed with a call with `Dispose()`.
+
+This option is required.
+
+<a name="whitespace" />
+
+## Whitespace Treatment
+
+How to handle whitespace encountered while reading rows.  Whitespace is defined as any `char` for which 
+
+This can be divided into two categories:
+
+ - What do with whitespace "outside" of values
+ - What do with whitespace "inside" values
+   * Note that if a cell isn't escaped (ie. it's not wrapped in quote, for CSV) then there's no distinction between "inside" and "outside"
+
+When there's whitespace "outside" of values, it is possible that the data cannot be parsed without specifying a `WhitespaceTreatments`.  For example `hello,  "world"` is often considered malformed CSV as `"` should be the first character in an escaped cell.
+
+When there is whitespace inside of values, it is possible that converting from text to a more specific data type can fail.  For example, mapping the second cell in `foo,"   123"` to an `int` would fail under many circumstance because of the leading whitespace.  Specifying a custom [`Parser`](TODO) can handle this case, but Cesil can also do this automatically.
+
+Set whitespace treatment to some combination of `WhitespaceTreatments.TrimBeforeValues`, `WhitespaceTreatments.TrimAfterValues`, `WhitespaceTreatments.TrimLeadingInValues`, and `WhitespaceTreatments.TrimTrailingInValues` to handle cases like those.
+
+`WhitespaceTreatments.Preserve` is used to indicate that no special treatment of whitespace is desired.
+
+`WhitespaceTreatments.TrimInValues` trims both leading and trailing whitespace in values.  
+
+`WhitespaceTreatments.TrimBetweenValues` trims leading and trailing whitespace outside of values.
+
+`WhitespaceTreatments.Trim` trims leading and trailing whitespace both inside and outside of values.
+
+This option is not required, which results in the equivalent of `WhitespaceTreatments.Preserve`.
+
+<a name="building" />
+
+# Building Options
+
+[`OptionsBuilder`](TODO) follows the [builder pattern](TODO), and in particular is patterend after .NET's [Immutable Collections](TODO).
+
+<a name="create-builder" />
+
+## Creating An `OptionsBuilder`
+
+You can obtain an `OptionsBuilder` using one of these static methods:
+
+ - `OptionsBuilder.CreateBuilder()`
+   * Creates an empty `OptionsBuilder`, you will need to set all non-optional options
+ - `OptionsBuilder.CreateBuilder(Options)`
+   * Creates an `OptionsBuilder` that has copied it's options from the given `Options`
+ - `Options.CreateBuilder()`
+   * A convenience alias for `OptionsBuilder.CreateBuilder()`
+ - `Options.CreateBuilder(Options)`
+   * A convenience alias for `OptionsBuilder.CreateBuilder(Options)`
+
+<a name="setting-options" />
+
+## Setting Options
+
+Each public property on `Options` and `OptionsBuilder` has at least one corresponding `WithXXX(...)` method on `OptionsBuilder` which takes the new option value, and returns the now-modified `OptionsBuilder`.
+
+For example, to set the expected row ending to `\r` call `OptionsBuilder.WithRowEnding(RowEnding.CarriageReturn)`.
+
+<a name="creating-options" />
+
+## Creating Options
+
+Call `OptionsBuilder.ToOptions()` to create a new `Options` instance with the current values on the `OptionsBuilder`.
+
+After creating an `Options`, the `OptionsBuilder` can continue to be used - changes on the `OptionsBuilder` will not modify any previously created Options.
+
+# Thread Safety
+
+`Options` is immutable, while `OptionsBuilder` is mutable.  Accordingly, all members on `Options` are always thread safe and no members on `OptionsBuilder` are guaranteed to be safely access from multiple threads simultanously.
