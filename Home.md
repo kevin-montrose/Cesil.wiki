@@ -85,10 +85,10 @@ Every method on `Configuration` accepts an optional [[Options|Options]], which w
 
 Cesil's default Options will use `TypeDescribers.Default`, as noted above.  This `ITypeDesciber` is a shared instance of [[DefaultTypeDescriber|Default Type Describer]] which implements "normal" .NET conventions around (de)serializing.
 
-You can read more about what Cesil considers ["normal" here](TODO), but in brief:
+You can read more about what Cesil considers [["normal" here|Default Type Describer]], but in brief:
 
  - Requires any constructed types have a parameter-less constructor
- - Public properties are (de)serialized, provided they have public setters (for reading) and getters (for writing), and their type is a [built-in Cesil can read/write](TODO)
+ - Public properties are (de)serialized, provided they have public setters (for reading) and getters (for writing), and their type has a [[default formatter|Default Formatters]] and a [[default parser|Default Parsers]].
  - Any properties or fields with [`DataMemberAttribute`](TODO) are (de)serialized, subject to the same setter/getter and type rules as above
  - Name, Order, and IsRequired on [`DataMemberAtribute`](TODO) are respected
  - Any properties or fields with [`IgnoreDataMemberAttribute`](TODO) are ignored
