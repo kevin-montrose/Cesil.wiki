@@ -20,6 +20,8 @@
 
 Cesil has instances of [`Parser`](TODO) pre-made for most built-in .NET types.  These are used by the [[Default Type Describer|Default Type Describer]], and can be accessed separately with [`Parser.GetDefault(TypeInfo)`](TODO).
 
+Every type that has a default `Parser` also has a [[Default Formatter|Default Formatter]].
+
 <a name="supported" />
 
 # Supported Types
@@ -47,13 +49,13 @@ Cesil has instances of [`Parser`](TODO) pre-made for most built-in .NET types.  
  - [`Index`](TODO)
  - [`Range`](TODO)
 
-For value types, their [`Nullable`](TODO) equivalent is also supported
+For value types, their [`Nullable`](TODO) equivalent is also supported.
 
 <a name="additional" />
 
 # Additional Details
 
-For many of the supported types, there are additional decisions that must be made to specify how they're parsed unambiguously.
+For many of the built-in types, there are additional decisions that must be made to specify how they're parsed unambiguously.
 
 <a name="enums" />
 
