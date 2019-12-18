@@ -19,7 +19,7 @@
 
 Cesil has instances of [`Formatter`](TODO) pre-made for most built-in .NET types.  These are used by the [[Default Type Describer|Default Type Describer]], and can be accessed separately with [`Formatter.GetDefault(TypeInfo)`](TODO).
 
-Every type that has a default `Parser` also has a [[Default Formatter|Default Formatter]].
+Every type that has a default `Formatter` also has a [[Default Parsers|Default Parsers]].
 
 <a name="supported" />
 
