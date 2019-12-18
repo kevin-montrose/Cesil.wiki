@@ -9,7 +9,7 @@
    - [`TryReadWithReuse(ref TRow)`](#tryreadreuse)
    - [`TryReadWithComment()`](#tryreadcomment)
    - [`TryReadWithCommentReuse(ref TRow)`](#tryreadcommentreuse)
- - [Asynchronous Reading](#synchronous)
+ - [Asynchronous Reading](#asynchronous)
    - [`EnumerateAllAsync(CancellationToken)`](#enumerateallasync)
    - [`ReadAllAsync(CancellationToken)`](#readallasync)
    - [`ReadAllAsync(TCollection, CancellationToken)`](#readallcollectionasync)
