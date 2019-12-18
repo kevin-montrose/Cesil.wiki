@@ -46,7 +46,7 @@ If your consumption is entirely synchronous (ie. there's no other work your code
 
 ## `EnumerateAll()`
 
-This method returns an [`IEnumerable<TRow>`](TODO) which works lazily, each call to [`MoveNext()`](TODO) only consuming as much data as is needed to return the next row.
+This method returns an [`IEnumerable<TRow>`](TODO) which can be used to create a [`IEnumerator<T>`](TODO), each call to [`MoveNext()`](TODO) only consuming as much data as is needed to return the next row.  Enumerating multiple times is not supported.
 
 Typically, you will want to use this method with [`foreach`](TODO) or [LINQ](TODO) rather than consuming it directly.
 
@@ -110,7 +110,7 @@ This is the preferred interface for most development scenarios, especially those
 
 ## `EnumerableAllAsync(CancellationToken)`
 
-This method returns an [`IAsyncEnumerable<TRow>`](TODO), which works lazily.  Each call to [`MoveNextAsync()`](TODO) will return a new `ValueTask<bool>` which will not complete until the next row (or the end of data) is available.
+This method returns an [`IAsyncEnumerable<TRow>`](TODO) which can be used to create a [`IAsyncEnumerator<T>`](TODO), each call to [`MoveNextAsync()`](TODO) only consuming as much data as is needed to return the next row.  Enumerating multiple times is not supported.
 
 Typically, you will want to use this method with [`async foreach`](TODO) rather than consuming it directly.
 
