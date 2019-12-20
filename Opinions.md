@@ -46,6 +46,16 @@ For thread safety, all instances actually used during reading and writing need t
 
 `PublicInterfaceTests.Builders()` checks that builders expose the expected interface.
 
+<a name="configureawait" />
+
+## Always `ConfigureAwait(false)` before `await`
+
+Cesil is a library, and shouldn't care about the context any of its continuations and thus shouldn't capture [`SynchronizationContext`](TODO).  To do this, all `await` operations must be run against a [`Task`](TODO) or [`ValueTask`](TODO) that has had `ConfigureAwait(false)` called on it.
+
+The only exception to this is if a consumer provided callback is invoked after an `await`.  In this case, a consumer would reasonably expect the callback to happen in the same context where it was provided.  There are currently no such exceptions in Cesil.
+
+Rather than doing this directly, Cesil has [`AwaitHelper.ConfigureCancellableAwait(...)`](TODO) which does this while enabling better testing for cancellation purposes as well.
+
 <a name="equatable" />
 
 ## Immutable types should implement [`IEquatable<T>`](TODO) and the `==` and `!=` operators

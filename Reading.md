@@ -40,7 +40,7 @@ These methods all block if data is not available, and the underlying data stream
 
 If you know the underlying data stream will always return data and immediately complete (such as reading from a [`MemoryStream`](TODO) that has already been completely populated), this is the more efficient interface to use.
 
-If your consumption is entirely synchronous (ie. there's no other work your code could yield its thread to), then use the interface to avoid the inefficency of [sync-over-async](https://devblogs.microsoft.com/pfxteam/should-i-expose-synchronous-wrappers-for-asynchronous-methods/).
+If your use case is entirely synchronous (ie. there's no other work your code could yield its thread to, you're calling [`ValueTask.Result`](TODO), etc.), then use the interface to avoid the inefficency of [sync-over-async](https://devblogs.microsoft.com/pfxteam/should-i-expose-synchronous-wrappers-for-asynchronous-methods/).
 
 <a name="enumerateall" />
 
