@@ -1,7 +1,7 @@
 # Default Parsers
 
  - [Introduction](#introduction)
- - [Supported](#supported)
+ - [Supported Types](#supported)
  - [Additional Details](#additional)
    - [Enums](#enums)
    - [`[Flags]` Enums](#flags)
@@ -20,7 +20,7 @@
 
 Cesil has instances of [`Parser`](TODO) pre-made for most built-in .NET types.  These are used by the [[Default Type Describer|Default Type Describer]], and can be accessed separately with [`Parser.GetDefault(TypeInfo)`](TODO).
 
-Every type that has a default `Parser` also has a [[Default Formatter|Default Formatter]].
+Every type that has a default `Parser` also has a [[Default Formatter|Default Formatters]].
 
 <a name="supported" />
 

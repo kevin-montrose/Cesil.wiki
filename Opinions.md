@@ -4,6 +4,7 @@
  - [Additional Guidelines](#additional-guidelines)
    - [Prefer a file per code unit (class, struct, interface, etc.), _except_ for delegates](#file)
    - [Use the builder pattern (templated on Immutable collections) rather than a mutable class](#builder)
+   - [Always `ConfigureAwait(false)` before `await`](#configureawait)
    - [Immutable types should implement `IEquatable<T>` and the `==` and `!=` operators](#equatable)
    - [Use `HashCode` rather than a custom `GetHashCode()` implementation](#hashcode)
    - [Use `Throw` members instead of throwing exceptions directly](#throw)

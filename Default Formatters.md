@@ -1,7 +1,7 @@
 # Default Formatters
 
  - [Introduction](#introduction)
- - [Supported](#supported)
+ - [Supported Types](#supported)
  - [Additional Details](#additional)
    - [Integer Types](#integer)
    - [`float`](#float)

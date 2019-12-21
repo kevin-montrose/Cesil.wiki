@@ -35,7 +35,7 @@
 
 An instance of [`DefaultTypeDescriber`](TODO) is used by Cesil's default [`Options`](TODO) to enumerate members, create type instances, perform dynamic conversions, and otherwise describe types during read and write operations.
 
-The `DefaultTypeDescriber` tries to do "what's expected" for a .NET (de)serializer, and will often fit your needs.  It has numerous extension points for when the default behavior is almost, but not quite, what is needed.  For radically different needs, Cesil also provides the [`ManualTypeDescriber`](TODO) and [`SurrogateTypeDescriber`](TODO) classes, and the option of directly implementating of [`ITypeDescriber`](TODO).
+The `DefaultTypeDescriber` tries to do "what's expected" for a .NET (de)serializer, and will often fit your needs.  It has numerous extension points for when the default behavior is almost, but not quite, what is needed.  For radically different needs, Cesil also provides the [`ManualTypeDescriber`](TODO) and [`SurrogateTypeDescriber`](TODO) classes, and the option of directly implementating [`ITypeDescriber`](TODO).
 
 <a name="accessing" />
 

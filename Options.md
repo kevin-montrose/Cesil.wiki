@@ -26,7 +26,7 @@
 
 # Introduction
 
-`Options` are immutable classes, instances of which describe how to read and write a specific [Delimiter-Separated Value](https://en.wikipedia.org/wiki/Delimiter-separated_values) (DSV) format.  As an immutable class, `Options` instances are thread safe and equatable.
+`Options` is an immutable classe, instances of which describe how to read and write a specific [Delimiter-Separated Value](https://en.wikipedia.org/wiki/Delimiter-separated_values) (DSV) format.  As an immutable class, `Options` instances are thread safe and equatable.
 
 They are created using the [`OptionBuilder`](TODO) class.  `OptionsBuilders` are mutable, and therefore neither thread safe nor equatable.
 
@@ -34,7 +34,7 @@ They are created using the [`OptionBuilder`](TODO) class.  `OptionsBuilders` are
 
 # Available Options
 
-The available options are as follows
+The available options are as follows.
 
 <a name="value-separator" />
 
@@ -184,7 +184,7 @@ This option is required.
 
 ## Whitespace Treatment
 
-How to handle whitespace encountered while reading rows.  Whitespace is defined as any `char` for which 
+How to handle whitespace encountered while reading rows.  Whitespace is defined as any `char` for which [`Char.IsWhiteSpace(char)`](https://docs.microsoft.com/en-us/dotnet/api/system.char.iswhitespace?view=netcore-3.0) returns `true`.
 
 This can be divided into two categories:
 
@@ -221,7 +221,7 @@ This option is not required, which results in the equivalent of `WhitespaceTreat
 You can obtain an `OptionsBuilder` using one of these static methods:
 
  - `OptionsBuilder.CreateBuilder()`
-   * Creates an empty `OptionsBuilder`, you will need to set all non-optional options
+   * Creates an empty `OptionsBuilder`, you will need to set all required options
  - `OptionsBuilder.CreateBuilder(Options)`
    * Creates an `OptionsBuilder` that has copied it's options from the given `Options`
  - `Options.CreateBuilder()`
@@ -247,4 +247,4 @@ After creating an `Options`, the `OptionsBuilder` can continue to be used - chan
 
 # Thread Safety
 
-`Options` is immutable, while `OptionsBuilder` is mutable.  Accordingly, all members on `Options` are always thread safe and no members on `OptionsBuilder` are guaranteed to be safely access from multiple threads simultanously.
+`Options` is immutable, while `OptionsBuilder` is mutable.  Accordingly, all members on `Options` are always thread safe and no members on `OptionsBuilder` can be safely accessed from multiple threads simultanously.
