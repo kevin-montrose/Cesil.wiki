@@ -12,6 +12,8 @@
 
 The [`Reset`](TODO) class represents a callback that occurs prior to setting a member during deserialization.  [`Resets`](TODO) are only used during static deserialization.
 
+The name is taken from the [`ResetXXX()` pattern introduced by Windows Forms](https://docs.microsoft.com/en-us/dotnet/framework/winforms/controls/defining-default-values-with-the-shouldserialize-and-reset-methods), and adopted by other deserializers in the .NET world (like System.XML, and protobuf-net).
+
 <a name="backers" />
 
 # Supported Backers

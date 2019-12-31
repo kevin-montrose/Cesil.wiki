@@ -12,6 +12,8 @@
 
 The [`ShouldSerialize`](TODO) class represents a callback that occurs prior to serializing a member into a cell, and allows suppression decisions to be made on a per-row basis.  [`ShouldSerializes`](TODO) are only used during static serialization.
 
+The name is taken from the [`ShouldSerializeXXX()` pattern introduced by Windows Forms](https://docs.microsoft.com/en-us/dotnet/framework/winforms/controls/defining-default-values-with-the-shouldserialize-and-reset-methods), and adopted by other serializers in the .NET world (like System.XML, and protobuf-net).
+
 <a name="backers" />
 
 # Supported Backers
