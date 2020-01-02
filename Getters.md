@@ -5,6 +5,7 @@
    - [Delegates](#delegates)
    - [Fields](#fields)
    - [Methods](#methods)
+   - [Properties](#properties)
  - [Explicit Casts](#casts)
 
 <a name="introduction" />
@@ -25,8 +26,8 @@ The [`Getter`](TODO) class provides a way to control how a value for a cell is r
 
 A [`Getter`](TODO) may be backed by two different types of delegates:
 
- - delegates of the form `DesiredType Name()`
- - delegates of the form `DesiredType Name(RowType)`
+ - delegates of the form `DesiredType Name(in WriteContext)`
+ - delegates of the form `DesiredType Name(RowType, in WriteContext)`
 
 They differ by whether or not they take the row being serialized as a parameter.
 
@@ -51,14 +52,24 @@ All supported methods must return a non-void value.
 A static method must either:
 
  - have zero parameters or
- - have one parameter of the row type
+ - have one parameter of the row type or
+ - have one parameter of type `in WriteContext` or
+ - have two parameters, the first of the row type and the second of `in WriteContext`
 
 An instance method must:
 
- - have zero parameters
- - must be on the row type
+ - be on the row type and have zero parameters
+ - be on the row type and have a single parameter of `in WriteContext`
 
 Use the [`Getter.ForMethod(MethodInfo)`](TODO) method to create a [`Getter`](TODO) backed by a method.  You can also explicitly cast any [`MethodInfo`](TODO) to a [`Getter`](TODO), provided it follows the above rules.
+
+<a name="properties" />
+
+## Properties
+
+There is a convenience method of [`Getter.ForProperty(PropertyInfo)`](TODO) for backing a `Getter` with a property.
+
+It is logically equivalent to passing a properties `get` method to [`Getter.ForMethod(MethodInfo)`](TODO).
 
 <a name="casts" />
 

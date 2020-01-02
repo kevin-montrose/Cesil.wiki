@@ -35,6 +35,7 @@ In addition to [[Options|Options]] and [[IBoundConfiguration|Configurations]] fo
  - [[Dynamic Row Converters|Dynamic Row Converters]]
  - [[Instance Providers|Instance Providers]]
  - [[Parsers|Parsers]]
+ - [[Setters|Setters]]
  - [`ITypeDescribers`](TODO)
 
 <a name="write" />
@@ -57,6 +58,8 @@ In addition to [[Options|Options]] and [[IBoundConfiguration|Configurations]] fo
 [`WriteContexts`](TODO) are made available to all:
 
  - [[Formatters|Formatters]]
+ - [[Getters|Getters]]
+ - [[ShouldSerializes|Should Serializes]]
  - [`ITypeDescribers`](TODO)
 
 <a name="custom" />

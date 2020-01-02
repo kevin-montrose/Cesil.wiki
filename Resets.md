@@ -26,8 +26,8 @@ The name is taken from the [`ResetXXX()` pattern introduced by Windows Forms](ht
 
 A [`Reset`](TODO) may be backed by two different types of delegates:
 
- - delegates of the form `void Name()`
- - delegates of the form `void Name(RowType)`
+ - delegates of the form `void Name(in ReadContext)`
+ - delegates of the form `void Name(RowType, in ReadContext)`
 
 They differ by whether or not they take the row being deserialized as a parameter.
 
@@ -44,12 +44,14 @@ All supported methods must have a void return.
 A static method must either:
 
  - have zero parameters or
- - have one parameter of the row type
+ - have one parameter of the row type or
+ - have one parameter of `in ReadContext` type or
+ - have two parameters, the first of the row type and the second of `in ReadContext` type
 
 An instance method must:
 
- - have zero parameters
- - must be on the row type
+ - be on the row type and have zero parameters
+ - be on the row tyep, and take a single `in ReadContext` parameter
 
 Use the [`Reset.ForMethod(MethodInfo)`](TODO) method to create a [`Reset`](TODO) backed by a method.  You can also explicitly cast any [`MethodInfo`](TODO) to a [`Reset`](TODO), provided it follows the above rules.
 

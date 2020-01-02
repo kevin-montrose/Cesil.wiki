@@ -26,8 +26,8 @@ The name is taken from the [`ShouldSerializeXXX()` pattern introduced by Windows
 
 A [`ShouldSerialize`](TODO) may be backed by two different types of delegates:
 
- - delegates of the form `bool Name()`
- - delegates of the form `bool Name(RowType)`
+ - delegates of the form `bool Name(in WriteContext)`
+ - delegates of the form `bool Name(RowType, in WriteContext)`
 
 They differ by whether or not they take the row being serialized as a parameter.
 
@@ -43,15 +43,17 @@ A [`ShouldSerialize`](TODO) can be backed by many different kinds of [`MethodInf
 
 All supported methods must have a boolean return.
 
-A static method must either:
+A static method:
 
  - have zero parameters or
- - have one parameter of the row type
+ - have one parameter of the row type or
+ - have one parameter of type `in WriteContext` or
+ - have two parameters, the first of the row type and the second of type `in WriteContext`
 
 An instance method must:
 
- - have zero parameters
- - must be on the row type
+ - be on the row type and take zero parameters or
+ - be on the row type and take one parameter of type `in WriteContext`
 
 Use the [`ShouldSerialize.ForMethod(MethodInfo)`](TODO) method to create a [`ShouldSerialize`](TODO) backed by a method.  You can also explicitly cast any [`MethodInfo`](TODO) to a [`ShouldSerialize`](TODO), provided it follows the above rules.
 

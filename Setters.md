@@ -5,6 +5,7 @@
    - [Delegates](#delegates)
    - [Fields](#fields)
    - [Methods](#methods)
+   - [Properties](#properties)
  - [Explicit Casts](#casts)
 
 <a name="introduction" />
@@ -25,8 +26,8 @@ The [`Setter`](TODO) class provides a way to control how a value read from a cel
 
 A [`Setter`](TODO) may be backed by two different types of delegates:
 
- - delegates of the form `void Name(Value)`
- - delegates of the form `void Name(RowType, ValueType)`
+ - delegates of the form `void Name(Value, in ReadContext)`
+ - delegates of the form `void Name(RowType, ValueType, in ReadContext)`
 
 They differ by whether or not they take the row being deserialized as a parameter.
 
@@ -48,17 +49,27 @@ A [`Setter`](TODO) can be backed by many different kinds of [`MethodInfo`](TODO)
 
 All supported methods must have a void return.
 
-A static method must either:
+A static method must do one of the following:
 
- - take a single parameter of the value
- - take two parameters, the first being the row and the second being the value
+ - take a single parameter of the value or
+ - take two parameters, the first being the row and the second being the value or
+ - take two parameters, the first being the value and the second being an `in ReadContext` or
+ - take three parameters, the first being the row, the second being the value, and the third being a `in ReadContext`
 
-An instance method must:
+An instance method must do one of the following:
 
- - take a single parameter of the value
- - must be on the row type
+ - be on the row type and take a single parameter of the value
+ - be on the row type and take two parameters, the value and an `in ReadContext`
 
 Use the [`Setter.ForMethod(MethodInfo)`](TODO) method to create a [`Setter`](TODO) backed by a method.  You can also explicitly cast any [`MethodInfo`](TODO) to a [`Setter`](TODO), provided it follows the above rules.
+
+<a name="properties" />
+
+## Properties
+
+There is a convenience method of [`Setter.ForProperty(PropertyInfo)`](TODO) for backing a `Setter` with a property.
+
+It is logically equivalent to passing a properties `set` method to [`Setter.ForMethod(MethodInfo)`](TODO).
 
 <a name="casts" />
 
