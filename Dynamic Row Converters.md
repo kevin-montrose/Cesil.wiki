@@ -14,7 +14,7 @@
 
 The [`DynamicRowConverter`](TODO) class provides a way to control what happens when a row read into a `dynamic` variable is cast to a static type.  You obtain `dynamic` rows using an [`IReader<dynamic>`](TODO) or [`IAsyncReader<dynamic>`](TODO) created by a [`IBoundConfiguration<dynamic>`](TODO) you made with a call to [`Configuration.ForDynamic(Options)`](TODO).
 
-The [Default Type Describer|Default Type Describer#dd-rows] supports common conversions and may be adequate for your needs.
+The [[Default Type Describer|Default Type Describer#dd-rows]] supports common conversions and may be adequate for your needs.
 
 <a name="backers" />
 
@@ -89,4 +89,4 @@ For all explicit casts, unlike the `ForXXX(...)` methods, `null` values are allo
 
 The [`ConstructorInfo`](TODO) explicit cast only accepts constructors that accept a single `object` or `dynamic` parameter, other types of constructors must use the appropriate `ForXXX(...)` methods.
 
-The [`Delegate`](TODO) explicit cast accepted non-[`DynamicRowConverterDelegate<TOutput>`](TODO) delegates, unlike the method.
+The [`Delegate`](TODO) explicit cast accepts non-[`DynamicRowConverterDelegate<TOutput>`](TODO) delegates, unlike the [`DynamicRowConverter.ForDelegate<TOutput>(DynamicRowConverterDelegate<TOutput>)`] method.

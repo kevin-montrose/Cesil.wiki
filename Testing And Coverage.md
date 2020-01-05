@@ -18,7 +18,7 @@ Cesil.Tests is built without nullable reference types (that is, it is 'null obli
 
 # Running Tests
 
-Tests can be run with any runner that understands [XUnit](TODO) tests.  Two such runners are [Visual Studio's built-in runner[(TODO)], and [`dotnet test`](TODO).
+Tests can be run with any runner that understands [XUnit](TODO) tests.  Two such runners are [Visual Studio's built-in runner](TODO), and [`dotnet test`](TODO).
 
 Certain cases are only explored in `DEBUG` builds, as they depend on instrumentation that is removed in `RELEASE` builds.
 
@@ -67,11 +67,11 @@ The [`IDisposalTests.IDisposable`](TODO) and [`IDisposalTests.IAsyncDisposable`]
 
 # Code Coverage
 
-Cesil uses [`OpenCover`](TODO) to produce test coverage reports.  Unfortunately this only runs on windows at the moment.
+Cesil uses [`OpenCover`](TODO) to produce test coverage reports.  Unfortunately this only runs on Windows at the moment.
 
 In order to produce a report, run `RunCodeCoverage.bat` in Cesil's root directory, this will place a report in the `TestCoverageResults` folder.
 
-Cesil aims for complete coverage of all brances and lines, however certain edge cases prevent complete coverage from being acheived:
+Cesil aims for complete coverage of all branches and lines, however certain edge cases prevent complete coverage from being acheived:
 
  - `await` hides a couple branches, often resulting in partial branch coverage (this appears as a yellow line in reports)
  - methods that never return can leave some trivial lines (typically a `}`) completely uncovered

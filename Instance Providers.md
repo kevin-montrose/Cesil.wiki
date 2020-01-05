@@ -4,7 +4,6 @@
  - [Supported Backers](#backers)
    - [Constructors](#constructors)
    - [Delegates](#delegates)
-   - [Fields](#fields)
    - [Methods](#methods)
  - [Chaining With `Else(InstanceProvider)`](#chaining)
  - [Explicit Casts](#casts)
@@ -13,7 +12,7 @@
 
 # Introduction
 
-The [`InstanceProvider`](TODO) class provides a way to how new instances of a row are obtained during deserialization.  [`InstanceProviders`](TODO) are only used during static deserialization.
+The [`InstanceProvider`](TODO) class provides a way to control how instances of a row are obtained during deserialization.  [`InstanceProviders`](TODO) are only used during static deserialization.
 
 <a name="backers" />
 

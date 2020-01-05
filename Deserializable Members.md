@@ -33,10 +33,10 @@ Then, for each row it reads, Cesil will:
  1. Acquire an instance of `TRow`
     - If using one of the `XXXWithReuseXXX(...)` methods on [`IReader<TRow>`](TODO) or [`IAsyncReader<TRow>`](TODO) this instance may be provided via the `ref` parameter, otherwise the discovered [[InstanceProvider|Instance Providers]] will be used
  2. Then, for each cell Cesil will
-    a. Find the appropriate member to set, based on order
-    b. Call the configured [[Parser|Parsers]] with the character data in the cell
-    b. Call the configured [[Reset|Resets]], if present
-    c. Call the configured [[Setter|Setters]]
+    1. Find the appropriate member to set, based on order
+    2. Call the configured [[Parser|Parsers]] with the character data in the cell
+    3. Call the configured [[Reset|Resets]], if present
+    4. Call the configured [[Setter|Setters]]
  3. Yield the row as appropriate for the called method on [`IReader<TRow>`](TODO) or [`IAsyncReader<TRow>`](TODO)
 
 <a name="creating" />

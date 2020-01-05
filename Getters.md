@@ -75,4 +75,4 @@ It is logically equivalent to passing a properties `get` method to [`Getter.ForM
 
 # Explicit Casts
 
-Cesil provides [explicit casts](TODO) [`MethodInfo`](TODO), [`FieldInfo`](TODO) and [`Delegate`](TODO) to [`Getter`](TODO).  These are roughly equivalent to calling the static `ForXXX(...)` methods on [`Getter`](TODO), but differ by allowing `null`  values.
+Cesil provides [explicit casts](TODO) of [`MethodInfo`](TODO), [`FieldInfo`](TODO) and [`Delegate`](TODO) to [`Getter`](TODO).  These are roughly equivalent to calling the static `ForXXX(...)` methods on [`Getter`](TODO), but differ by allowing `null`  values.
