@@ -14,6 +14,8 @@
 
 The [`DynamicRowConverter`](TODO) class provides a way to control what happens when a row read into a `dynamic` variable is cast to a static type.  You obtain `dynamic` rows using an [`IReader<dynamic>`](TODO) or [`IAsyncReader<dynamic>`](TODO) created by a [`IBoundConfiguration<dynamic>`](TODO) you made with a call to [`Configuration.ForDynamic(Options)`](TODO).
 
+There is one kind of cast that will always succeed, and will not consult a [`DynamicRowConverter`](TODO): casts to [`IDisposable`](TODO).  This is to allow disposal to always function appropriately, whether done explicitly with calls to [`IDisposable.Dispose()`](TODO) or implicit with `using` statements.
+
 The [[Default Type Describer|Default Type Describer#dd-rows]] supports common conversions and may be adequate for your needs.
 
 <a name="backers" />
