@@ -3,6 +3,10 @@
  - [Introduction](#introduction)
  - [Reading](#reading)
  - [Writing](#writing)
+ - [Inefficiency](#inefficiency)
+   - [IBoundConfiguration&lt;TRow&gt; Cannot Be Reused](#config)
+   - [Async Fast Paths in IAsyncReader&lt;TRow&gt; And IAsyncWriter&lt;TRow&gt;](#async)
+   - [Control](#control)
 
 <a name="introduction"/>
 
@@ -67,3 +71,40 @@ When reading from a file, Cesil will attempt to detect encodings automatically u
    * Write dynamic rows to the writer asynchronously with an optional [[Options|Options]] and [[context object|Contexts]] to a file
 
 When writing to a file, Cesil will create the file (overwriting it if it already exists) and use the UTF-8 encoding when writing data.
+
+<a name="inefficiency" />
+
+# Inefficiency
+
+Using [`CesilUtils`](TODO) introduces the following inefficiencies:
+
+<a name="config" />
+
+## IBoundConfiguration<TRow> Cannot Be Reused
+
+[`CesilUtils`](TODO) has to make a new [[configuration|Configurations]] object for each invocation.  This involves extensively consulting the [`ITypeDescriber`](TODO) of the given (or default) [[Options|Options]], and generating some code for reading or writing members of various types.  Explicitly creating and managing your [`IBoundConfiguration<TRow>`](TODO) will let you re-use this work.
+
+This inefficiency is only present if your code repeatedly reads or writes the same types with the same [[Options|Options]], giving you an opportunity to benefit from re-using the work.
+
+<a name="async" />
+
+## Async Fast Paths in IAsyncReader<TRow> And IAsyncWriter<TRow>
+
+The `async` code behind the interfaces goes through substantial effort to avoid using any `async` machinery _if_ the code can complete synchronously without blocking.  By constrast, the code behind [`CesilUtils`](TODO) is relatively simple and naive - only leveraging [`ValueTask`](TODO) to avoid unnecessary allocations.
+
+This inefficiency is only likely to matter in very hot code paths where completing synchronously is commonplace.
+
+<a name="control" />
+
+## Control
+
+The various [[reading|Reading]], [[writing|Writing]], and [[configuration|Configurations]] interfaces provide many methods that allow to control exactly what Cesil does in a fine grained manner.  By contrast, [`CesilUtils`](TODO) only supports lazily reading and writing batches of rows to streams or files.
+
+An incomplete list of things you can do with Cesil, but not directly with [`CesilUtils`](TODO) is:
+ - read/write single rows
+ - read directly into collections other than `IEnumerable<T>` and `IAsyncEnumerable<T>`
+ - read/write comments
+ - precisely control when things are disposed
+ - read from a [`PipeReader`](TODO) or a [`ReadOnlySequence<char|byte>`](TODO)
+ - write to a [`PipeWriter`](TODO) or an [`IBufferWriter<char|byte>`](TODO)
+ - reuse or pre-allocate rows to be populated when reading
