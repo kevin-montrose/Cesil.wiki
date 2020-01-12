@@ -1,8 +1,16 @@
 # Convenience Utilities
 
+ - [Introduction](#introduction)
+ - [Reading](#reading)
+ - [Writing](#writing)
+
+<a name="introduction"/>
+
 # Introduction
 
 Cesil provides the [`CesilUtils`](TODO) class which has a number of methods for quickly reading and writing data to and from streams or files.  These methods are not the most performant or most configurable ways to use Cesil, but they are very quick to use.
+
+<a name="reading"/>
 
 # Reading
 
@@ -26,6 +34,8 @@ Cesil provides the [`CesilUtils`](TODO) class which has a number of methods for 
    * Enumerate dynamic rows asynchronously off the reader with an optional [[Options|Options]], [[context object|Contexts]], and [`CancellationToken`](TODO) from a file
 
 When reading from a file, Cesil will attempt to detect encodings automatically using the [`StreamReader`](TODO) byte-order mark (BOM) inspection logic.
+
+<a name="writing"/>
 
 # Writing
 
