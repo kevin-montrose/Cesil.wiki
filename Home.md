@@ -27,7 +27,7 @@
  3. Create a configuration (with default Options) with either `Configuration.For<TYourType>()` or `Configuration.ForDynamic()`, as appropriate for your use case
  4. Create a reader or writer using one of the `CreateReader`, `CreateAsyncReader`, `CreateWriter`, or `CreateAsyncWriter` methods on the configuration.
     * Each of these methods has a number of overloads, supporting using `TextReaders`, `Pipes`, and so on.
- 5. Use the methods on the `IReader`, `IAsyncReader`, `IWriter`, or `IAsyncWriter` interface to read or write your data.
+ 5. Use the methods on the `IReader<TRow>`, `IAsyncReader<TRow>`, `IWriter<TRow>`, or `IAsyncWriter<TRow>` interface to read or write your data.
 
 <a name="reading-sync" />
 

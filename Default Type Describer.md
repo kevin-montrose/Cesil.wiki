@@ -1,4 +1,4 @@
-# DefaultTypeDescriber
+# Default Type Describer
 
  - [Introduction](#introduction)
  - [Accessing `DefaultTypeDescriber`](#accessing)
