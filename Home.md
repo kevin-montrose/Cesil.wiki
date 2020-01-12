@@ -6,6 +6,7 @@
    - [Example: Reading Asynchronously](#reading-async)
    - [Example: Writing Synchronously](#writing-sync)
    - [Example: Writing Asynchronously](#writing-async)
+ - [Supported Data Streams](#streams)
  - [Customization](#customization)
  - [Type Describers](#type-describers)
  - [Performance](#performance)
@@ -32,25 +33,183 @@
 
 ## Example: Reading Synchronously
 
-TODO
+Using a [[convient method|Convenience Utilities#reading]]:
+
+```csharp
+using Cesil;
+
+// ...
+
+using(TextReader reader = /* some TextReader */)
+{
+	IEnumerable<MyType> rows = CesilUtils.Read<MyType>(reader);
+}
+```
+
+In a more explicit, and configurable, way using [[explicit configuration|Configurations]] and [[options|Options]].
+
+```csharp
+using Cesil;
+
+// ...
+
+Options myOptions = /* ... */
+IBoundConfiguration<MyType> myConfig = Configuration.For<MyType>(myOptions);
+
+using(TextReader reader = /* ... */)
+using(IReader<MyType> csv = myConfig.CreateReader(reader))
+{
+	IEnumerable<MyType> rows = csv.EnumerateAll();
+}
+```
+
+For more detail, see [[Reading|Reading]].
 
 <a name="reading-async" />
 
 ## Example: Reading Asynchronously
 
-TODO
+Using a [[convient method|Convenience Utilities#reading]]:
+
+```csharp
+using Cesil;
+
+// ...
+
+using(TextReader reader = /* some TextReader */)
+{
+	IAsyncEnumerable<MyType> rows = CesilUtils.ReadAsync<MyType>(reader);
+}
+```
+
+In a more explicit, and configurable, way using [[explicit configuration|Configurations]] and [[options|Options]].
+
+```csharp
+using Cesil;
+
+// ...
+
+Options myOptions = /* ... */
+IBoundConfiguration<MyType> myConfig = Configuration.For<MyType>(myOptions);
+
+using(TextReader reader = /* ... */)
+await using(IAsyncReader<MyType> csv = myConfig.CreateAsyncReader(reader))
+{
+	IAsyncReader<MyType> rows = csv.EnumerateAllAsync();
+}
+```
+
+For more detail, see [[Reading|Reading]].
 
 <a name="writing-sync" />
 
 ## Example: Writing Synchronously
 
-TODO
+Using a [[convient method|Convenience Utilities#writing]]:
+
+```csharp
+using Cesil;
+
+// ...
+
+IEnumerable<MyType> myRows = /* ... */
+
+using(TextWriter writer = /* .. */)
+{
+	CesilUtilities.Write(myRows, writer);
+}
+```
+
+In a more explicit, and configurable, way using [[explicit configuration|Configurations]] and [[options|Options]].
+
+```csharp
+using Cesil;
+
+// ...
+
+IEnumerable<MyType> myRows = /* ... */
+
+Options myOptions = /* ... */
+IBoundConfiguration<MyType> myConfig = Configuration.For<MyType>(myOptions);
+
+using(TextWriter writer = /* ... */)
+using(IWriter<MyType> csv = myConfig.CreateWriter(writer))
+{
+	csv.WriteAll(myRows);
+}
+```
+
+For more detail, see [[Writing|Writing]].
 
 <a name="writing-async" />
 
 ## Example: Writing Asynchronously
 
-TODO
+Using a [[convient method|Convenience Utilities#writing]]:
+
+```csharp
+using Cesil;
+
+// ...
+
+// IAsyncEnumerable<MyType> will also work
+IEnumerable<MyType> myRows = /* ... */
+
+using(TextWriter writer = /* .. */)
+{
+	await CesilUtilities.WriteAsync(myRows, writer);
+}
+```
+
+In a more explicit, and configurable, way using [[explicit configuration|Configurations]] and [[options|Options]].
+
+```csharp
+using Cesil;
+
+// ...
+
+// IAsyncEnumerable<MyType> will also work
+IEnumerable<MyType> myRows = /* ... */
+
+Options myOptions = /* ... */
+IBoundConfiguration<MyType> myConfig = Configuration.For<MyType>(myOptions);
+
+using(TextWriter writer = /* ... */)
+await using(IWriter<MyType> csv = myConfig.CreateAsyncWriter(writer))
+{
+	await csv.WriteAllAsync(myRows);
+}
+```
+
+For more detail, see [[Writing|Writing]].
+
+<a name="streams" />
+
+# Supported Data Streams
+
+Cesil can read and write to a number of different "stream" types, classes or interfaces that conceptually model streams of data.
+
+For [[synchronously reading|Reading#synchronous]] with the [`IReader<TRow>`](TODO) interface, Cesil supports:
+
+ - [`ReadOnlySequence<byte>`](TODO) with an accompanying [`Encoding`](TODO)
+ - [`ReadOnlySequence<char>`](TODO)
+ - [`TextReader`](TODO)
+
+For [[asynchronously reading|Reading#asynchronous]] with the [`IAsyncReader<TRow>`](TODO) interface, Cesil supports:
+
+ - [`PipeReader`](TODO) with an accompanying [`Encoding`](TODO)
+ - [`TextReader`](TODO)
+
+For [[synchronously writing|Writing#synchronous]] with the [`IWriter<TRow>`](TODO) interface, Cesil supports:
+
+ - [`IBufferWriter<byte>`](TODO) with an accompanying [`Encoding`](TODO)
+ - [`IBufferWriter<char>`](TODO)
+ - [`TextWriter`](TODO)
+
+For [[asynchronously writing|Writing#asynchronous]] with the [`IAsyncWriter<TRow>`](TODO) interface, Cesil supports:
+
+ - [`PipeWriter`](TODO) with an accompanying [`Encoding`](TODO)
+ - [`TextWriter`](TODO)
 
 <a name="customization" />
 
