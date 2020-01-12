@@ -20,22 +20,24 @@ Cesil provides the [`CesilUtils`](TODO) class which has a number of methods for 
 
 [`CesilUtils`](TODO) exposes the following methods for quick reading:
 
- - [`IEnumerable<TRow> Read<TRow>(TextReader, Options?, object?)`](TODO)
+ - [`IEnumerable<TRow> Enumerate<TRow>(TextReader, Options?, object?)`](TODO)
    * Enumerate static rows off the reader with an optional [[Options|Options]] and [[context object|Contexts]]
- - [`IEnumerable<TRow> ReadFromFile<TRow>(string, Options?, object?)`](TODO)
+ - [`IEnumerable<TRow> EnumerateFromFile<TRow>(string, Options?, object?)`](TODO)
    * Enumerate static rows off the reader with an optional [[Options|Options]] and [[context object|Contexts]] from a file
- - [`IEnumerable<dynamic> ReadDynamic(TextReader, Options?, object?)`](TODO)
+ - [`IEnumerable<dynamic> EnumerateDynamic(TextReader, Options?, object?)`](TODO)
    * Enumerate dynamic rows off the reader with an optional [[Options|Options]] and [[context object|Contexts]]
- - [`IEnumerable<dynamic> ReadDynamicFromFile(string, Options?, object?)`](TODO)
+ - [`IEnumerable<dynamic> EnumerateDynamicFromFile(string, Options?, object?)`](TODO)
    * Enumerate dynamic rows off the reader with an optional [[Options|Options]] and [[context object|Contexts]] from a file
- - [`IAsyncEnumerable<TRow> ReadAsync<TRow>(TextReader, Options?, object?, CancellationToken)`](TODO)
+ - [`IAsyncEnumerable<TRow> EnumerateAsync<TRow>(TextReader, Options?, object?, CancellationToken)`](TODO)
    * Enumerate static rows asynchronously off the reader with an optional [[Options|Options]], [[context object|Contexts]], and [`CancellationToken`](TODO)
- - [`IAsyncEnumerable<TRow> ReadFromFileAsync<TRow>(string, Options?, object?, CancellationToken)`](TODO)
+ - [`IAsyncEnumerable<TRow> EnumerateFromFileAsync<TRow>(string, Options?, object?, CancellationToken)`](TODO)
    * Enumerate static rows asynchronously off the reader with an optional [[Options|Options]], [[context object|Contexts]], and [`CancellationToken`](TODO) from a file
- - [`IAsyncEnumerable<dynamic> ReadDynamicAsync(TextReader, Options?, object?, CancellationToken)`](TODO)
+ - [`IAsyncEnumerable<dynamic> EnumerateDynamicAsync(TextReader, Options?, object?, CancellationToken)`](TODO)
    * Enumerate dynamic rows asynchronously off the reader with an optional [[Options|Options]], [[context object|Contexts]], and [`CancellationToken`](TODO)
- - [`IAsyncEnumerable<dynamic> ReadDynamicFromFileAsync(TextReader, Options?, object?, CancellationToken)`](TODO)
+ - [`IAsyncEnumerable<dynamic> EnumerateDynamicFromFileAsync(TextReader, Options?, object?, CancellationToken)`](TODO)
    * Enumerate dynamic rows asynchronously off the reader with an optional [[Options|Options]], [[context object|Contexts]], and [`CancellationToken`](TODO) from a file
+
+All returned enumerations are lazy, that is work will happen as you enumerate them.
 
 When reading from a file, Cesil will attempt to detect encodings automatically using the [`StreamReader`](TODO) byte-order mark (BOM) inspection logic.
 

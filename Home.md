@@ -42,7 +42,7 @@ using Cesil;
 
 using(TextReader reader = /* some TextReader */)
 {
-	IEnumerable<MyType> rows = CesilUtils.Read<MyType>(reader);
+	IEnumerable<MyType> rows = CesilUtils.Enumerate<MyType>(reader);
 }
 ```
 
@@ -78,7 +78,7 @@ using Cesil;
 
 using(TextReader reader = /* some TextReader */)
 {
-	IAsyncEnumerable<MyType> rows = CesilUtils.ReadAsync<MyType>(reader);
+	IAsyncEnumerable<MyType> rows = CesilUtils.EnumerateAsync<MyType>(reader);
 }
 ```
 
