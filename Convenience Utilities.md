@@ -45,6 +45,8 @@ When reading from a file, Cesil will attempt to detect encodings automatically u
    * Write static rows to the writer asynchronously with an optional [[Options|Options]] and [[context object|Contexts]]
  - [`ValueTask WriteDynamicAsync(IEnumerable<dynamic>, TextWriter, Options?, object?, CancellationToken)`](TODO)
    * Write dynamic rows to the writer asynchronously with an optional [[Options|Options]] and [[context object|Contexts]]
+- [`ValueTask WriteDynamicAsync(IAsyncEnumerable<dynamic>, TextWriter, Options?, object?, CancellationToken)`](TODO)
+   * Write dynamic rows to the writer asynchronously with an optional [[Options|Options]] and [[context object|Contexts]]
  - [`ValueTask WriteToFileAsync<TRow>(IEnumerable<TRow>, string, Options?, object?, CancellationToken)`](TODO)
    * Write static rows to the writer asynchronously with an optional [[Options|Options]] and [[context object|Contexts]] to a file
  - [`ValueTask WriteToFileAsync<TRow>(IAsyncEnumerable<TRow>, string, Options?, object?, CancellationToken)`](TODO)
