@@ -51,42 +51,42 @@ For thread safety, all instances actually used during reading and writing need t
 
 ## Always `ConfigureAwait(false)` before `await`
 
-Cesil is a library, and shouldn't care about the context any of its continuations and thus shouldn't capture [`SynchronizationContext`](TODO).  To do this, all `await` operations must be run against a [`Task`](TODO) or [`ValueTask`](TODO) that has had `ConfigureAwait(false)` called on it.
+Cesil is a library, and shouldn't care about the context any of its continuations and thus shouldn't capture [`SynchronizationContext`](https://docs.microsoft.com/en-us/dotnet/api/system.threading.synchronizationcontext?view=netcore-3.0).  To do this, all `await` operations must be run against a [`Task`](https://docs.microsoft.com/en-us/dotnet/api/system.threading.tasks.task?view=netcore-3.0) or [`ValueTask`](https://docs.microsoft.com/en-us/dotnet/api/system.threading.tasks.valuetask?view=netcore-3.0) that has had `ConfigureAwait(false)` called on it.
 
 The only exception to this is if a consumer provided callback is invoked after an `await`.  In this case, a consumer would reasonably expect the callback to happen in the same context where it was provided.  There are currently no such exceptions in Cesil.
 
-Rather than doing this directly, Cesil has [`AwaitHelper.ConfigureCancellableAwait(...)`](TODO) which does this while enabling better testing for cancellation purposes as well.
+Rather than doing this directly, Cesil has [`AwaitHelper.ConfigureCancellableAwait(...)`](https://github.com/kevin-montrose/Cesil/blob/master/Cesil/Common/AwaitHelper.cs#L30) which does this while enabling better testing for cancellation purposes as well.
 
 <a name="equatable" />
 
-## Immutable types should implement [`IEquatable<T>`](TODO) and the `==` and `!=` operators
+## Immutable types should implement [`IEquatable<T>`](https://docs.microsoft.com/en-us/dotnet/api/system.iequatable-1?view=netcore-3.0) and the `==` and `!=` operators
 
 Immutable types conceptually have value semantics - implementing these methods allows users (and Cesil's own code) to benefit from those
 value semantics.
 
 <a name="hashcode" />
 
-## Use [`HashCode`](TODO) rather than a custom `GetHashCode()` implementation
+## Use [`HashCode`](https://docs.microsoft.com/en-us/dotnet/api/system.hashcode?view=netcore-3.0) rather than a custom `GetHashCode()` implementation
 
 Implementing `GetHashCode()` correctly is non-trivial, the built in class should be preferred.
 
 <a name="throw" />
 
-## Use [`Throw`](TODO) members instead of throwing exceptions directly
+## Use [`Throw`](https://github.com/kevin-montrose/Cesil/blob/master/Cesil/Common/Throw.cs) members instead of throwing exceptions directly
 
 Exceptions should be rare, and occur in cases where performance isn't a concern.  Additionally, `throw` can prevent some JIT optimizations from being made.
 
-By using the `Throw` helper, we shrink some methods and enable some optimizations at the cost of imperceptibly slowing down exceptional passes.
+By using the [`Throw`](https://github.com/kevin-montrose/Cesil/blob/master/Cesil/Common/Throw.cs) helper, we shrink some methods and enable some optimizations at the cost of imperceptibly slowing down exceptional passes.
 
 <a name="primitives" />
 
 ## Do not expose primitive types in public interfaces
 
-[Primitive types](TODO) (int, bool, byte, etc.) moves the burden of correct interpretation and use onto the user, when a fair amount can be enforced by the type system.
+[Primitive types](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/built-in-types-table) (int, bool, byte, etc.) moves the burden of correct interpretation and use onto the user, when a fair amount can be enforced by the type system.
 
-For example, rather than taking or returning `ints` using a [`ColumnIdentifier`](TODO) helps a user correctly interpret and use Cesil.
+For example, rather than taking or returning `ints` using a [`ColumnIdentifier`](https://kevin-montrose.github.io/Cesil/api/Cesil.ColumnIdentifier.html) helps a user correctly interpret and use Cesil.
 
-Exceptions can be made for `IsXXX` properties returning bool, or creating helper types (provided appropriate checks are in place).  Apply the [`IntentionallyExposedPrimitiveAttribute`](TODO) to suppress checks in `PublicInterfaceTests`.
+Exceptions can be made for `IsXXX` properties returning bool, or creating helper types (provided appropriate checks are in place).  Apply the [`IntentionallyExposedPrimitiveAttribute`](https://github.com/kevin-montrose/Cesil/blob/master/Cesil/Common/Attributes/IntentionallyExposedPrimitiveAttribute.cs) to suppress checks in `PublicInterfaceTests`.
 
 <a name="arrays" />
 
@@ -100,27 +100,27 @@ Use `IEnumerable<T>`, `(ReadOnly)Span<T>`, `(ReadOnly)Memory<T>`, or `ReadOnlySe
 
 ## Do not expose nullable references in public interfaces
 
-With [C# 8's introduction of nullable reference types](TODO) we can now distinguish between references that can and cannot be null.
+With [C# 8's introduction of nullable reference types](https://docs.microsoft.com/en-us/dotnet/csharp/nullable-references) we can now distinguish between references that can and cannot be null.
 
 Null introduces lots of potential errors, and (for users who have enabled nullable reference checking) imposes the burden of null checks on the user.  Accoridingly, if at all possible reference types exposed by Cesil should be non-nullable.
 
-For exceptions where a reference type truly is nullable (like passing back context objects, which are optional and thus `object?`), apply the [`NullableExposedAttribute`](TODO) attribute.
+For exceptions where a reference type truly is nullable (like passing back context objects, which are optional and thus `object?`), apply the [`NullableExposedAttribute`](https://github.com/kevin-montrose/Cesil/blob/master/Cesil/Common/Attributes/NullableExposedAttribute.cs) attribute.
 
 <a name="null-checks" />
 
 ## Check non-nullable reference types for null at interface boundaries
 
-Despite [C# 8's introduction of nullable reference types](TODO), users who have not enabled nullable reference checking can still pass `null` in places Cesil has documented that is illegal.
+Despite [C# 8's introduction of nullable reference types](https://docs.microsoft.com/en-us/dotnet/csharp/nullable-references), users who have not enabled nullable reference checking can still pass `null` in places Cesil has documented that is illegal.
 
 All public methods taking non-nullable reference type parameters must assert that the type is truly non-null as soon as reasonably possible.
 
-Use [`Utils.CheckArgumentNull<T>(T, string)`](TODO) to implement these checks.
+Use [`Utils.CheckArgumentNull<T>(T, string)`](https://github.com/kevin-montrose/Cesil/blob/master/Cesil/Common/Utils.cs#L110) to implement these checks.
 
 <a name="parameters" />
 
 ## Parameter names must be whitelisted
 
-As of [C# 4? introduction of named parameters](TODO), parameter names are now part of a library's public interface.  To prevent a proliferation of parameter names, all Cesil's paramters are white listed in `PublicInterfaceTests.ParameterNamesApproved()`.
+As of [C# 4 introduction of named parameters](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/named-and-optional-arguments), parameter names are now part of a library's public interface.  To prevent a proliferation of parameter names, all Cesil's paramters are white listed in `PublicInterfaceTests.ParameterNamesApproved()`.
 
 If it makes sense, use an already whitelisted name for any new parameters.
 
@@ -146,9 +146,9 @@ Some guidelines were laid down two decards ago, and don't make a ton of sense if
 
 Inheritence as an extension point requires really careful planing, and the use cases that made more sense in the past can now be handled with extension methods or generics.
 
-In the rare cases where a class has many logical extension points, and subclassing thus makes sense, apply `IntentionallyExtensibleAttribute`.
+In the rare cases where a class has many logical extension points, and subclassing thus makes sense, apply [`IntentionallyExtensibleAttribute`](https://github.com/kevin-montrose/Cesil/blob/master/Cesil/Common/Attributes/IntentionallyExtensibleAttribute.cs).
 
-As an example, there is a single case of this in Cesil currently, and that's [`DefaultTypeDescriber`](TODO) - which implements "normal" .NET (de)serialization rules.  These rules are complicated, and have about a dozen decision making points that a user might want to augment.
+As an example, there is a single case of this in Cesil currently, and that's [`DefaultTypeDescriber`](https://kevin-montrose.github.io/Cesil/api/Cesil.DefaultTypeDescriber.html) - which implements "normal" .NET (de)serialization rules.  These rules are complicated, and have about a dozen decision making points that a user might want to augment.
 
 Internally, unsealed classes and inheritence are fine as implementation details.
 

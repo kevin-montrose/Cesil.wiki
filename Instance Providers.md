@@ -12,39 +12,39 @@
 
 # Introduction
 
-The [`InstanceProvider`](TODO) class provides a way to control how instances of a row are obtained during deserialization.  [`InstanceProviders`](TODO) are only used during static deserialization.
+The [`InstanceProvider`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html) class provides a way to control how instances of a row are obtained during deserialization.  [`InstanceProviders`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html) are only used during static deserialization.
 
 <a name="backers" />
 
 # Supported Backers
 
-[`InstanceProvider`](TODO) instances can be backed by constructors, methods, and delegates.
+[`InstanceProvider`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html) instances can be backed by constructors, methods, and delegates.
 
-Delegates and methods return a `bool` value where `true` indicates success and `false` indicates failure.  If a delegate or method fails and a fallback has been configured with [`Else(InstanceProvider)`](TODO) the fallback will be tried.
+Delegates and methods return a `bool` value where `true` indicates success and `false` indicates failure.  If a delegate or method fails and a fallback has been configured with [`Else(InstanceProvider)`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html#Cesil_InstanceProvider_Else_Cesil_InstanceProvider_) the fallback will be tried.
 
 <a name="constructors" />
 
 ## Constructors
 
-Only zero parameter constructors are can back [`InstanceProviders`](TODO), all other constructors must be mediated through a method or delegate.  You can create an [`InstanceProvider`](TODO) backed by a zero parameter constructor with the [`InstanceProvider.ForParameterlessConstructor(ConstructorInfo)`](TODO) method.
+Only zero parameter constructors are can back [`InstanceProviders`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html), all other constructors must be mediated through a method or delegate.  You can create an [`InstanceProvider`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html) backed by a zero parameter constructor with the [`InstanceProvider.ForParameterlessConstructor(ConstructorInfo)`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html#Cesil_InstanceProvider_ForParameterlessConstructor_ConstructorInfo_) method.
 
-Constructors are assumed to never fail, and therefore will never fallback to another [`InstanceProvider`](TODO).  If a constructor is failible, it should be wrapped in a method or delegate that detects failures and returns `false`.
+Constructors are assumed to never fail, and therefore will never fallback to another [`InstanceProvider`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html).  If a constructor is failible, it should be wrapped in a method or delegate that detects failures and returns `false`.
 
 <a name="delegates" />
 
 ## Delegates
 
-Any delegate of the form `bool Name(in ReadContext, out DesiredType)` can back an [`InstanceProvider`](TODO).
+Any delegate of the form `bool Name(in ReadContext, out DesiredType)` can back an [`InstanceProvider`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html).
 
-Cesil provides [`InstanceProviderDelegate<TInstance>`](TODO) and [`DynamicRowConverter.ForDelegate<TInstance>(InstanceProviderDelegate<TInstance>)`](TODO) which conform to this form.  You can also explicitly cast any delegate to [`InstanceProvider`](TODO), provided it is logically equivalent to [`InstanceProviderDelegate<TInstance>`](TODO).
+Cesil provides [`InstanceProviderDelegate<TInstance>`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProviderDelegate-1.html) and [`DynamicRowConverter.ForDelegate<TInstance>(InstanceProviderDelegate<TInstance>)`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html#Cesil_InstanceProvider_ForDelegate__1_Cesil_InstanceProviderDelegate___0__) which conform to this form.  You can also explicitly cast any delegate to [`InstanceProvider`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html), provided it is logically equivalent to [`InstanceProviderDelegate<TInstance>`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProviderDelegate-1.html).
 
-If a delegate backed [`InstanceProvider`](TODO) returns `false`, the [`InstanceProvider`](TODO) configured by [`Else(InstanceProvider)`](TODO) (if any) will be tried next.
+If a delegate backed [`InstanceProvider`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html) returns `false`, the [`InstanceProvider`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html) configured by [`Else(InstanceProvider)`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html#Cesil_InstanceProvider_Else_Cesil_InstanceProvider_) (if any) will be tried next.
 
 <a name="methods" />
 
 ## Methods
 
-Any static [`MethodInfo`](TODO) that exposes the same interface as [`InstanceProviderDelegate<TInstance>`](TODO) can back an [`InstanceProvider`](TODO).
+Any static [`MethodInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.methodinfo?view=netcore-3.0) that exposes the same interface as [`InstanceProviderDelegate<TInstance>`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProviderDelegate-1.html) can back an [`InstanceProvider`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html).
 
 Concretely, the method must:
 
@@ -54,24 +54,24 @@ Concretely, the method must:
    - The first parameter must be `in ReadContext`
    - The second parameter must be an `out` parameter of the desired type
 
-You can also explicitly cast any [`MethodInfo`](TODO) to [`InstanceProvider`](TODO), provided it is logically equivalent to [`InstanceProviderDelegate<TInstance>`](TODO).
+Use the [`InstanceProvider.ForMethod(MethodInfo)`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html#Cesil_InstanceProvider_ForMethod_MethodInfo_) method to create a [`InstanceProvider`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html) backed by a method.  You can also explicitly cast any [`MethodInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.methodinfo?view=netcore-3.0) to [`InstanceProvider`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html), provided it is logically equivalent to [`InstanceProviderDelegate<TInstance>`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProviderDelegate-1.html).
 
-If a method backed [`InstanceProvider`](TODO) returns `false`, the [`InstanceProvider`](TODO) configured by [`Else(InstanceProvider)`](TODO) (if any) will be tried next.
+If a method backed [`InstanceProvider`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html) returns `false`, the [`InstanceProvider`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html) configured by [`Else(InstanceProvider)`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html#Cesil_InstanceProvider_Else_Cesil_InstanceProvider_) (if any) will be tried next.
 
 <a name="chaining" />
 
 # Chaining With `Else(InstanceProvider)`
 
-Delegate and method backed [`InstanceProviders`](TODO) can fail, and indicate that by returning `false`.  If Cesil cannot obtain an instance due to these failures, an exception is raised.
+Delegate and method backed [`InstanceProviders`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html) can fail, and indicate that by returning `false`.  If Cesil cannot obtain an instance due to these failures, an exception is raised.
 
-To try another [`InstanceProvider`](TODO) after one fails, you chain them with the [`Else(InstanceProvider)`](TODO) method.  [`Else(InstanceProvider)`](TODO) specifies which [`InstanceProvider`](TODO) to try if the current one fails.
+To try another [`InstanceProvider`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html) after one fails, you chain them with the [`Else(InstanceProvider)`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html#Cesil_InstanceProvider_Else_Cesil_InstanceProvider_) method.  [`Else(InstanceProvider)`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html#Cesil_InstanceProvider_Else_Cesil_InstanceProvider_) specifies which [`InstanceProvider`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html) to try if the current one fails.
 
-[`Else(InstanceProvider)`](TODO) returns a new [`InstanceProvider`](TODO), the original is not modified.
+[`Else(InstanceProvider)`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html#Cesil_InstanceProvider_Else_Cesil_InstanceProvider_) returns a new [`InstanceProvider`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html), the original is not modified.
 
-If a [`InstanceProvider`](TODO) already has fallback [`InstanceProvider`](TODO) specified, the one passed to [`Else(InstanceProvider)`](TODO) will be tried after all the others have failed.  Conceptually, [`Else(InstanceProvider)`](TODO) adds a [`InstanceProvider`](TODO) to the end of a list of fallbacks to try.
+If a [`InstanceProvider`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html) already has a fallback [`InstanceProvider`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html) specified, the one passed to [`Else(InstanceProvider)`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html#Cesil_InstanceProvider_Else_Cesil_InstanceProvider_) will be tried after all the others have failed.  Conceptually, [`Else(InstanceProvider)`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html#Cesil_InstanceProvider_Else_Cesil_InstanceProvider_) adds a [`InstanceProvider`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html) to the end of a list of fallbacks to try.
 
 <a name="casts" />
 
 # Explicit Casts
 
-Cesil provides [explicit casts](TODO) [`MethodInfo`](TODO), [`ConstructorInfo`](TODO) and [`Delegate`](TODO) to [`InstanceProvider`](TODO).  These are roughly equivalent to calling the static `ForXXX(...)` methods on [`InstanceProvider`](TODO), but differ by allowing `null`  values.
+Cesil provides [explicit casts](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/conversions#explicit-conversions) [`MethodInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.methodinfo?view=netcore-3.0), [`ConstructorInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.constructorinfo?view=netcore-3.0) and [`Delegate`](https://docs.microsoft.com/en-us/dotnet/api/system.delegate?view=netcore-3.0) to [`InstanceProvider`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html).  These are roughly equivalent to calling the static `ForXXX(...)` methods on [`InstanceProvider`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html), but differ by allowing `null`  values.

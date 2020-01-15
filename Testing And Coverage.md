@@ -10,7 +10,7 @@
 
 # Introduction
 
-Cesil has an extensive test suite, using the [XUnit](TODO) framework, in the [Cesil.Tests project](TODO).  The test suite aims for complete coverage of all branches and configuration options, as well as error cases.
+Cesil has an extensive test suite, using the [XUnit](https://xunit.net/) framework, in the [Cesil.Tests project](https://github.com/kevin-montrose/Cesil/tree/master/Cesil.Tests).  The test suite aims for complete coverage of all branches and configuration options, as well as error cases.
 
 Cesil.Tests is built without nullable reference types (that is, it is 'null oblivious') to make testing appropriate detection of null errors simpler.
 
@@ -18,7 +18,7 @@ Cesil.Tests is built without nullable reference types (that is, it is 'null obli
 
 # Running Tests
 
-Tests can be run with any runner that understands [XUnit](TODO) tests.  Two such runners are [Visual Studio's built-in runner](TODO), and [`dotnet test`](TODO).
+Tests can be run with any runner that understands [XUnit](https://xunit.net/) tests.  Two such runners are [Visual Studio's built-in runner](https://docs.microsoft.com/en-us/visualstudio/test/getting-started-with-unit-testing?view=vs-2019), and [`dotnet test`](https://docs.microsoft.com/en-us/dotnet/core/tools/dotnet-test?tabs=netcore21).
 
 Certain cases are only explored in `DEBUG` builds, as they depend on instrumentation that is removed in `RELEASE` builds.
 
@@ -30,7 +30,7 @@ Cesil.Tests has a number of helpers that automate testing of certain functionali
 
 Automated functionality tests cover:
 
- - Leaking `IMemoryOwner<char>`
+ - Leaking [`IMemoryOwner<char>`](https://docs.microsoft.com/en-us/dotnet/api/system.buffers.memorypool-1?view=netcore-3.0)
  - Small buffer configurations
  - Fast-path short circuiting to avoid `await`s
  - Cancellation
@@ -53,7 +53,7 @@ There are eight helpers, one for each combination of "sync/async", "static/dynam
  - `Helpers.RunSyncDynamicReaderVariants`
  - `Helpers.RunSyncDynamicWriterVariants`
 
-Every helper will check for leaks using an instrumented [`MemoryPool<char>`](TODO).
+Every helper will check for leaks using an instrumented [`MemoryPool<char>`](https://docs.microsoft.com/en-us/dotnet/api/system.buffers.memorypool-1?view=netcore-3.0).
 
 Every helper will run with a modified [[Options|Options]] that reduces certain buffers to their minimum size.
 
@@ -61,13 +61,13 @@ Every async helper will automate testing of different fast-path transition point
 
 Every async helper will also automate testing that cancellation leaves the created reader/writer in a "poisoned" state.  It will also test that cancellation doesn't leave any resources undisposed.  This relies upon using `AwaitHelper.CheckCancellation(...)` and `AwaitHelper.ConfigureCancellableAwait(...)` in Cesil code.
 
-The [`IDisposalTests.IDisposable`](TODO) and [`IDisposalTests.IAsyncDisposable`](TODO) tests ensure that their respective interfaces are correctly implemented.  "Correctly implemented" means that double-disposal doesn't error and that all public members throw an [`ObjectDisposedException`](TODO) if accessed after being disposed.  These tests rely on types implementing `ITestableDisposable` and `ITestableAsyncDisposable` instead of directly implementing `IDisposable` and `IDisposableAsync`.
+The [`IDisposalTests.IDisposable`](https://github.com/kevin-montrose/Cesil/blob/23f69453393ddb1d7b41c032f13792815c9a5127/Cesil.Tests/DisposalTests.cs#L33) and [`IDisposalTests.IAsyncDisposable`](https://github.com/kevin-montrose/Cesil/blob/23f69453393ddb1d7b41c032f13792815c9a5127/Cesil.Tests/DisposalTests.cs#L1502) tests ensure that their respective interfaces are correctly implemented.  "Correctly implemented" means that double-disposal doesn't error and that all public members throw an [`ObjectDisposedException`](https://docs.microsoft.com/en-us/dotnet/api/system.objectdisposedexception?view=netcore-3.0) if accessed after being disposed.  These tests rely on types implementing `ITestableDisposable` and `ITestableAsyncDisposable` instead of directly implementing `IDisposable` and `IDisposableAsync`.
 
 <a name="coverage" />
 
 # Code Coverage
 
-Cesil uses [`OpenCover`](TODO) to produce test coverage reports.  Unfortunately this only runs on Windows at the moment.
+Cesil uses [`OpenCover`](https://github.com/OpenCover/opencover) to produce test coverage reports.  Unfortunately this only runs on Windows at the moment.
 
 In order to produce a report, run `RunCodeCoverage.bat` in Cesil's root directory, this will place a report in the `TestCoverageResults` folder.
 

@@ -12,65 +12,65 @@
 
 # Introduction
 
-Cesil provides the [`CesilUtils`](TODO) class which has a number of methods for quickly reading and writing data to and from streams or files.  These methods are not the most performant or most configurable ways to use Cesil, but they are very quick to use.
+Cesil provides the [`CesilUtils`](https://kevin-montrose.github.io/Cesil/api/Cesil.CesilUtils.html) class which has a number of methods for quickly reading and writing data to and from streams or files.  These methods are not the most performant or most configurable ways to use Cesil, but they are very quick to use.
 
 <a name="reading"/>
 
 # Reading
 
-[`CesilUtils`](TODO) exposes the following methods for quick reading:
+[`CesilUtils`](https://kevin-montrose.github.io/Cesil/api/Cesil.CesilUtils.html) exposes the following methods for quick reading:
 
- - [`IEnumerable<TRow> Enumerate<TRow>(TextReader, Options?, object?)`](TODO)
+ - [`IEnumerable<TRow> Enumerate<TRow>(TextReader, Options?, object?)`](https://kevin-montrose.github.io/Cesil/api/Cesil.CesilUtils.html#Cesil_CesilUtils_Enumerate__1_TextReader_Cesil_Options_System_Object_)
    * Enumerate static rows off the reader with an optional [[Options|Options]] and [[context object|Contexts]]
- - [`IEnumerable<TRow> EnumerateFromFile<TRow>(string, Options?, object?)`](TODO)
+ - [`IEnumerable<TRow> EnumerateFromFile<TRow>(string, Options?, object?)`](https://kevin-montrose.github.io/Cesil/api/Cesil.CesilUtils.html#Cesil_CesilUtils_EnumerateFromFile__1_System_String_Cesil_Options_System_Object_)
    * Enumerate static rows off the reader with an optional [[Options|Options]] and [[context object|Contexts]] from a file
- - [`IEnumerable<dynamic> EnumerateDynamic(TextReader, Options?, object?)`](TODO)
+ - [`IEnumerable<dynamic> EnumerateDynamic(TextReader, Options?, object?)`](https://kevin-montrose.github.io/Cesil/api/Cesil.CesilUtils.html#Cesil_CesilUtils_EnumerateDynamic_TextReader_Cesil_Options_System_Object_)
    * Enumerate dynamic rows off the reader with an optional [[Options|Options]] and [[context object|Contexts]]
- - [`IEnumerable<dynamic> EnumerateDynamicFromFile(string, Options?, object?)`](TODO)
+ - [`IEnumerable<dynamic> EnumerateDynamicFromFile(string, Options?, object?)`](https://kevin-montrose.github.io/Cesil/api/Cesil.CesilUtils.html#Cesil_CesilUtils_EnumerateDynamicFromFile_System_String_Cesil_Options_System_Object_)
    * Enumerate dynamic rows off the reader with an optional [[Options|Options]] and [[context object|Contexts]] from a file
- - [`IAsyncEnumerable<TRow> EnumerateAsync<TRow>(TextReader, Options?, object?, CancellationToken)`](TODO)
-   * Enumerate static rows asynchronously off the reader with an optional [[Options|Options]], [[context object|Contexts]], and [`CancellationToken`](TODO)
- - [`IAsyncEnumerable<TRow> EnumerateFromFileAsync<TRow>(string, Options?, object?, CancellationToken)`](TODO)
-   * Enumerate static rows asynchronously off the reader with an optional [[Options|Options]], [[context object|Contexts]], and [`CancellationToken`](TODO) from a file
- - [`IAsyncEnumerable<dynamic> EnumerateDynamicAsync(TextReader, Options?, object?, CancellationToken)`](TODO)
-   * Enumerate dynamic rows asynchronously off the reader with an optional [[Options|Options]], [[context object|Contexts]], and [`CancellationToken`](TODO)
- - [`IAsyncEnumerable<dynamic> EnumerateDynamicFromFileAsync(TextReader, Options?, object?, CancellationToken)`](TODO)
-   * Enumerate dynamic rows asynchronously off the reader with an optional [[Options|Options]], [[context object|Contexts]], and [`CancellationToken`](TODO) from a file
+ - [`IAsyncEnumerable<TRow> EnumerateAsync<TRow>(TextReader, Options?, object?, CancellationToken)`](https://kevin-montrose.github.io/Cesil/api/Cesil.CesilUtils.html#Cesil_CesilUtils_EnumerateAsync__1_TextReader_Cesil_Options_System_Object_CancellationToken_)
+   * Enumerate static rows asynchronously off the reader with an optional [[Options|Options]], [[context object|Contexts]], and [`CancellationToken`](https://docs.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken.none?view=netcore-3.0)
+ - [`IAsyncEnumerable<TRow> EnumerateFromFileAsync<TRow>(string, Options?, object?, CancellationToken)`](https://kevin-montrose.github.io/Cesil/api/Cesil.CesilUtils.html#Cesil_CesilUtils_EnumerateFromFileAsync__1_System_String_Cesil_Options_System_Object_CancellationToken_)
+   * Enumerate static rows asynchronously off the reader with an optional [[Options|Options]], [[context object|Contexts]], and [`CancellationToken`](https://docs.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken.none?view=netcore-3.0) from a file
+ - [`IAsyncEnumerable<dynamic> EnumerateDynamicAsync(TextReader, Options?, object?, CancellationToken)`](https://kevin-montrose.github.io/Cesil/api/Cesil.CesilUtils.html#Cesil_CesilUtils_EnumerateDynamicAsync_TextReader_Cesil_Options_System_Object_CancellationToken_)
+   * Enumerate dynamic rows asynchronously off the reader with an optional [[Options|Options]], [[context object|Contexts]], and [`CancellationToken`](https://docs.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken.none?view=netcore-3.0)
+ - [`IAsyncEnumerable<dynamic> EnumerateDynamicFromFileAsync(TextReader, Options?, object?, CancellationToken)`](https://kevin-montrose.github.io/Cesil/api/Cesil.CesilUtils.html#Cesil_CesilUtils_EnumerateDynamicFromFileAsync_System_String_Cesil_Options_System_Object_CancellationToken_)
+   * Enumerate dynamic rows asynchronously off the reader with an optional [[Options|Options]], [[context object|Contexts]], and [`CancellationToken`](https://docs.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken.none?view=netcore-3.0) from a file
 
 All returned enumerations are lazy, that is work will happen as you enumerate them.
 
-When reading from a file, Cesil will attempt to detect encodings automatically using the [`StreamReader`](TODO) byte-order mark (BOM) inspection logic.
+When reading from a file, Cesil will attempt to detect encodings automatically using the [`StreamReader`](https://docs.microsoft.com/en-us/dotnet/api/system.io.streamreader?view=netcore-3.0) byte-order mark (BOM) inspection logic.
 
 <a name="writing"/>
 
 # Writing
 
-[`CesilUtils`](TODO) exposes the following methods for quick reading:
+[`CesilUtils`](https://kevin-montrose.github.io/Cesil/api/Cesil.CesilUtils.html) exposes the following methods for quick reading:
 
- - [`void Write<TRow>(IEnumerable<TRow>, TextWriter, Options?, object?)`](TODO)
+ - [`void Write<TRow>(IEnumerable<TRow>, TextWriter, Options?, object?)`](https://kevin-montrose.github.io/Cesil/api/Cesil.CesilUtils.html#Cesil_CesilUtils_Write__1_System_Collections_Generic_IEnumerable___0__TextWriter_Cesil_Options_System_Object_)
    * Write static rows to the writer with an optional [[Options|Options]] and [[context object|Contexts]]
- - [`void WriteToFile<TRow>(IEnumerable<TRow>, string, Options?, object?)`](TODO)
+ - [`void WriteToFile<TRow>(IEnumerable<TRow>, string, Options?, object?)`](https://kevin-montrose.github.io/Cesil/api/Cesil.CesilUtils.html#Cesil_CesilUtils_WriteToFile__1_System_Collections_Generic_IEnumerable___0__System_String_Cesil_Options_System_Object_)
    * Write static rows to the writer with an optional [[Options|Options]] and [[context object|Contexts]] to a file
- - [`void WriteDynamic(IEnumerable<dynamic>, TextWriter, Options?, object?)`](TODO)
+ - [`void WriteDynamic(IEnumerable<dynamic>, TextWriter, Options?, object?)`](https://kevin-montrose.github.io/Cesil/api/Cesil.CesilUtils.html#Cesil_CesilUtils_WriteDynamic_System_Collections_Generic_IEnumerable_System_Object__TextWriter_Cesil_Options_System_Object_)
    * Write dynamic rows to the writer with an optional [[Options|Options]] and [[context object|Contexts]]
- - [`void WriteDynamicToFile(IEnumerable<dynamic>, TextWriter, Options?, object?)`](TODO)
+ - [`void WriteDynamicToFile(IEnumerable<dynamic>, TextWriter, Options?, object?)`](https://kevin-montrose.github.io/Cesil/api/Cesil.CesilUtils.html#Cesil_CesilUtils_WriteDynamicToFile_System_Collections_Generic_IEnumerable_System_Object__System_String_Cesil_Options_System_Object_)
    * Write dynamic rows to the writer with an optional [[Options|Options]] and [[context object|Contexts]] to a file
- - [`ValueTask WriteAsync<TRow>(IEnumerable<TRow>, TextWriter, Options?, object?, CancellationToken)`](TODO)
-   * Write static rows to the writer asynchronously with an optional [[Options|Options]] and [[context object|Contexts]]
- - [`ValueTask WriteAsync<TRow>(IAsyncEnumerable<TRow>, TextWriter, Options?, object?, CancellationToken)`](TODO)
-   * Write static rows to the writer asynchronously with an optional [[Options|Options]] and [[context object|Contexts]]
- - [`ValueTask WriteDynamicAsync(IEnumerable<dynamic>, TextWriter, Options?, object?, CancellationToken)`](TODO)
-   * Write dynamic rows to the writer asynchronously with an optional [[Options|Options]] and [[context object|Contexts]]
-- [`ValueTask WriteDynamicAsync(IAsyncEnumerable<dynamic>, TextWriter, Options?, object?, CancellationToken)`](TODO)
-   * Write dynamic rows to the writer asynchronously with an optional [[Options|Options]] and [[context object|Contexts]]
- - [`ValueTask WriteToFileAsync<TRow>(IEnumerable<TRow>, string, Options?, object?, CancellationToken)`](TODO)
-   * Write static rows to the writer asynchronously with an optional [[Options|Options]] and [[context object|Contexts]] to a file
- - [`ValueTask WriteToFileAsync<TRow>(IAsyncEnumerable<TRow>, string, Options?, object?, CancellationToken)`](TODO)
-   * Write static rows to the writer asynchronously with an optional [[Options|Options]] and [[context object|Contexts]] to a file
- - [`ValueTask WriteDynamicToFileAsync(IEnumerable<dynamic>, string, Options?, object?, CancellationToken)`](TODO)
-   * Write dynamic rows to the writer asynchronously with an optional [[Options|Options]] and [[context object|Contexts]] to a file
- - [`ValueTask WriteDynamicToFileAsync(IAsyncEnumerable<dynamic>, string, Options?, object?, CancellationToken)`](TODO)
-   * Write dynamic rows to the writer asynchronously with an optional [[Options|Options]] and [[context object|Contexts]] to a file
+ - [`ValueTask WriteAsync<TRow>(IEnumerable<TRow>, TextWriter, Options?, object?, CancellationToken)`](https://kevin-montrose.github.io/Cesil/api/Cesil.CesilUtils.html#Cesil_CesilUtils_WriteAsync__1_System_Collections_Generic_IEnumerable___0__TextWriter_Cesil_Options_System_Object_CancellationToken_)
+   * Write static rows to the writer asynchronously with an optional [[Options|Options]], [[context object|Contexts]], and [`CancellationToken`](https://docs.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken.none?view=netcore-3.0)
+ - [`ValueTask WriteAsync<TRow>(IAsyncEnumerable<TRow>, TextWriter, Options?, object?, CancellationToken)`](https://kevin-montrose.github.io/Cesil/api/Cesil.CesilUtils.html#Cesil_CesilUtils_WriteAsync__1_IAsyncEnumerable___0__TextWriter_Cesil_Options_System_Object_CancellationToken_)
+   * Write static rows to the writer asynchronously with an optional [[Options|Options]], [[context object|Contexts]], and [`CancellationToken`](https://docs.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken.none?view=netcore-3.0)
+ - [`ValueTask WriteDynamicAsync(IEnumerable<dynamic>, TextWriter, Options?, object?, CancellationToken)`](https://kevin-montrose.github.io/Cesil/api/Cesil.CesilUtils.html#Cesil_CesilUtils_WriteDynamicAsync_System_Collections_Generic_IEnumerable_System_Object__TextWriter_Cesil_Options_System_Object_CancellationToken_)
+   * Write dynamic rows to the writer asynchronously with an optional [[Options|Options]], [[context object|Contexts]], and [`CancellationToken`](https://docs.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken.none?view=netcore-3.0)
+- [`ValueTask WriteDynamicAsync(IAsyncEnumerable<dynamic>, TextWriter, Options?, object?, CancellationToken)`](https://kevin-montrose.github.io/Cesil/api/Cesil.CesilUtils.html#Cesil_CesilUtils_WriteDynamicAsync_IAsyncEnumerable_System_Object__TextWriter_Cesil_Options_System_Object_CancellationToken_)
+   * Write dynamic rows to the writer asynchronously with an optional [[Options|Options]], [[context object|Contexts]], and [`CancellationToken`](https://docs.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken.none?view=netcore-3.0)
+ - [`ValueTask WriteToFileAsync<TRow>(IEnumerable<TRow>, string, Options?, object?, CancellationToken)`](https://kevin-montrose.github.io/Cesil/api/Cesil.CesilUtils.html#Cesil_CesilUtils_WriteToFileAsync__1_System_Collections_Generic_IEnumerable___0__System_String_Cesil_Options_System_Object_CancellationToken_)
+   * Write static rows to the writer asynchronously with an optional [[Options|Options]], [[context object|Contexts]], and [`CancellationToken`](https://docs.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken.none?view=netcore-3.0) to a file
+ - [`ValueTask WriteToFileAsync<TRow>(IAsyncEnumerable<TRow>, string, Options?, object?, CancellationToken)`](https://kevin-montrose.github.io/Cesil/api/Cesil.CesilUtils.html#Cesil_CesilUtils_WriteToFileAsync__1_IAsyncEnumerable___0__System_String_Cesil_Options_System_Object_CancellationToken_)
+   * Write static rows to the writer asynchronously with an optional [[Options|Options]], [[context object|Contexts]], and [`CancellationToken`](https://docs.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken.none?view=netcore-3.0) to a file
+ - [`ValueTask WriteDynamicToFileAsync(IEnumerable<dynamic>, string, Options?, object?, CancellationToken)`](https://kevin-montrose.github.io/Cesil/api/Cesil.CesilUtils.html#Cesil_CesilUtils_WriteDynamicToFileAsync_System_Collections_Generic_IEnumerable_System_Object__System_String_Cesil_Options_System_Object_CancellationToken_)
+   * Write dynamic rows to the writer asynchronously with an optional [[Options|Options]], [[context object|Contexts]], and [`CancellationToken`](https://docs.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken.none?view=netcore-3.0) to a file
+ - [`ValueTask WriteDynamicToFileAsync(IAsyncEnumerable<dynamic>, string, Options?, object?, CancellationToken)`](https://kevin-montrose.github.io/Cesil/api/Cesil.CesilUtils.html#Cesil_CesilUtils_WriteDynamicToFileAsync_IAsyncEnumerable_System_Object__System_String_Cesil_Options_System_Object_CancellationToken_)
+   * Write dynamic rows to the writer asynchronously with an optional [[Options|Options]], [[context object|Contexts]], and [`CancellationToken`](https://docs.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken.none?view=netcore-3.0) to a file
 
 When writing to a file, Cesil will create the file (overwriting it if it already exists) and use the UTF-8 encoding when writing data.
 
@@ -78,13 +78,13 @@ When writing to a file, Cesil will create the file (overwriting it if it already
 
 # Inefficiency
 
-Using [`CesilUtils`](TODO) introduces the following inefficiencies:
+Using [`CesilUtils`](https://kevin-montrose.github.io/Cesil/api/Cesil.CesilUtils.html) introduces the following inefficiencies:
 
 <a name="config" />
 
 ## IBoundConfiguration<TRow> Cannot Be Reused
 
-[`CesilUtils`](TODO) has to make a new [[configuration|Configurations]] object for each invocation.  This involves extensively consulting the [`ITypeDescriber`](TODO) of the given (or default) [[Options|Options]], and generating some code for reading or writing members of various types.  Explicitly creating and managing your [`IBoundConfiguration<TRow>`](TODO) will let you re-use this work.
+[`CesilUtils`](https://kevin-montrose.github.io/Cesil/api/Cesil.CesilUtils.html) has to make a new [[configuration|Configurations]] object for each invocation.  This involves extensively consulting the [`ITypeDescriber`](https://kevin-montrose.github.io/Cesil/api/Cesil.ITypeDescriber.html) of the given (or default) [[Options|Options]], and generating some code for reading or writing members of various types.  Explicitly creating and managing your [`IBoundConfiguration<TRow>`](https://kevin-montrose.github.io/Cesil/api/Cesil.IBoundConfiguration-1.html) will let you re-use this work.
 
 This inefficiency is only present if your code repeatedly reads or writes the same types with the same [[Options|Options]], giving you an opportunity to benefit from re-using the work.
 
@@ -92,7 +92,7 @@ This inefficiency is only present if your code repeatedly reads or writes the sa
 
 ## Async Fast Paths in IAsyncReader<TRow> And IAsyncWriter<TRow>
 
-The `async` code behind the interfaces goes through substantial effort to avoid using any `async` machinery _if_ the code can complete synchronously without blocking.  By constrast, the code behind [`CesilUtils`](TODO) is relatively simple and naive - only leveraging [`ValueTask`](TODO) to avoid unnecessary allocations.
+The `async` code behind the interfaces goes through substantial effort to avoid using any `async` machinery _if_ the code can complete synchronously without blocking.  By constrast, the code behind [`CesilUtils`](https://kevin-montrose.github.io/Cesil/api/Cesil.CesilUtils.html) is relatively simple and naive - only leveraging [`ValueTask`](https://docs.microsoft.com/en-us/dotnet/api/system.threading.tasks.valuetask?view=netcore-3.0) to avoid unnecessary allocations.
 
 This inefficiency is only likely to matter in very hot code paths where completing synchronously is commonplace.
 
@@ -100,13 +100,13 @@ This inefficiency is only likely to matter in very hot code paths where completi
 
 ## Control
 
-The various [[reading|Reading]], [[writing|Writing]], and [[configuration|Configurations]] interfaces provide many methods that allow to control exactly what Cesil does in a fine grained manner.  By contrast, [`CesilUtils`](TODO) only supports lazily reading and writing batches of rows to streams or files.
+The various [[reading|Reading]], [[writing|Writing]], and [[configuration|Configurations]] interfaces provide many methods that allow to control exactly what Cesil does in a fine grained manner.  By contrast, [`CesilUtils`](https://kevin-montrose.github.io/Cesil/api/Cesil.CesilUtils.html) only supports lazily reading and writing batches of rows to streams or files.
 
-An incomplete list of things you can do with Cesil, but not directly with [`CesilUtils`](TODO) is:
+An incomplete list of things you can do with Cesil, but not directly with [`CesilUtils`](https://kevin-montrose.github.io/Cesil/api/Cesil.CesilUtils.html) is:
  - read/write single rows
  - read directly into collections other than `IEnumerable<T>` and `IAsyncEnumerable<T>`
  - read/write comments
  - precisely control when things are disposed
- - read from a [`PipeReader`](TODO) or a [`ReadOnlySequence<char|byte>`](TODO)
- - write to a [`PipeWriter`](TODO) or an [`IBufferWriter<char|byte>`](TODO)
+ - read from a [`PipeReader`](https://docs.microsoft.com/en-us/dotnet/api/system.io.pipelines.pipereader?view=dotnet-plat-ext-3.0) or a [`ReadOnlySequence<char|byte>`](https://docs.microsoft.com/en-us/dotnet/api/system.buffers.readonlysequence-1?view=netcore-3.0)
+ - write to a [`PipeWriter`](https://docs.microsoft.com/en-us/dotnet/api/system.io.pipelines.pipewriter?view=dotnet-plat-ext-3.0) or an [`IBufferWriter<char|byte>`](https://docs.microsoft.com/en-us/dotnet/api/system.buffers.ibufferwriter-1?view=netcore-3.0)
  - reuse or pre-allocate rows to be populated when reading

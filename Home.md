@@ -189,33 +189,33 @@ For more detail, see [[Writing|Writing]].
 
 Cesil can read and write to a number of different "stream" types, classes or interfaces that conceptually model streams of data.
 
-For [[synchronously reading|Reading#synchronous]] with the [`IReader<TRow>`](TODO) interface, Cesil supports:
+For [[synchronously reading|Reading#synchronous]] with the [`IReader<TRow>`](https://kevin-montrose.github.io/Cesil/api/Cesil.IReader-1.html) interface, Cesil supports:
 
- - [`ReadOnlySequence<byte>`](TODO) with an accompanying [`Encoding`](TODO)
- - [`ReadOnlySequence<char>`](TODO)
- - [`TextReader`](TODO)
+ - [`ReadOnlySequence<byte>`](https://docs.microsoft.com/en-us/dotnet/api/system.buffers.readonlysequence-1?view=netcore-3.0) with an accompanying [`Encoding`](https://docs.microsoft.com/en-us/dotnet/api/system.text.encoding?view=netcore-3.0)
+ - [`ReadOnlySequence<char>`](https://docs.microsoft.com/en-us/dotnet/api/system.buffers.readonlysequence-1?view=netcore-3.0)
+ - [`TextReader`](https://docs.microsoft.com/en-us/dotnet/api/system.io.textreader?view=netcore-3.0)
 
-For [[asynchronously reading|Reading#asynchronous]] with the [`IAsyncReader<TRow>`](TODO) interface, Cesil supports:
+For [[asynchronously reading|Reading#asynchronous]] with the [`IAsyncReader<TRow>`](https://kevin-montrose.github.io/Cesil/api/Cesil.IAsyncReader-1.html) interface, Cesil supports:
 
- - [`PipeReader`](TODO) with an accompanying [`Encoding`](TODO)
- - [`TextReader`](TODO)
+ - [`PipeReader`](https://docs.microsoft.com/en-us/dotnet/api/system.io.pipelines.pipereader?view=dotnet-plat-ext-3.0) with an accompanying [`Encoding`](https://docs.microsoft.com/en-us/dotnet/api/system.text.encoding?view=netcore-3.0)
+ - [`TextReader`](https://docs.microsoft.com/en-us/dotnet/api/system.io.textreader?view=netcore-3.0)
 
-For [[synchronously writing|Writing#synchronous]] with the [`IWriter<TRow>`](TODO) interface, Cesil supports:
+For [[synchronously writing|Writing#synchronous]] with the [`IWriter<TRow>`](https://kevin-montrose.github.io/Cesil/api/Cesil.IWriter-1.html) interface, Cesil supports:
 
- - [`IBufferWriter<byte>`](TODO) with an accompanying [`Encoding`](TODO)
- - [`IBufferWriter<char>`](TODO)
- - [`TextWriter`](TODO)
+ - [`IBufferWriter<byte>`](https://docs.microsoft.com/en-us/dotnet/api/system.buffers.ibufferwriter-1?view=netcore-3.0) with an accompanying [`Encoding`](https://docs.microsoft.com/en-us/dotnet/api/system.text.encoding?view=netcore-3.0)
+ - [`IBufferWriter<char>`](https://docs.microsoft.com/en-us/dotnet/api/system.buffers.ibufferwriter-1?view=netcore-3.0)
+ - [`TextWriter`](https://docs.microsoft.com/en-us/dotnet/api/system.io.textwriter?view=netcore-3.0)
 
-For [[asynchronously writing|Writing#asynchronous]] with the [`IAsyncWriter<TRow>`](TODO) interface, Cesil supports:
+For [[asynchronously writing|Writing#asynchronous]] with the [`IAsyncWriter<TRow>`](https://kevin-montrose.github.io/Cesil/api/Cesil.IAsyncWriter-1.html) interface, Cesil supports:
 
- - [`PipeWriter`](TODO) with an accompanying [`Encoding`](TODO)
- - [`TextWriter`](TODO)
+ - [`PipeWriter`](https://docs.microsoft.com/en-us/dotnet/api/system.io.pipelines.pipewriter?view=dotnet-plat-ext-3.0) with an accompanying [`Encoding`](https://docs.microsoft.com/en-us/dotnet/api/system.text.encoding?view=netcore-3.0)
+ - [`TextWriter`](https://docs.microsoft.com/en-us/dotnet/api/system.io.textwriter?view=netcore-3.0)
 
 <a name="customization" />
 
 # Customization
 
-By default when dealing with concrete types, Cesil will use [`Options.Default`](TODO) which assumes:
+By default when dealing with concrete types, Cesil will use [`Options.Default`](https://kevin-montrose.github.io/Cesil/api/Cesil.Options.html#Cesil_Options_Default) which assumes:
 
  - You're working with CSVs
    * The value delimiter is a `,`
@@ -227,14 +227,14 @@ By default when dealing with concrete types, Cesil will use [`Options.Default`](
  - Types are (de)serialized in keeping with "normal" .NET conventions
    * This is covered in more detail in [[the Default Type Describer|Default Type Describer]]
  - The final row is NOT ended with a new line, when writing
- - Allocations come out of [`MemoryPool<char>.Shared`](TODO)
+ - Allocations come out of [`MemoryPool<char>.Shared`](https://docs.microsoft.com/en-us/dotnet/api/system.buffers.memorypool-1.shared?view=netcore-3.0)
  - Comments are not supported
  - Write buffering is enabled, but no size hint is given
  - Read buffering (which is always enabled) is not given a size hint
  - Dynamically read rows are disposed when the IReader or IAsyncReader that last returned them is disposed
  - Whitespace is preserved
 
-When dealing with `dynamic` (ie. using configurations obtained via [`Configuration.ForDynamic`](TODO)), Cesil will us `Options.DynamicDefault` which is identical to `Options.Default` _except_ that headers are not optional when reading, and are assumed to be present.
+When dealing with `dynamic` (ie. using configurations obtained via [`Configuration.ForDynamic`](https://kevin-montrose.github.io/Cesil/api/Cesil.Configuration.html#Cesil_Configuration_ForDynamic)), Cesil will us `Options.DynamicDefault` which is identical to `Options.Default` _except_ that headers are not optional when reading, and are assumed to be present.
 
 Every method on `Configuration` accepts an optional [[Options|Options]], which will be used instead of the defaults documented above if set.  Custom [[Options|Options]] can be built with an [[OptionsBuilder|Options#building]]. [[Options|Options]] are immutable, thread-safe, and can be safely used by many readers or writers at the same time.
 
@@ -248,14 +248,14 @@ You can read more about what Cesil considers [["normal" here|Default Type Descri
 
  - Requires any constructed types have a parameter-less constructor
  - Public properties are (de)serialized, provided they have public setters (for reading) and getters (for writing), and their type has a [[default formatter|Default Formatters]] and a [[default parser|Default Parsers]].
- - Any properties or fields with [`DataMemberAttribute`](TODO) are (de)serialized, subject to the same setter/getter and type rules as above
- - Name, Order, and IsRequired on [`DataMemberAtribute`](TODO) are respected
- - Any properties or fields with [`IgnoreDataMemberAttribute`](TODO) are ignored
+ - Any properties or fields with [`DataMemberAttribute`](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.serialization.datamemberattribute?view=netcore-3.0) are (de)serialized, subject to the same setter/getter and type rules as above
+ - Name, Order, and IsRequired on [`DataMemberAtribute`](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.serialization.datamemberattribute?view=netcore-3.0) are respected
+ - Any properties or fields with [`IgnoreDataMemberAttribute`](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.serialization.ignoredatamemberattribute?view=netcore-3.0) are ignored
  - `ShouldSerializeXXX()` and `ResetXXX()` methods are discovered and used for (de)serialized properties
 
 The above behavior applies to concrete types, when (de)serializing in a dynamic context Cesil falls back to that behavior for types that don't participate in the Dynamic Language Runtime.  For more details on dynamic behaviors, [read here](TODO).
 
-`DefaultTypeDescriber` is extensible, with a [[number of virtual methods documented here|Default Type Describer]].  Cesil actually works in terms of the [`ITypeDescriber` interface](TODO), which allows for behaviors that are completely unrelated to the "normal" .NET way.
+`DefaultTypeDescriber` is extensible, with a [[number of virtual methods documented here|Default Type Describer]].  Cesil actually works in terms of the [`ITypeDescriber` interface](https://kevin-montrose.github.io/Cesil/api/Cesil.ITypeDescriber.html), which allows for behaviors that are completely unrelated to the "normal" .NET way.
 
 <a name="performance" />
 

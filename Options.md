@@ -26,9 +26,9 @@
 
 # Introduction
 
-`Options` is an immutable classe, instances of which describe how to read and write a specific [Delimiter-Separated Value](https://en.wikipedia.org/wiki/Delimiter-separated_values) (DSV) format.  As an immutable class, `Options` instances are thread safe and equatable.
+[`Options`](https://kevin-montrose.github.io/Cesil/api/Cesil.Options.html) is an immutable classe, instances of which describe how to read and write a specific [Delimiter-Separated Value](https://en.wikipedia.org/wiki/Delimiter-separated_values) (DSV) format.  As an immutable class, [`Options`](https://kevin-montrose.github.io/Cesil/api/Cesil.Options.html) instances are thread safe and equatable.
 
-They are created using the [`OptionBuilder`](TODO) class.  `OptionsBuilders` are mutable, and therefore neither thread safe nor equatable.
+They are created using the [`OptionBuilder`](https://kevin-montrose.github.io/Cesil/api/Cesil.OptionsBuilder.html) class.  [`OptionBuilder`](https://kevin-montrose.github.io/Cesil/api/Cesil.OptionsBuilder.html) are mutable, and therefore neither thread safe nor equatable.
 
 <a name="available-options" />
 
@@ -50,11 +50,14 @@ This option is required, and must not be the same as [`Escaped Value Start And E
 
 ## Row Ending
 
-What character sequence ends a row, one of `RowEnding.CarriageReturn` (`\r`), `RowEnding.LineFeed` (`\n`), or `RowEnding.CarriageReturnLineFeed` (`\r\n`).
+What character sequence ends a row, as a [`RowEnding`](https://kevin-montrose.github.io/Cesil/api/Cesil.RowEnding.html) - one of:
+ - `RowEnding.CarriageReturn` (`\r`)
+ - `RowEnding.LineFeed` (`\n`)
+ - `RowEnding.CarriageReturnLineFeed` (`\r\n`).
 
 Typically this value is `RowEnding.CarriageReturnLineFeed`.
 
-Cesil supports [automatically detecting the row ending](TODO) on a per `IReader<T>`/`IAsyncReader<T>` basis with `RowEnding.Detect`.
+Cesil supports automatically detecting the row ending on a per [`IReader<T>`](https://kevin-montrose.github.io/Cesil/api/Cesil.IReader-1.html)/[`IAsyncReader<T>`](https://kevin-montrose.github.io/Cesil/api/Cesil.IAsyncReader-1.html) basis with `RowEnding.Detect`.
 
 This option is required.
 
@@ -86,13 +89,16 @@ If not set, attempting to write a value that contains [Escaped Value Start And E
 
 ## Read Header
 
-When reading, whether or not a header is expected to be present.
+When reading, whether or not a header is expected to be present as a [`ReadHeader`](https://kevin-montrose.github.io/Cesil/api/Cesil.ReadHeader.html) one of:
+ - `ReadHeader.Never`
+ - `ReadHeader.Always`
+ - `ReadHeader.Detect`
 
 If `ReadHeader.Never` and a header is present, will raise an exception.
 
 If `ReadHeader.Always` and a header is _not_ present, will raise an exception.
 
-If `ReadHeader.Detect` then Cesil will [automatically detect if a header is present](TODO).
+If `ReadHeader.Detect` then Cesil will automatically detect if a header is present.
 
 For `ReadHeader.Always` and `ReaderHeader.Detect` the order of columns in the header will influence the members set when reading, while with `ReadHeader.Never` whatever is returned by the configured [Type Describer](#type-describer) will be used unaltered.
 
@@ -102,7 +108,9 @@ This option is required.
 
 ## Write Header
 
-Whether or not to write headers, either `WriteHeader.Always` or `WriteHeader.Never` respectively.
+Whether or not to write headers, as a [`WriteHeader`](https://kevin-montrose.github.io/Cesil/api/Cesil.WriteHeader.html) - one of:
+ - `WriteHeader.Always` 
+ - `WriteHeader.Never`
 
 The order of columns in a header is determined by the configured [Type Describer](#type-describer).
 
@@ -112,9 +120,7 @@ This option is required.
 
 ## Type Describer
 
-Which [`ITypeDescriber`](TODO) to use to control what is read or written for a given type or `dynamic` instance.
-
-[`ITypeDescriber`](TODO) allows for extensive customization, [read more about it here](TODO).
+Which [`ITypeDescriber`](https://kevin-montrose.github.io/Cesil/api/Cesil.ITypeDescriber.html) to use to control what is read or written for a given type or `dynamic` instance.
 
 [[DefaultTypeDescriber|Default Type Describer]] implements "normal" .NET behavior, and should accomidate most needs.
 
@@ -124,7 +130,9 @@ This option is required.
 
 ## Write Trailing Row Ending
 
-Whether or not to end the last written row with a row ending, either `WriteTrailingRowEnding.Always` or `WriteTrailingRowEnding.Never` respectively.
+Whether or not to end the last written row with a row ending as a [`WriteTrailingRowEnding`](https://kevin-montrose.github.io/Cesil/api/Cesil.WriteTrailingRowEnding.html) - one of:
+ - `WriteTrailingRowEnding.Always` 
+ - `WriteTrailingRowEnding.Never`
 
 This option is required.
 
@@ -132,9 +140,9 @@ This option is required.
 
 ## Memory Pool
 
-The [`MemoryPool<char>`](TODO) Cesil will use during normal operations.
+The [`MemoryPool<char>`](https://docs.microsoft.com/en-us/dotnet/api/system.buffers.memorypool-1?view=netcore-3.0) Cesil will use during normal operations.
 
-While there are cases where Cesil still has to allocate "normally" (via `new` or similar), considerable effort is taken to avoid allocations.  For cases where temporary scratch space (including the buffers documented below) is needed, it is rented from the configured `MemoryPool<char>`.
+While there are cases where Cesil still has to allocate "normally" (via `new` or similar), considerable effort is taken to avoid allocations.  For cases where temporary scratch space (including the buffers documented below) is needed, it is rented from the configured [`MemoryPool<char>`](https://docs.microsoft.com/en-us/dotnet/api/system.buffers.memorypool-1?view=netcore-3.0).
 
 This option is required.
 
@@ -172,9 +180,9 @@ This option is not required.
 
 ## Dynamic Row Disposal
 
-When reading `dynamic` rows, resources may be allocated to back those rows.  This option controls when those resources are released.
+When reading `dynamic` rows, resources may be allocated to back those rows.  This option controls when those resources are released with a [`DynamicRowDisposal`](https://kevin-montrose.github.io/Cesil/api/Cesil.DynamicRowDisposal.html).
 
-For `DynamicRowDisposal.OnReaderDispose` all rows returned by an `IReader<dynamic>` or `IAsyncReader<dynamic>` are automatically disposed when the reader is disposed.
+For `DynamicRowDisposal.OnReaderDispose` all rows returned by an [`IReader<dynamic>`](https://kevin-montrose.github.io/Cesil/api/Cesil.IReader-1.html) or [`IAsyncReader<dynamic>`](https://kevin-montrose.github.io/Cesil/api/Cesil.IAsyncReader-1.html) are automatically disposed when the reader is disposed.
 
 For `DynamicRowDisposal.OnExplicitDispose` each row must be explicitly disposed with a call with `Dispose()`.
 
@@ -184,7 +192,7 @@ This option is required.
 
 ## Whitespace Treatment
 
-How to handle whitespace encountered while reading rows.  Whitespace is defined as any `char` for which [`Char.IsWhiteSpace(char)`](https://docs.microsoft.com/en-us/dotnet/api/system.char.iswhitespace?view=netcore-3.0) returns `true`.
+How to handle whitespace encountered while reading rows, with a [`WhitespaceTreatments`](https://kevin-montrose.github.io/Cesil/api/Cesil.WhitespaceTreatments.html).  Whitespace is defined as any `char` for which [`Char.IsWhiteSpace(char)`](https://docs.microsoft.com/en-us/dotnet/api/system.char.iswhitespace?view=netcore-3.0) returns `true`.
 
 This can be divided into two categories:
 
@@ -192,9 +200,9 @@ This can be divided into two categories:
  - What do with whitespace "inside" values
    * Note that if a cell isn't escaped (ie. it's not wrapped in quote, for CSV) then there's no distinction between "inside" and "outside"
 
-When there's whitespace "outside" of values, it is possible that the data cannot be parsed without specifying a `WhitespaceTreatments`.  For example `hello,  "world"` is often considered malformed CSV as `"` should be the first character in an escaped cell.
+When there's whitespace "outside" of values, it is possible that the data cannot be parsed without specifying a [`WhitespaceTreatments`](https://kevin-montrose.github.io/Cesil/api/Cesil.WhitespaceTreatments.html).  For example `hello,  "world"` is often considered malformed CSV as `"` should be the first character in an escaped cell.
 
-When there is whitespace inside of values, it is possible that converting from text to a more specific data type can fail.  For example, mapping the second cell in `foo,"   123"` to an `int` would fail under many circumstance because of the leading whitespace.  Specifying a custom [`Parser`](TODO) can handle this case, but Cesil can also do this automatically.
+When there is whitespace inside of values, it is possible that converting from text to a more specific data type can fail.  For example, mapping the second cell in `foo,"   123"` to an `int` would fail under many circumstance because of the leading whitespace.  Specifying a custom [`Parser`](https://kevin-montrose.github.io/Cesil/api/Cesil.Parser.html) can handle this case, but Cesil can also do this automatically.
 
 Set whitespace treatment to some combination of `WhitespaceTreatments.TrimBeforeValues`, `WhitespaceTreatments.TrimAfterValues`, `WhitespaceTreatments.TrimLeadingInValues`, and `WhitespaceTreatments.TrimTrailingInValues` to handle cases like those.
 
@@ -212,39 +220,39 @@ This option is not required, which results in the equivalent of `WhitespaceTreat
 
 # Building Options
 
-[`OptionsBuilder`](TODO) follows the [builder pattern](TODO), and in particular is patterend after .NET's [Immutable Collections](TODO).
+[`OptionBuilder`](https://kevin-montrose.github.io/Cesil/api/Cesil.OptionsBuilder.html) follows the [builder pattern](https://en.wikipedia.org/wiki/Builder_pattern), and in particular is patterend after .NET's [Immutable Collections](https://docs.microsoft.com/en-us/dotnet/api/system.collections.immutable?view=netcore-3.0).
 
 <a name="create-builder" />
 
 ## Creating An `OptionsBuilder`
 
-You can obtain an `OptionsBuilder` using one of these static methods:
+You can obtain an [`OptionBuilder`](https://kevin-montrose.github.io/Cesil/api/Cesil.OptionsBuilder.html) using one of these static methods:
 
- - `OptionsBuilder.CreateBuilder()`
-   * Creates an empty `OptionsBuilder`, you will need to set all required options
- - `OptionsBuilder.CreateBuilder(Options)`
-   * Creates an `OptionsBuilder` that has copied it's options from the given `Options`
- - `Options.CreateBuilder()`
-   * A convenience alias for `OptionsBuilder.CreateBuilder()`
- - `Options.CreateBuilder(Options)`
-   * A convenience alias for `OptionsBuilder.CreateBuilder(Options)`
+ - [`OptionsBuilder.CreateBuilder()`](https://kevin-montrose.github.io/Cesil/api/Cesil.OptionsBuilder.html#Cesil_OptionsBuilder_CreateBuilder)
+   * Creates an empty [`OptionBuilder`](https://kevin-montrose.github.io/Cesil/api/Cesil.OptionsBuilder.html), you will need to set all required options
+ - [`OptionsBuilder.CreateBuilder(Options)`](https://kevin-montrose.github.io/Cesil/api/Cesil.OptionsBuilder.html#Cesil_OptionsBuilder_CreateBuilder_Cesil_Options_)
+   * Creates an [`OptionBuilder`](https://kevin-montrose.github.io/Cesil/api/Cesil.OptionsBuilder.html) that has copied it's options from the given `Options`
+ - [`Options.CreateBuilder()`](https://kevin-montrose.github.io/Cesil/api/Cesil.Options.html#Cesil_Options_CreateBuilder)
+   * A convenience alias for [`OptionsBuilder.CreateBuilder()`](ttps://kevin-montrose.github.io/Cesil/api/Cesil.OptionsBuilder.html#Cesil_OptionsBuilder_CreateBuilder)
+ - [`Options.CreateBuilder(Options)`](https://kevin-montrose.github.io/Cesil/api/Cesil.Options.html#Cesil_Options_CreateBuilder_Cesil_Options_)
+   * A convenience alias for [`OptionsBuilder.CreateBuilder(Options)`](https://kevin-montrose.github.io/Cesil/api/Cesil.OptionsBuilder.html#Cesil_OptionsBuilder_CreateBuilder_Cesil_Options_)
 
 <a name="setting-options" />
 
 ## Setting Options
 
-Each public property on `Options` and `OptionsBuilder` has at least one corresponding `WithXXX(...)` method on `OptionsBuilder` which takes the new option value, and returns the now-modified `OptionsBuilder`.
+Each public property on [`Options`](https://kevin-montrose.github.io/Cesil/api/Cesil.Options.html) and [`OptionBuilder`](https://kevin-montrose.github.io/Cesil/api/Cesil.OptionsBuilder.html) has at least one corresponding `WithXXX(...)` method on [`OptionBuilder`](https://kevin-montrose.github.io/Cesil/api/Cesil.OptionsBuilder.html) which takes the new option value, and returns the now-modified [`OptionBuilder`](https://kevin-montrose.github.io/Cesil/api/Cesil.OptionsBuilder.html).
 
-For example, to set the expected row ending to `\r` call `OptionsBuilder.WithRowEnding(RowEnding.CarriageReturn)`.
+For example, to set the expected row ending to `\r` call [`OptionsBuilder.WithRowEnding(RowEnding.CarriageReturn)`](https://kevin-montrose.github.io/Cesil/api/Cesil.OptionsBuilder.html#Cesil_OptionsBuilder_WithRowEnding_Cesil_RowEnding_).
 
 <a name="creating-options" />
 
 ## Creating Options
 
-Call `OptionsBuilder.ToOptions()` to create a new `Options` instance with the current values on the `OptionsBuilder`.
+Call [`OptionsBuilder.ToOptions()`](https://kevin-montrose.github.io/Cesil/api/Cesil.OptionsBuilder.html#Cesil_OptionsBuilder_ToOptions) to create a new [`Options`](https://kevin-montrose.github.io/Cesil/api/Cesil.Options.html) instance with the current values on the [`OptionBuilder`](https://kevin-montrose.github.io/Cesil/api/Cesil.OptionsBuilder.html).
 
-After creating an `Options`, the `OptionsBuilder` can continue to be used - changes on the `OptionsBuilder` will not modify any previously created Options.
+After creating an [`Options`](https://kevin-montrose.github.io/Cesil/api/Cesil.Options.html), the `OptionsBuilder` can continue to be used - changes on the [`OptionBuilder`](https://kevin-montrose.github.io/Cesil/api/Cesil.OptionsBuilder.html) will not modify any previously created Options.
 
 # Thread Safety
 
-`Options` is immutable, while `OptionsBuilder` is mutable.  Accordingly, all members on `Options` are always thread safe and no members on `OptionsBuilder` can be safely accessed from multiple threads simultanously.
+[`Options`](https://kevin-montrose.github.io/Cesil/api/Cesil.Options.html) is immutable, while [`OptionBuilder`](https://kevin-montrose.github.io/Cesil/api/Cesil.OptionsBuilder.html) is mutable.  Accordingly, all members on [`Options`](https://kevin-montrose.github.io/Cesil/api/Cesil.Options.html) are always thread safe and no members on [`OptionBuilder`](https://kevin-montrose.github.io/Cesil/api/Cesil.OptionsBuilder.html) can be safely accessed from multiple threads simultanously.

@@ -18,7 +18,7 @@
 
 # Introduction
 
-Cesil has instances of [`Parser`](TODO) pre-made for most built-in .NET types.  These are used by the [[Default Type Describer|Default Type Describer]], and can be accessed separately with [`Parser.GetDefault(TypeInfo)`](TODO).
+Cesil has instances of [`Parser`](https://kevin-montrose.github.io/Cesil/api/Cesil.Parser.html) pre-made for most built-in .NET types.  These are used by the [[Default Type Describer|Default Type Describer]], and can be accessed separately with [`Parser.GetDefault(TypeInfo)`](https://kevin-montrose.github.io/Cesil/api/Cesil.Parser.html#Cesil_Parser_GetDefault_TypeInfo_).
 
 Every type that has a default `Parser` also has a [[Default Formatter|Default Formatters]].
 
@@ -27,29 +27,29 @@ Every type that has a default `Parser` also has a [[Default Formatter|Default Fo
 # Supported Types
 
  - Enums, including `[Flags]`
- - [`string`](TODO)
- - [`Version`](TODO)
- - [`bool`](TODO)
- - [`char`](TODO)
- - [`DateTime`](TODO)
- - [`DateTimeOffset`](TODO)
- - [`byte`](TODO)
- - [`sbyte`](TODO)
- - [`short`](TODO)
- - [`ushort`](TODO)
- - [`int`](TODO)
- - [`uint`](TODO)
- - [`long`](TODO)
- - [`ulong`](TODO)
- - [`float`](TODO)
- - [`double`](TODO)
- - [`decimal`](TODO)
- - [`Guid`](TODO)
- - [`TimeSpan`](TODO)
- - [`Index`](TODO)
- - [`Range`](TODO)
+ - [`string`](https://docs.microsoft.com/en-us/dotnet/api/system.string?view=netcore-3.0)
+ - [`Version`](https://docs.microsoft.com/en-us/dotnet/api/system.version?view=netcore-3.0)
+ - [`bool`](https://docs.microsoft.com/en-us/dotnet/api/system.boolean?view=netcore-3.0)
+ - [`char`](https://docs.microsoft.com/en-us/dotnet/api/system.char?view=netcore-3.0)
+ - [`DateTime`](https://docs.microsoft.com/en-us/dotnet/api/system.datetime?view=netcore-3.0)
+ - [`DateTimeOffset`](https://docs.microsoft.com/en-us/dotnet/api/system.datetimeoffset?view=netcore-3.0)
+ - [`byte`](https://docs.microsoft.com/en-us/dotnet/api/system.byte?view=netcore-3.0)
+ - [`sbyte`](https://docs.microsoft.com/en-us/dotnet/api/system.sbyte?view=netcore-3.0)
+ - [`short`](https://docs.microsoft.com/en-us/dotnet/api/system.uint16?view=netcore-3.0)
+ - [`ushort`](https://docs.microsoft.com/en-us/dotnet/api/system.int16?view=netcore-3.0)
+ - [`int`](https://docs.microsoft.com/en-us/dotnet/api/system.int32?view=netcore-3.0)
+ - [`uint`](https://docs.microsoft.com/en-us/dotnet/api/system.uint32?view=netcore-3.0)
+ - [`long`](https://docs.microsoft.com/en-us/dotnet/api/system.int64?view=netcore-3.0)
+ - [`ulong`](https://docs.microsoft.com/en-us/dotnet/api/system.uint64?view=netcore-3.0)
+ - [`float`](https://docs.microsoft.com/en-us/dotnet/api/system.single?view=netcore-3.0)
+ - [`double`](https://docs.microsoft.com/en-us/dotnet/api/system.double?view=netcore-3.0)
+ - [`decimal`](https://docs.microsoft.com/en-us/dotnet/api/system.decimal?view=netcore-3.0)
+ - [`Guid`](https://docs.microsoft.com/en-us/dotnet/api/system.guid?view=netcore-3.0)
+ - [`TimeSpan`](https://docs.microsoft.com/en-us/dotnet/api/system.timespan?view=netcore-3.0)
+ - [`Index`](https://docs.microsoft.com/en-us/dotnet/api/system.index?view=netcore-3.0)
+ - [`Range`](https://docs.microsoft.com/en-us/dotnet/api/system.range?view=netcore-3.0)
 
-For value types, their [`Nullable`](TODO) equivalent is also supported.
+For value types, their [`Nullable`](https://docs.microsoft.com/en-us/dotnet/api/system.nullable-1?view=netcore-3.0) equivalent is also supported.
 
 <a name="additional" />
 
@@ -73,50 +73,50 @@ Enums values are parsed as exact matches, but case insensitive.
 
 ## `DateTime` And `DateTimeOffset`
 
-`DateTime` and `DateTimeOffset` are parsed in the invariant culture, with no [`DateTimeStyles.None`](TODO)
+`DateTime` and `DateTimeOffset` are parsed in the invariant culture, with no [`DateTimeStyles.None`](https://docs.microsoft.com/en-us/dotnet/api/system.globalization.datetimestyles?view=netcore-3.0)
 
 <a name="signed" />
 
 ## Signed Integer Types
 
-All signed integer types (`sbyte`, `short`, `int`, and `long`) are parsed in the invariant culture, with [`NumberStyles.AllowLeadingSign`](TODO).
+All signed integer types (`sbyte`, `short`, `int`, and `long`) are parsed in the invariant culture, with [`NumberStyles.AllowLeadingSign`](https://docs.microsoft.com/en-us/dotnet/api/system.globalization.numberstyles?view=netcore-3.0).
 
 <a name="unsigned" />
 
 ## Unsigned Integer Types
 
-All unsigned integer types (`byte`, `ushort`, `uint`, and `ulong`) are parsed in the invariant culture, with [`NumberStyles.None`](TODO).
+All unsigned integer types (`byte`, `ushort`, `uint`, and `ulong`) are parsed in the invariant culture, with [`NumberStyles.None`](https://docs.microsoft.com/en-us/dotnet/api/system.globalization.numberstyles?view=netcore-3.0).
 
 <a name="floating" />
 
 ## Floating Point Types
 
-All floating point types (`float`, `double`, and `decimal`) are parsed in the invariant culture, with [`NumberStyles.AllowLeadingSign`](TODO) and [`NumberStyles.AllowDecimalPoint`](TODO).
+All floating point types (`float`, `double`, and `decimal`) are parsed in the invariant culture, with [`NumberStyles.AllowLeadingSign`](https://docs.microsoft.com/en-us/dotnet/api/system.globalization.numberstyles?view=netcore-3.0) and [`NumberStyles.AllowDecimalPoint`](https://docs.microsoft.com/en-us/dotnet/api/system.globalization.numberstyles?view=netcore-3.0).
 
 <a name="guid" />
 
 ## `Guid`
 
-[`Guid`](TODO) can be any of the [N](TODO), [D](TODO), [B](TODO), [P](TODO), or [X formats](TODO).
+`Guid` can be any of the [N](https://docs.microsoft.com/en-us/dotnet/api/system.guid.tostring?view=netcore-3.0#System_Guid_ToString_System_String_), [D](https://docs.microsoft.com/en-us/dotnet/api/system.guid.tostring?view=netcore-3.0#System_Guid_ToString_System_String_), [B](https://docs.microsoft.com/en-us/dotnet/api/system.guid.tostring?view=netcore-3.0#System_Guid_ToString_System_String_), [P](https://docs.microsoft.com/en-us/dotnet/api/system.guid.tostring?view=netcore-3.0#System_Guid_ToString_System_String_), or [X](https://docs.microsoft.com/en-us/dotnet/api/system.guid.tostring?view=netcore-3.0#System_Guid_ToString_System_String_) formats.
 
 <a name="timespan" />
 
 ## `TimeSpan`
 
-[`TimeSpan`](TODO) is parsed using [`TimeSpan.TryParse`](TODO), which accepts any string in the format `[ws][-]{ d | [d.]hh:mm[:ss[.ff]] }[ws]`.
+`TimeSpan` is parsed using [`TimeSpan.TryParse`](https://docs.microsoft.com/en-us/dotnet/api/system.timespan.tryparse?view=netcore-3.0), which accepts any string in the format `[ws][-]{ d | [d.]hh:mm[:ss[.ff]] }[ws]`.
 
 <a name="index-range" />
 
 ## `Index` & `Range`
 
-[`Index`](TODO) and [`Range`](TODO) are new types .NET Standard 2.1 / .NET Core 3.0.
+`Index` and `Range` are new types .NET Standard 2.1 / .NET Core 3.0.
 
-[`Index`](TODO) must be formatted as `[^]\d+`, and [`Range`](TODO) as `[(index)]..[(index)]`.
+`Index` must be formatted as `[^]\d+`, and `Range` as `[(index)]..[(index)]`.
 
 <a name="nullable" />
 
 ## Nullables vs Non-Nullables
 
-If the cell being parsed is empty and the target type is a value type, [`Parser`](TODO) behavior differs based on whether the target type is nullable.
+If the cell being parsed is empty and the target type is a value type, [`Parser`](https://kevin-montrose.github.io/Cesil/api/Cesil.Parser.html) behavior differs based on whether the target type is nullable.
 
 If nullable, an empty cell parses to `null`.  If non-nullable, an empty cell is an error - and the parser returns false.
