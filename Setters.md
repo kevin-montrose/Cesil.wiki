@@ -12,7 +12,7 @@
 
 # Introduction
 
-The [`Setter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Setter.html) class provides a way to control how a value read from a cell is assigned during deserialization.  [`Setters`](https://kevin-montrose.github.io/Cesil/api/Cesil.Setter.html) are used during static and dynamic deserialization.
+The [`Setter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Setter.html) class provides a way to control how a value read from a cell is assigned to a member during deserialization.  [`Setters`](https://kevin-montrose.github.io/Cesil/api/Cesil.Setter.html) are used during static and dynamic deserialization.
 
 <a name="backers" />
 
@@ -39,7 +39,7 @@ Cesil provides [`StaticSetterDelegate<TValue>`](https://kevin-montrose.github.io
 
 Any [`FieldInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.fieldinfo?view=netcore-3.0) may back a [`Setter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Setter.html).  If it is an instance field, it must be on the row type or a type it is assignable to.
 
-Use the [`Setter.ForField(FieldInfo)`](https://kevin-montrose.github.io/Cesil/api/Cesil.Setter.html#Cesil_Setter_ForField_FieldInfo_) method to create a [`Setter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Setter.html) backed by a field.  You can also explicit cast any [`FieldInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.fieldinfo?view=netcore-3.0) to a [`Setter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Setter.html).
+Use the [`Setter.ForField(FieldInfo)`](https://kevin-montrose.github.io/Cesil/api/Cesil.Setter.html#Cesil_Setter_ForField_FieldInfo_) method to create a [`Setter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Setter.html) backed by a field.  You can also explicitly cast any [`FieldInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.fieldinfo?view=netcore-3.0) to a [`Setter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Setter.html).
 
 <a name="methods" />
 
@@ -69,10 +69,10 @@ Use the [`Setter.ForMethod(MethodInfo)`](https://kevin-montrose.github.io/Cesil/
 
 There is a convenience method of [`Setter.ForProperty(PropertyInfo)`](https://kevin-montrose.github.io/Cesil/api/Cesil.Setter.html#Cesil_Setter_ForProperty_PropertyInfo_) for backing a [`Setter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Setter.html) with a property.
 
-It is logically equivalent to passing a properties `set` method to [`Setter.ForMethod(MethodInfo)`](https://kevin-montrose.github.io/Cesil/api/Cesil.Setter.html#Cesil_Setter_ForMethod_MethodInfo_).
+It is logically equivalent to passing a property's `set` method to [`Setter.ForMethod(MethodInfo)`](https://kevin-montrose.github.io/Cesil/api/Cesil.Setter.html#Cesil_Setter_ForMethod_MethodInfo_).
 
 <a name="casts" />
 
 # Explicit Casts
 
-Cesil provides [explicit casts](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/conversions#explicit-conversions) [`MethodInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.methodinfo?view=netcore-3.0), [`FieldInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.fieldinfo?view=netcore-3.0) and [`Delegate`](https://docs.microsoft.com/en-us/dotnet/api/system.delegate?view=netcore-3.0) to [`Setter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Setter.html).  These are roughly equivalent to calling the static `ForXXX(...)` methods on [`Setter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Setter.html), but differ by allowing `null`  values.
+Cesil provides [explicit casts](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/conversions#explicit-conversions) of [`MethodInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.methodinfo?view=netcore-3.0), [`FieldInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.fieldinfo?view=netcore-3.0) and [`Delegate`](https://docs.microsoft.com/en-us/dotnet/api/system.delegate?view=netcore-3.0) to [`Setter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Setter.html).  These are roughly equivalent to calling the static `ForXXX(...)` methods on [`Setter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Setter.html), but differ by allowing `null`  values.

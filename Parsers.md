@@ -13,7 +13,7 @@
 
 # Introduction
 
-The [`Parser`](https://kevin-montrose.github.io/Cesil/api/Cesil.Parser.html) class provides a way to map a sequence of characters to a instance of some type as part of deserializing a cell.  [`Parser`](https://kevin-montrose.github.io/Cesil/api/Cesil.Parser.html) is used as part of both static and dynamic deserialization.
+The [`Parser`](https://kevin-montrose.github.io/Cesil/api/Cesil.Parser.html) class provides a way to map a sequence of characters to an instance of some type as part of deserializing a cell.  [`Parser`](https://kevin-montrose.github.io/Cesil/api/Cesil.Parser.html) is used as part of both static and dynamic deserialization.
 
 <a name="backers" />
 
@@ -57,7 +57,7 @@ Concretely, the method must:
  - have 3 parameters
    - The first parameter must be [`ReadOnlySpan<char>`](https://docs.microsoft.com/en-us/dotnet/api/system.readonlyspan-1?view=netcore-3.0)
    - The second parameter must be [`in ReadContext`](https://kevin-montrose.github.io/Cesil/api/Cesil.ReadContext.html)
-   - The third parameter must be [`IBufferWriter<char>`](https://docs.microsoft.com/en-us/dotnet/api/system.buffers.ibufferwriter-1?view=netcore-3.0)
+   - The third parameter must be `out DesiredType`
 
 You can also explicitly cast any [`MethodInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.methodinfo?view=netcore-3.0) to [`Parser`](https://kevin-montrose.github.io/Cesil/api/Cesil.Parser.html), provided it is logically equivalent to [`ParserDelegate<TOutput>`](https://kevin-montrose.github.io/Cesil/api/Cesil.ParserDelegate-1.html).
 
@@ -87,4 +87,4 @@ If a [`Parser`](https://kevin-montrose.github.io/Cesil/api/Cesil.Parser.html) al
 
 # Explicit Casts
 
-Cesil provides [explicit casts](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/conversions#explicit-conversions) [`MethodInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.methodinfo?view=netcore-3.0), [`ConstructorInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.constructorinfo?view=netcore-3.0) and [`Delegate`](https://docs.microsoft.com/en-us/dotnet/api/system.delegate?view=netcore-3.0) to [`Parser`](https://kevin-montrose.github.io/Cesil/api/Cesil.Parser.html).  These are roughly equivalent to calling the static `ForXXX(...)` methods on [`Parser`](https://kevin-montrose.github.io/Cesil/api/Cesil.Parser.html), but differ by allowing `null`  values.
+Cesil provides [explicit casts](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/conversions#explicit-conversions) of [`MethodInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.methodinfo?view=netcore-3.0), [`ConstructorInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.constructorinfo?view=netcore-3.0) and [`Delegate`](https://docs.microsoft.com/en-us/dotnet/api/system.delegate?view=netcore-3.0) to [`Parser`](https://kevin-montrose.github.io/Cesil/api/Cesil.Parser.html).  These are roughly equivalent to calling the static `ForXXX(...)` methods on [`Parser`](https://kevin-montrose.github.io/Cesil/api/Cesil.Parser.html), but differ by allowing `null`  values.

@@ -69,7 +69,7 @@ Use the [`Getter.ForMethod(MethodInfo)`](https://kevin-montrose.github.io/Cesil/
 
 There is a convenience method of [`Getter.ForProperty(PropertyInfo)`](https://kevin-montrose.github.io/Cesil/api/Cesil.Getter.html#Cesil_Getter_ForProperty_PropertyInfo_) for backing a `Getter` with a property.
 
-It is logically equivalent to passing a properties `get` method to [`Getter.ForMethod(MethodInfo)`](https://kevin-montrose.github.io/Cesil/api/Cesil.Getter.html).
+It is logically equivalent to passing a property's `get` method to [`Getter.ForMethod(MethodInfo)`](https://kevin-montrose.github.io/Cesil/api/Cesil.Getter.html).
 
 <a name="casts" />
 

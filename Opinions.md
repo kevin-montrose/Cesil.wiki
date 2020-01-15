@@ -84,9 +84,9 @@ By using the [`Throw`](https://github.com/kevin-montrose/Cesil/blob/master/Cesil
 
 [Primitive types](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/built-in-types-table) (int, bool, byte, etc.) moves the burden of correct interpretation and use onto the user, when a fair amount can be enforced by the type system.
 
-For example, rather than taking or returning `ints` using a [`ColumnIdentifier`](https://kevin-montrose.github.io/Cesil/api/Cesil.ColumnIdentifier.html) helps a user correctly interpret and use Cesil.
+For example, rather than taking or returning `ints`, using a [`ColumnIdentifier`](https://kevin-montrose.github.io/Cesil/api/Cesil.ColumnIdentifier.html) helps a user correctly interpret and use Cesil.
 
-Exceptions can be made for `IsXXX` properties returning bool, or creating helper types (provided appropriate checks are in place).  Apply the [`IntentionallyExposedPrimitiveAttribute`](https://github.com/kevin-montrose/Cesil/blob/master/Cesil/Common/Attributes/IntentionallyExposedPrimitiveAttribute.cs) to suppress checks in `PublicInterfaceTests`.
+Exceptions can be made for `IsXXX` or `HasXXX` properties returning bool.  Apply the [`IntentionallyExposedPrimitiveAttribute`](https://github.com/kevin-montrose/Cesil/blob/master/Cesil/Common/Attributes/IntentionallyExposedPrimitiveAttribute.cs) to suppress checks in `PublicInterfaceTests`.
 
 <a name="arrays" />
 
@@ -102,7 +102,7 @@ Use `IEnumerable<T>`, `(ReadOnly)Span<T>`, `(ReadOnly)Memory<T>`, or `ReadOnlySe
 
 With [C# 8's introduction of nullable reference types](https://docs.microsoft.com/en-us/dotnet/csharp/nullable-references) we can now distinguish between references that can and cannot be null.
 
-Null introduces lots of potential errors, and (for users who have enabled nullable reference checking) imposes the burden of null checks on the user.  Accoridingly, if at all possible reference types exposed by Cesil should be non-nullable.
+Nulls are a perennial source of errors, and each nullable reference requires users write an explicit null check to avoid those errors.  Accordingly, if at all possible reference types exposed by Cesil should be non-nullable.
 
 For exceptions where a reference type truly is nullable (like passing back context objects, which are optional and thus `object?`), apply the [`NullableExposedAttribute`](https://github.com/kevin-montrose/Cesil/blob/master/Cesil/Common/Attributes/NullableExposedAttribute.cs) attribute.
 
@@ -128,7 +128,7 @@ If it makes sense, use an already whitelisted name for any new parameters.
 
 ## Helpful ToString() overrides for public types
 
-To aid in debugging, all public types or types implemented public interfaces must have a helpful ToString() override.
+To aid in debugging, all public types or types implementing public interfaces must have a helpful ToString() override.
 
 This override must _begin_ with the type name.  This is checked in `PublicInterfaceTests.HelpfulToString`
 

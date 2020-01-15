@@ -26,7 +26,7 @@
 
 Cesil splits reading into two interfaces [`IReader<TRow>`](https://kevin-montrose.github.io/Cesil/api/Cesil.IReader-1.html) and [`IAsyncReader<TRow>`](https://kevin-montrose.github.io/Cesil/api/Cesil.IAsyncReader-1.html), for synchronous and asynchronous operations respectively.  The same conceptual operations are supported by each interface.
 
-Reader interfaces are obtained with the `CreateReader(...)` and `CreateAsyncReader(...)` methods on [`IBoundConfiguration<TRow>`](https://kevin-montrose.github.io/Cesil/api/Cesil.IBoundConfiguration-1.html) instances.  Configurations are created with [`Configuration`](https://kevin-montrose.github.io/Cesil/api/Cesil.Configuration.html) static class's `For<TRow>()` and `ForDynamic()` methods.
+Reader interfaces are obtained with the `CreateReader(...)` and `CreateAsyncReader(...)` methods on [`IBoundConfiguration<TRow>`](https://kevin-montrose.github.io/Cesil/api/Cesil.IBoundConfiguration-1.html) instances.  Configurations are created with the [`Configuration`](https://kevin-montrose.github.io/Cesil/api/Cesil.Configuration.html) static class's `For<TRow>()` and `ForDynamic()` methods.
 
 Particulars of the format being read, and the manner to initialize and mutate the created `TRow`, are controlled by the [[Options|Options]] \(and the [`ITypeDescriber`](https://kevin-montrose.github.io/Cesil/api/Cesil.ITypeDescriber.html) on it) provided to create the [`IBoundConfiguration<TRow>`](https://kevin-montrose.github.io/Cesil/api/Cesil.IBoundConfiguration-1.html).  By default, [`Options.Default`](https://kevin-montrose.github.io/Cesil/api/Cesil.Options.html#Cesil_Options_Default) or [`Options.DynamicDefault`](https://kevin-montrose.github.io/Cesil/api/Cesil.Options.html#Cesil_Options_DynamicDefault) are used - both of which use the [[Default Type Describer|Default Type Describer]].
 
@@ -40,13 +40,13 @@ These methods all block if data is not available, and the underlying data stream
 
 If you know the underlying data stream will always return data and immediately complete (such as reading from a [`MemoryStream`](https://docs.microsoft.com/en-us/dotnet/api/system.io.memorystream?view=netcore-3.0) that has already been completely populated), this is the more efficient interface to use.
 
-If your use case is entirely synchronous (ie. there's no other work your code could yield its thread to, you're calling [`ValueTask<T>.Result`](https://docs.microsoft.com/en-us/dotnet/api/system.threading.tasks.valuetask-1.result?view=netcore-3.0), etc.), then use the interface to avoid the inefficency of [sync-over-async](https://devblogs.microsoft.com/pfxteam/should-i-expose-synchronous-wrappers-for-asynchronous-methods/).
+If your use case is entirely synchronous (ie. there's no other work your code could yield its thread to, you're calling [`ValueTask<T>.Result`](https://docs.microsoft.com/en-us/dotnet/api/system.threading.tasks.valuetask-1.result?view=netcore-3.0), etc.), then use this interface to avoid the inefficency of [sync-over-async](https://devblogs.microsoft.com/pfxteam/should-i-expose-synchronous-wrappers-for-asynchronous-methods/).
 
 <a name="enumerateall" />
 
 ## `EnumerateAll()`
 
-This method returns an [`IEnumerable<TRow>`](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1?view=netcore-3.0) which can be used to create a [`IEnumerator<T>`](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerator-1?view=netcore-3.0), each call to [`MoveNext()`](https://docs.microsoft.com/en-us/dotnet/api/system.collections.ienumerator.movenext?view=netcore-3.0#System_Collections_IEnumerator_MoveNext) only consuming as much data as is needed to return the next row.  Enumerating multiple times is not supported.
+This method returns an [`IEnumerable<TRow>`](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1?view=netcore-3.0) which can be used to create an [`IEnumerator<T>`](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerator-1?view=netcore-3.0), each call to [`MoveNext()`](https://docs.microsoft.com/en-us/dotnet/api/system.collections.ienumerator.movenext?view=netcore-3.0#System_Collections_IEnumerator_MoveNext) only consuming as much data as is needed to return the next row.  Enumerating multiple times is not supported.
 
 Typically, you will want to use this method with [`foreach`](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/foreach-in) or [LINQ](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/concepts/linq/) rather than consuming it directly.
 
@@ -54,7 +54,7 @@ Typically, you will want to use this method with [`foreach`](https://docs.micros
 
 ## `ReadAll()`
 
-This method reads all rows into an [`List<TRow>`](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1?view=netcore-3.0) and returns it.  This method does it's work eagerly, only returning once all rows have been read and the end of data has been reached.
+This method reads all rows into a [`List<TRow>`](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1?view=netcore-3.0) and returns it.  This method does it's work eagerly, only returning once all rows have been read and the end of data has been reached.
 
 This method is conceptually equivalent to calling [`ReadAll(new List<TRow>())`](#readallcollection)
 
@@ -62,7 +62,7 @@ This method is conceptually equivalent to calling [`ReadAll(new List<TRow>())`](
 
 ## `ReadAll(TCollection)`
 
-This methods reads all rows into a provided implementor of [`ICollection<TRow>`](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.icollection-1?view=netcore-3.0) and then returns that collection.  This method does it's work eagerly, only returning once all rows have been read and the end of data has been reached.
+This methods reads all rows into a provided implementation of [`ICollection<TRow>`](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.icollection-1?view=netcore-3.0) and then returns that collection.  This method does it's work eagerly, only returning once all rows have been read and the end of data has been reached.
 
 Modifying the provided collection while this method is running may result in undefined behavior.
 
@@ -108,17 +108,17 @@ This is the preferred interface for most development scenarios, especially those
 
 <a name="enumerateallasync" />
 
-## `EnumerableAllAsync(CancellationToken)`
+## `EnumerateAllAsync(CancellationToken)`
 
 This method returns an [`IAsyncEnumerable<TRow>`](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.iasyncenumerable-1?view=netcore-3.0) which can be used to create a [`IAsyncEnumerator<T>`](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.iasyncenumerator-1?view=netcore-3.0), each call to [`MoveNextAsync()`](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.iasyncenumerator-1.movenextasync?view=netcore-3.0#System_Collections_Generic_IAsyncEnumerator_1_MoveNextAsync) only consuming as much data as is needed to return the next row.  Enumerating multiple times is not supported.
 
-Typically, you will want to use this method with [`async foreach`](https://docs.microsoft.com/en-us/dotnet/csharp/tutorials/generate-consume-asynchronous-stream#async-streams-provide-a-better-way) rather than consuming it directly.
+Typically, you will want to use this method with [`await foreach`](https://docs.microsoft.com/en-us/dotnet/csharp/tutorials/generate-consume-asynchronous-stream#async-streams-provide-a-better-way) rather than consuming it directly.
 
 <a name="readallasync" />
 
 ## `ReadAllAsync(CancellationToken)`
 
-This method reads all rows into an [`List<TRow>`](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1?view=netcore-3.0), and returns a [`ValueTask<List<TRow>>`](https://docs.microsoft.com/en-us/dotnet/api/system.threading.tasks.valuetask-1?view=netcore-3.0) wrapping it.  When the task completes, the list is fully populated.
+This method reads all rows into a [`List<TRow>`](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1?view=netcore-3.0), and returns a [`ValueTask<List<TRow>>`](https://docs.microsoft.com/en-us/dotnet/api/system.threading.tasks.valuetask-1?view=netcore-3.0) wrapping it.  When the task completes, the list is fully populated.
 
 This method is conceptually equivalent to calling [`ReadAllAsync(new List<TRow>(), CancellationToken)`](#readallcollectionasync)
 
@@ -126,9 +126,9 @@ This method is conceptually equivalent to calling [`ReadAllAsync(new List<TRow>(
 
 ## `ReadAllAsync(TCollection, CancellationToken)`
 
-This methods reads all rows into a provided implementor of [`ICollection<TRow>`](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.icollection-1?view=netcore-3.0), and returns a [`ValueTask<TCollection>`](https://docs.microsoft.com/en-us/dotnet/api/system.threading.tasks.valuetask-1?view=netcore-3.0) wrapping it.  When the task completes, the list is fully populated.
+This methods reads all rows into a provided implementation of [`ICollection<TRow>`](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.icollection-1?view=netcore-3.0), and returns a [`ValueTask<TCollection>`](https://docs.microsoft.com/en-us/dotnet/api/system.threading.tasks.valuetask-1?view=netcore-3.0) wrapping it.  When the task completes, the list is fully populated.
 
-Modifying the provided collection while the return task has not yet completed may result in undefined behavior.
+Modifying the provided collection while the returned task has not yet completed may result in undefined behavior.
 
 <a name="tryreadasync" />
 

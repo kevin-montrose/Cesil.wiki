@@ -26,7 +26,7 @@ Delegates and methods return a `bool` value where `true` indicates success and `
 
 ## Constructors
 
-Only zero parameter constructors are can back [`InstanceProviders`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html), all other constructors must be mediated through a method or delegate.  You can create an [`InstanceProvider`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html) backed by a zero parameter constructor with the [`InstanceProvider.ForParameterlessConstructor(ConstructorInfo)`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html#Cesil_InstanceProvider_ForParameterlessConstructor_ConstructorInfo_) method.
+Only zero parameter constructors can back [`InstanceProviders`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html), all other constructors must be mediated through a method or delegate.  You can create an [`InstanceProvider`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html) backed by a zero parameter constructor with the [`InstanceProvider.ForParameterlessConstructor(ConstructorInfo)`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html#Cesil_InstanceProvider_ForParameterlessConstructor_ConstructorInfo_) method.
 
 Constructors are assumed to never fail, and therefore will never fallback to another [`InstanceProvider`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html).  If a constructor is failible, it should be wrapped in a method or delegate that detects failures and returns `false`.
 

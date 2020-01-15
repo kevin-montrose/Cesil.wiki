@@ -19,7 +19,7 @@
 
 Cesil splits writing into two interfaces [`IWriter<TRow>`](https://kevin-montrose.github.io/Cesil/api/Cesil.IWriter-1.html) and [`IAsyncWriter<TRow>`](https://kevin-montrose.github.io/Cesil/api/Cesil.IAsyncWriter-1.html), for synchronous and asynchronous operations respectively.  The same conceptual operations are supported by each interface.
 
-Writer interfaces are obtained with the `CreateWriter(...)` and `CreateAsyncWriter(...)` methods on [`IBoundConfiguration<TRow>`](https://kevin-montrose.github.io/Cesil/api/Cesil.IBoundConfiguration-1.html) instances.  Configurations are created with [`Configuration`](https://kevin-montrose.github.io/Cesil/api/Cesil.Configuration.html) static class's [`For<TRow>()`](https://kevin-montrose.github.io/Cesil/api/Cesil.Configuration.html#Cesil_Configuration_For__1) and [`ForDynamic()`](https://kevin-montrose.github.io/Cesil/api/Cesil.Configuration.html#Cesil_Configuration_For__1_Cesil_Options_) methods.
+Writer interfaces are obtained with the `CreateWriter(...)` and `CreateAsyncWriter(...)` methods on [`IBoundConfiguration<TRow>`](https://kevin-montrose.github.io/Cesil/api/Cesil.IBoundConfiguration-1.html) instances.  Configurations are created with the [`Configuration`](https://kevin-montrose.github.io/Cesil/api/Cesil.Configuration.html) static class's [`For<TRow>()`](https://kevin-montrose.github.io/Cesil/api/Cesil.Configuration.html#Cesil_Configuration_For__1) and [`ForDynamic()`](https://kevin-montrose.github.io/Cesil/api/Cesil.Configuration.html#Cesil_Configuration_For__1_Cesil_Options_) methods.
 
 Particulars of the format being read, and the manner to initialize and mutate the created `TRow`, are controlled by the [[Options|Options]] \(and the [`ITypeDescriber`](https://kevin-montrose.github.io/Cesil/api/Cesil.ITypeDescriber.html) on it) provided to create the [`IBoundConfiguration<TRow>`](https://kevin-montrose.github.io/Cesil/api/Cesil.IBoundConfiguration-1.html).  By default, [`Options.Default`](https://kevin-montrose.github.io/Cesil/api/Cesil.Options.html#Cesil_Options_Default) or [`Options.DynamicDefault`](https://kevin-montrose.github.io/Cesil/api/Cesil.Options.html#Cesil_Options_DynamicDefault) are used - both of which use the [[Default Type Describer|Default Type Describer]].
 
@@ -49,7 +49,7 @@ Data may not be written to the underlying stream when this method returns, as pe
 
 ## `WriteAll(IEnumerable<TRow>)`
 
-This method fully enumerates the given [`IEnumerable<TRow>`](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1?view=netcore-3.0), writing each row in order..
+This method fully enumerates the given [`IEnumerable<TRow>`](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1?view=netcore-3.0), writing each row in order.
 
 After this method returns, mutating the provided rows or [`IEnumerable<TRow>`](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1?view=netcore-3.0) will not affect serialization.
 
@@ -61,7 +61,7 @@ Data may not be written to the underlying stream when this method returns, as pe
 
 This method writes a comment, if the [[Options|Options#comment-char]] used supports it.
 
-If comments are not supported, this method will throw and exception.
+If comments are not supported, this method will throw an exception.
 
 If a comment contains the row ending sequence in [[Options|Options#row-ending]] the comment will be split into multiple comments lines.
 
@@ -119,7 +119,7 @@ Data may not be written to the underlying stream when the returned [`ValueTask`]
 
 This method writes a comment, if the [[Options|Options#comment-char]] used supports it.
 
-If comments are not supported, this method will throw and exception.
+If comments are not supported, this method will throw an exception.
 
 If a comment contains the row ending sequence in [[Options|Options#row-ending]] the comment will be split into multiple comments lines.
 

@@ -36,7 +36,7 @@ The open question is: Should Cesil interfaces use [`TypeInfo`](https://docs.micr
 
 For the wrapper types [`Getter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Getter.html), [`Reset`](https://kevin-montrose.github.io/Cesil/api/Cesil.Reset.html), [`Setter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Setter.html), and [`ShouldSerialize`](https://kevin-montrose.github.io/Cesil/api/Cesil.ShouldSerialize.html) Cesil defines multiple delegates that could back them, one that takes a row type and one that is "static" and takes no row type.
 
-Cesil currently gives these "static" delegates a different name, [`StaticGetterDelegate<TValue>`](https://kevin-montrose.github.io/Cesil/api/Cesil.StaticGetterDelegate-1.html) vs [`GetterDelegate<TRow, TValue>`(https://kevin-montrose.github.io/Cesil/api/Cesil.GetterDelegate-2.html) for example.  Another alternative would be to use overrides, and simply vary the number of parameters the delegate takes but keep the names the same.
+Cesil currently gives these "static" delegates a different name, [`StaticGetterDelegate<TValue>`](https://kevin-montrose.github.io/Cesil/api/Cesil.StaticGetterDelegate-1.html) vs [`GetterDelegate<TRow, TValue>`](https://kevin-montrose.github.io/Cesil/api/Cesil.GetterDelegate-2.html) for example.  Another alternative would be to use overrides, and simply vary the number of parameters the delegate takes but keep the names the same.
 
 The open question is: Should Cesil distinguish delegates purely on parameter counts, or should it stick to using different names?
 
@@ -46,7 +46,7 @@ The open question is: Should Cesil distinguish delegates purely on parameter cou
 
 The wrapper types [`Getter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Getter.html), [`Reset`](https://kevin-montrose.github.io/Cesil/api/Cesil.Reset.html), [`Setter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Setter.html), and [`ShouldSerialize`](https://kevin-montrose.github.io/Cesil/api/Cesil.ShouldSerialize.html) do not implement the `Else(...)` pattern that other wrappers ([`DynamicRowConverter`](https://kevin-montrose.github.io/Cesil/api/Cesil.DynamicRowConverter.html), [`Formatter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Formatter.html), [`InstanceProvider`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html), and [`Parser`](https://kevin-montrose.github.io/Cesil/api/Cesil.Parser.html)) do.
 
-This is a consequence of all those concepts being inherited from "proper .NET" where failure is not considered.
+This is a consequence of all those concepts being inherited from "proper" .NET where failure is not considered.
 
 While it is possible for consumers to construct their own chaining for these wrappers, Cesil could also offer this "out of the box" at the cost of some additional conceptual (and code, especially in the cases of [`ShouldSerialize`](https://kevin-montrose.github.io/Cesil/api/Cesil.ShouldSerialize.html) and [`Reset`](https://kevin-montrose.github.io/Cesil/api/Cesil.Reset.html)) complexity.
 

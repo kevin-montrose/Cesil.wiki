@@ -63,6 +63,8 @@ For many of the built-in types, there are additional decisions that must be made
 
 Enums values are parsed as exact matches, but case insensitive.
 
+In particular, the integer versions of an `enum` _will not_ parse successfully.
+
 <a name="flags" />
 
 ## `[Flags]` Enums
@@ -73,7 +75,7 @@ Enums values are parsed as exact matches, but case insensitive.
 
 ## `DateTime` And `DateTimeOffset`
 
-`DateTime` and `DateTimeOffset` are parsed in the invariant culture, with no [`DateTimeStyles.None`](https://docs.microsoft.com/en-us/dotnet/api/system.globalization.datetimestyles?view=netcore-3.0)
+`DateTime` and `DateTimeOffset` are parsed in the invariant culture, with [`DateTimeStyles.None`](https://docs.microsoft.com/en-us/dotnet/api/system.globalization.datetimestyles?view=netcore-3.0)
 
 <a name="signed" />
 
@@ -97,7 +99,7 @@ All floating point types (`float`, `double`, and `decimal`) are parsed in the in
 
 ## `Guid`
 
-`Guid` can be any of the [N](https://docs.microsoft.com/en-us/dotnet/api/system.guid.tostring?view=netcore-3.0#System_Guid_ToString_System_String_), [D](https://docs.microsoft.com/en-us/dotnet/api/system.guid.tostring?view=netcore-3.0#System_Guid_ToString_System_String_), [B](https://docs.microsoft.com/en-us/dotnet/api/system.guid.tostring?view=netcore-3.0#System_Guid_ToString_System_String_), [P](https://docs.microsoft.com/en-us/dotnet/api/system.guid.tostring?view=netcore-3.0#System_Guid_ToString_System_String_), or [X](https://docs.microsoft.com/en-us/dotnet/api/system.guid.tostring?view=netcore-3.0#System_Guid_ToString_System_String_) formats.
+`Guid` can be in any of the [N](https://docs.microsoft.com/en-us/dotnet/api/system.guid.tostring?view=netcore-3.0#System_Guid_ToString_System_String_), [D](https://docs.microsoft.com/en-us/dotnet/api/system.guid.tostring?view=netcore-3.0#System_Guid_ToString_System_String_), [B](https://docs.microsoft.com/en-us/dotnet/api/system.guid.tostring?view=netcore-3.0#System_Guid_ToString_System_String_), [P](https://docs.microsoft.com/en-us/dotnet/api/system.guid.tostring?view=netcore-3.0#System_Guid_ToString_System_String_), or [X](https://docs.microsoft.com/en-us/dotnet/api/system.guid.tostring?view=netcore-3.0#System_Guid_ToString_System_String_) formats.
 
 <a name="timespan" />
 

@@ -13,11 +13,13 @@ Cesil generally follows C# conventions, and uses an [.editorconfig file](https:/
 
 You can find Cesil's [.editorconfig checked into the root of the repository](https://github.com/kevin-montrose/Cesil/blob/master/.editorconfig).
 
+Some style conventions overlap [[Opinions|Opinions]], by design.
+
 <a name="file" />
 
 # File Conventions
 
-Each separate code unit should be in a separate file, _except_ that it is acceptable to place delegate declarations in the same file as the code unit that primary consumes it.  For example, [`GetterDelegate<TRow, TValue>`](https://github.com/kevin-montrose/Cesil/blob/415d766fe3533b15cdbe3b398d13e71c3ca3ce13/Cesil/TypeDescriber/Wrappers/Getter.cs#L15) is defined in the same file as [`Getter`](https://github.com/kevin-montrose/Cesil/blob/415d766fe3533b15cdbe3b398d13e71c3ca3ce13/Cesil/TypeDescriber/Wrappers/Getter.cs).
+Each separate code unit should be in a separate file, _except_ that it is acceptable to place delegate declarations in the same file as the code unit that primarily consumes it.  For example, [`GetterDelegate<TRow, TValue>`](https://github.com/kevin-montrose/Cesil/blob/415d766fe3533b15cdbe3b398d13e71c3ca3ce13/Cesil/TypeDescriber/Wrappers/Getter.cs#L15) is defined in the same file as [`Getter`](https://github.com/kevin-montrose/Cesil/blob/415d766fe3533b15cdbe3b398d13e71c3ca3ce13/Cesil/TypeDescriber/Wrappers/Getter.cs).
 
 Nested classes and partial classes may be placed in the same file as the other parts of the unit.  Nested classes are an implementation detail, and partial classes are commonly used with `#if DEBUG` pragmas to enable some test infrastructure and aren't really "separate" logically.
 

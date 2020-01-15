@@ -26,7 +26,7 @@
 
 # Introduction
 
-[`Options`](https://kevin-montrose.github.io/Cesil/api/Cesil.Options.html) is an immutable classe, instances of which describe how to read and write a specific [Delimiter-Separated Value](https://en.wikipedia.org/wiki/Delimiter-separated_values) (DSV) format.  As an immutable class, [`Options`](https://kevin-montrose.github.io/Cesil/api/Cesil.Options.html) instances are thread safe and equatable.
+[`Options`](https://kevin-montrose.github.io/Cesil/api/Cesil.Options.html) is an immutable class, instances of which describe how to read and write a specific [Delimiter-Separated Value](https://en.wikipedia.org/wiki/Delimiter-separated_values) (DSV) format.  As an immutable class, [`Options`](https://kevin-montrose.github.io/Cesil/api/Cesil.Options.html) instances are thread safe and equatable.
 
 They are created using the [`OptionBuilder`](https://kevin-montrose.github.io/Cesil/api/Cesil.OptionsBuilder.html) class.  [`OptionBuilder`](https://kevin-montrose.github.io/Cesil/api/Cesil.OptionsBuilder.html) are mutable, and therefore neither thread safe nor equatable.
 
@@ -89,7 +89,7 @@ If not set, attempting to write a value that contains [Escaped Value Start And E
 
 ## Read Header
 
-When reading, whether or not a header is expected to be present as a [`ReadHeader`](https://kevin-montrose.github.io/Cesil/api/Cesil.ReadHeader.html) one of:
+When reading, whether or not a header is expected to be present as a [`ReadHeader`](https://kevin-montrose.github.io/Cesil/api/Cesil.ReadHeader.html) - one of:
  - `ReadHeader.Never`
  - `ReadHeader.Always`
  - `ReadHeader.Detect`
@@ -220,7 +220,7 @@ This option is not required, which results in the equivalent of `WhitespaceTreat
 
 # Building Options
 
-[`OptionBuilder`](https://kevin-montrose.github.io/Cesil/api/Cesil.OptionsBuilder.html) follows the [builder pattern](https://en.wikipedia.org/wiki/Builder_pattern), and in particular is patterend after .NET's [Immutable Collections](https://docs.microsoft.com/en-us/dotnet/api/system.collections.immutable?view=netcore-3.0).
+[`OptionBuilder`](https://kevin-montrose.github.io/Cesil/api/Cesil.OptionsBuilder.html) follows the [builder pattern](https://en.wikipedia.org/wiki/Builder_pattern), and in particular is patterned after .NET's [Immutable Collections](https://docs.microsoft.com/en-us/dotnet/api/system.collections.immutable?view=netcore-3.0).
 
 <a name="create-builder" />
 

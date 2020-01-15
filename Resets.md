@@ -31,7 +31,7 @@ A [`Reset`](https://kevin-montrose.github.io/Cesil/api/Cesil.Reset.html) may be 
 
 They differ by whether or not they take the row being deserialized as a parameter.
 
-Cesil provides [`StaticResetDelegate`](https://kevin-montrose.github.io/Cesil/api/Cesil.StaticResetDelegate.html), [`ResetDelegate<TRow>`](https://kevin-montrose.github.io/Cesil/api/Cesil.ResetDelegate-1.html) and [`Reset.ForDelegate<...>(...))`](https://kevin-montrose.github.io/Cesil/api/Cesil.Reset.html#Cesil_Reset_ForDelegate__1_Cesil_ResetDelegate___0__) overloads which conform to these forms.  You can also explicitly cast any delegate to a [`Reset`](https://kevin-montrose.github.io/Cesil/api/Cesil.Reset.html), provided it is logically equivalent to [`StaticResetDelegate`](https://kevin-montrose.github.io/Cesil/api/Cesil.StaticResetDelegate.html) or [`ResetDelegate<TRow>`](https://kevin-montrose.github.io/Cesil/api/Cesil.ResetDelegate-1.html).
+Cesil provides [`StaticResetDelegate`](https://kevin-montrose.github.io/Cesil/api/Cesil.StaticResetDelegate.html), [`ResetDelegate<TRow>`](https://kevin-montrose.github.io/Cesil/api/Cesil.ResetDelegate-1.html) and [`Reset.ForDelegate<...>(...)`](https://kevin-montrose.github.io/Cesil/api/Cesil.Reset.html#Cesil_Reset_ForDelegate__1_Cesil_ResetDelegate___0__) overloads which conform to these forms.  You can also explicitly cast any delegate to a [`Reset`](https://kevin-montrose.github.io/Cesil/api/Cesil.Reset.html), provided it is logically equivalent to [`StaticResetDelegate`](https://kevin-montrose.github.io/Cesil/api/Cesil.StaticResetDelegate.html) or [`ResetDelegate<TRow>`](https://kevin-montrose.github.io/Cesil/api/Cesil.ResetDelegate-1.html).
 
 <a name="methods" />
 
@@ -51,7 +51,7 @@ A static method must either:
 An instance method must:
 
  - be on the row type and have zero parameters
- - be on the row tyep, and take a single [`in ReadContext`](https://kevin-montrose.github.io/Cesil/api/Cesil.ReadContext.html) parameter
+ - be on the row type, and take a single [`in ReadContext`](https://kevin-montrose.github.io/Cesil/api/Cesil.ReadContext.html) parameter
 
 Use the [`Reset.ForMethod(MethodInfo)`](https://kevin-montrose.github.io/Cesil/api/Cesil.Reset.html#Cesil_Reset_ForMethod_MethodInfo_) method to create a [`Reset`](https://kevin-montrose.github.io/Cesil/api/Cesil.Reset.html) backed by a method.  You can also explicitly cast any [`MethodInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.methodinfo?view=netcore-3.0) to a [`Reset`](https://kevin-montrose.github.io/Cesil/api/Cesil.Reset.html), provided it follows the above rules.
 
@@ -59,4 +59,4 @@ Use the [`Reset.ForMethod(MethodInfo)`](https://kevin-montrose.github.io/Cesil/a
 
 # Explicit Casts
 
-Cesil provides [explicit casts](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/conversions#explicit-conversions) [`MethodInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.methodinfo?view=netcore-3.0), and [`Delegate`](https://docs.microsoft.com/en-us/dotnet/api/system.delegate?view=netcore-3.0) to [`Reset`](https://kevin-montrose.github.io/Cesil/api/Cesil.Reset.html).  These are roughly equivalent to calling the static `ForXXX(...)` methods on [`Reset`](https://kevin-montrose.github.io/Cesil/api/Cesil.Reset.html), but differ by allowing `null`  values.
+Cesil provides [explicit casts](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/conversions#explicit-conversions) of [`MethodInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.methodinfo?view=netcore-3.0), and [`Delegate`](https://docs.microsoft.com/en-us/dotnet/api/system.delegate?view=netcore-3.0) to [`Reset`](https://kevin-montrose.github.io/Cesil/api/Cesil.Reset.html).  These are roughly equivalent to calling the static `ForXXX(...)` methods on [`Reset`](https://kevin-montrose.github.io/Cesil/api/Cesil.Reset.html), but differ by allowing `null`  values.

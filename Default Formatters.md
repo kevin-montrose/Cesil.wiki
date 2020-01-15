@@ -19,7 +19,7 @@
 
 Cesil has instances of [`Formatter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Formatter.html) pre-made for most built-in .NET types.  These are used by the [[Default Type Describer|Default Type Describer]], and can be accessed separately with [`Formatter.GetDefault(TypeInfo)`](https://kevin-montrose.github.io/Cesil/api/Cesil.Formatter.html#Cesil_Formatter_GetDefault_TypeInfo_).
 
-Every type that has a default `Formatter` also has a [[Default Parsers|Default Parsers]].
+Every type that has a default `Formatter` also has a [[Default Parser|Default Parsers]].
 
 <a name="supported" />
 

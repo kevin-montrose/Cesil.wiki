@@ -26,11 +26,11 @@ When Cesil begins writing a data stream, it takes the following steps:
 
 Then, for each row it writes, Cesil will:
 
- 1. For each member in on the row, Cesil will
+ 1. For each member on the row, Cesil will
     1. Call the configured [[ShouldSerialize|Should Serializes]], if one is configured, and skip the remaining steps for this cell if it returns `false`
     2. Call the configured [[Getter|Getters]] to get the value of the member
     3. If the configured `EmitDefaultValue` == `EmitDefaultValue.No` and the value is default, Cesil will skip the remaining steps for this cell
-       - For value types, the default value is an instance will all 0 fields
+       - For value types, the default value is an instance with all 0 fields
        - For reference types, the default value is `null`
        - If the cell type implements [`IEquatable<T>`](https://docs.microsoft.com/en-us/dotnet/api/system.iequatable-1?view=netcore-3.0), [`Equals(T)`](https://docs.microsoft.com/en-us/dotnet/api/system.iequatable-1.equals?view=netcore-3.0#System_IEquatable_1_Equals__0_) is used to determine equality
     4. Call the configured [[Formatter|Formatters]] to write the cell value to the stream

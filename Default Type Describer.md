@@ -269,10 +269,10 @@ The `DefaultTypeDescriber` supports converting `dynamic` rows to:
  	* Assuming all cells can be converted to `T`
  - [`IEnumerable`](https://docs.microsoft.com/en-us/dotnet/api/system.collections.ienumerable?view=netcore-3.0)
  - Any custom type with a constructor of the same arity as the row
-   * Assuming the cells in the row are in the same order as the constructor parameters, and can be converted to the parameter types
+   * Assumes the cells in the row are in the same order as the constructor parameters, and can be converted to the parameter types
  - Any custom type with a zero-parameter constructor
    * Assumes that all the cells in the row are in named columns
-   * Any properties (public, non-public, static, or instance) that shared name with a column will be assigned the matching cell value
+   * Any properties (public, non-public, static, or instance) that share a name with a column will be assigned the matching cell value
 
 This behavior can be customized by overriding [`GetDynamicRowConverter(in ReadContext, IEnumerable<ColumnIdentifier>, TypeInfo)`](https://kevin-montrose.github.io/Cesil/api/Cesil.DefaultTypeDescriber.html#Cesil_DefaultTypeDescriber_GetDynamicRowConverter_Cesil_ReadContext__System_Collections_Generic_IEnumerable_Cesil_ColumnIdentifier__TypeInfo_).
 
