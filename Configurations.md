@@ -23,9 +23,9 @@ Once bound, a configuration is responsible for creating readers and writers.  Ce
 
 All methods for creating [`IBoundConfiguration<T>`](https://kevin-montrose.github.io/Cesil/api/Cesil.IBoundConfiguration-1.html) are on [`Configuration`](https://kevin-montrose.github.io/Cesil/api/Cesil.Configuration.html).
 
-To bind to a static type `T` call [`Configuration.For<T>()`](https://kevin-montrose.github.io/Cesil/api/Cesil.Configuration.html#Cesil_Configuration_For__1) (to use default [`Options.Default`](https://kevin-montrose.github.io/Cesil/api/Cesil.Options.html#Cesil_Options_Default) for [[Options|Options]]), or call [`Configuration.For<T>(Options)`](https://kevin-montrose.github.io/Cesil/api/Cesil.Configuration.html#Cesil_Configuration_For__1_Cesil_Options_) (to use custom [[Options|Options]]).
+To bind to a static type `T` call [`Configuration.For<T>()`](https://kevin-montrose.github.io/Cesil/api/Cesil.Configuration.html#Cesil_Configuration_For__1) (to use [`Options.Default`](https://kevin-montrose.github.io/Cesil/api/Cesil.Options.html#Cesil_Options_Default) for [[Options|Options]]), or call [`Configuration.For<T>(Options)`](https://kevin-montrose.github.io/Cesil/api/Cesil.Configuration.html#Cesil_Configuration_For__1_Cesil_Options_) (to use custom [[Options|Options]]).
 
-To bind to `dynamic` call [`Configuration.ForDynamic()`](https://kevin-montrose.github.io/Cesil/api/Cesil.Configuration.html#Cesil_Configuration_ForDynamic) (to use default [`Options.DynamicDefault`](https://kevin-montrose.github.io/Cesil/api/Cesil.Options.html#Cesil_Options_DynamicDefault) for [[Options|Options]]), or call [`Configuration.ForDynamic(Options)`](https://kevin-montrose.github.io/Cesil/api/Cesil.Configuration.html#Cesil_Configuration_ForDynamic_Cesil_Options_) (to use custom [[Options|Options]]).
+To bind to `dynamic` call [`Configuration.ForDynamic()`](https://kevin-montrose.github.io/Cesil/api/Cesil.Configuration.html#Cesil_Configuration_ForDynamic) (to use [`Options.DynamicDefault`](https://kevin-montrose.github.io/Cesil/api/Cesil.Options.html#Cesil_Options_DynamicDefault) for [[Options|Options]]), or call [`Configuration.ForDynamic(Options)`](https://kevin-montrose.github.io/Cesil/api/Cesil.Configuration.html#Cesil_Configuration_ForDynamic_Cesil_Options_) (to use custom [[Options|Options]]).
 
 <a name="thread-safety" />
 
