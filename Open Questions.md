@@ -9,6 +9,8 @@
    * [Missing Supported Types](#types)
    * [Missing "Stream" Types](#streams)
    * [Nullable Reference Treatment](#nullable)
+   * [Asynchronous Wrappers](#async-wrappers)
+   * [Missing Extension Points](#extensions)
 
 <a name="introduction" />
 
@@ -122,3 +124,25 @@ This discussion is complicated by the fact that, at time of writing in 2020, mos
 
 The open question is: Should Cesil inspect nullable annotations and change it's default behavior to prevent `null` from being assigned to members bearing non-null annotations?
 
+<a name="async-wrappers" />
+
+## Asynchronous Wrappers
+
+Cesil's has a number of wrapper types that abstract various parts of read and write operations.
+
+All of these wrappers can only be backed by synchronous operations, ie. methods or delegates that block until completion.  While this it is obviously necessary to support synchronous operations, Cesil lacks any support for asynchronous [`Getters`](https://kevin-montrose.github.io/Cesil/api/Cesil.Getter.html), [`Formatters]`(https://kevin-montrose.github.io/Cesil/api/Cesil.Formatter.html), [`InstanceProviders`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html), [`Parsers`](https://kevin-montrose.github.io/Cesil/api/Cesil.Parser.html), [`Resets`](https://kevin-montrose.github.io/Cesil/api/Cesil.Reset.html), [`Setters`](https://kevin-montrose.github.io/Cesil/api/Cesil.Setter.html), and [`ShouldSerializes`](https://kevin-montrose.github.io/Cesil/api/Cesil.ShouldSerialize.html).
+
+Adding support for asynchronous wrappers would increase configuration complexity, but that would probably manageable.  A bigger question would be how to handle the combination of asynchronous wrappers and synchronous reading and writing.  In all likelihood this would lead to cases where some kinds of [[Options|Options]] could only be used with async readers or writers.
+
+There are three open questions:
+ - Should Cesil allow wrappers to be backed by asynchronous delegates and methods?
+ - If so, how should asynchronous wrappers in a synchronous context behave?
+ - Finally, what sorts of return types should asynchronous wrappers support (that is, just `ValueTask` or maybe anything with a `GetAwaiter()` method)?
+
+<a name="extensions" />
+
+## Missing Extension Points
+
+Cesil gives consumers ways to make decisions when readers and writers are created, when values are fetched, when values are written, when rows are created, when values are set on rows, before valaues are set on rows, when dynamic rows are converted, and when dynamic cells are converted.  Cesil also exposes lots of [[Contexts|Contexts]] during these operations, and allows for a consumer provided value to be passed alongside these contexts.
+
+The open queston is: Are there any extension points that are missing that Cesil should add?
