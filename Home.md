@@ -18,16 +18,17 @@
 
 [Cesil](https://github.com/kevin-montrose/Cesil) is a modern .NET library for reading and writing [Delimiter-Separated Values](https://en.wikipedia.org/wiki/Delimiter-separated_values) (DSVs), the most common of which is [Comma-Separated Values](https://en.wikipedia.org/wiki/Comma-separated_values) (CSVs).
 
+Cesil supports reading and writing, in synchronous and asychronous ways, static and dynamic data types.  Cesil requires .NET Core 3.0+.
+
 <a name="quick-start" />
 
 # Quick Start
 
  1. Install the latest Cesil off of [Nuget](https://www.nuget.org/packages/Cesil/).
  2. Add `using Cesil;` to your C# file
- 3. Create a configuration (with default Options) with either `Configuration.For<TYourType>()` or `Configuration.ForDynamic()`, as appropriate for your use case
- 4. Create a reader or writer using one of the `CreateReader`, `CreateAsyncReader`, `CreateWriter`, or `CreateAsyncWriter` methods on the configuration.
-    * Each of these methods has a number of overloads, supporting using `TextReaders`, `Pipes`, and so on.
- 5. Use the methods on the `IReader<TRow>`, `IAsyncReader<TRow>`, `IWriter<TRow>`, or `IAsyncWriter<TRow>` interface to read or write your data.
+ 3. Use one of the `EnumerateXXX(...)` or `WriteXXX(...)` methods on [`CesilUtils`](https://kevin-montrose.github.io/Cesil/api/Cesil.CesilUtils.html) to read or write
+
+Continue reading for the more configurable ways to use Cesil.
 
 <a name="reading-sync" />
 
@@ -42,7 +43,7 @@ using Cesil;
 
 using(TextReader reader = /* some TextReader */)
 {
-	IEnumerable<MyType> rows = CesilUtils.Enumerate<MyType>(reader);
+  IEnumerable<MyType> rows = CesilUtils.Enumerate<MyType>(reader);
 }
 ```
 
@@ -59,7 +60,7 @@ IBoundConfiguration<MyType> myConfig = Configuration.For<MyType>(myOptions);
 using(TextReader reader = /* ... */)
 using(IReader<MyType> csv = myConfig.CreateReader(reader))
 {
-	IEnumerable<MyType> rows = csv.EnumerateAll();
+  IEnumerable<MyType> rows = csv.EnumerateAll();
 }
 ```
 
@@ -78,7 +79,7 @@ using Cesil;
 
 using(TextReader reader = /* some TextReader */)
 {
-	IAsyncEnumerable<MyType> rows = CesilUtils.EnumerateAsync<MyType>(reader);
+  IAsyncEnumerable<MyType> rows = CesilUtils.EnumerateAsync<MyType>(reader);
 }
 ```
 
@@ -95,7 +96,7 @@ IBoundConfiguration<MyType> myConfig = Configuration.For<MyType>(myOptions);
 using(TextReader reader = /* ... */)
 await using(IAsyncReader<MyType> csv = myConfig.CreateAsyncReader(reader))
 {
-	IAsyncReader<MyType> rows = csv.EnumerateAllAsync();
+  IAsyncReader<MyType> rows = csv.EnumerateAllAsync();
 }
 ```
 
@@ -116,7 +117,7 @@ IEnumerable<MyType> myRows = /* ... */
 
 using(TextWriter writer = /* .. */)
 {
-	CesilUtilities.Write(myRows, writer);
+  CesilUtilities.Write(myRows, writer);
 }
 ```
 
@@ -135,7 +136,7 @@ IBoundConfiguration<MyType> myConfig = Configuration.For<MyType>(myOptions);
 using(TextWriter writer = /* ... */)
 using(IWriter<MyType> csv = myConfig.CreateWriter(writer))
 {
-	csv.WriteAll(myRows);
+  csv.WriteAll(myRows);
 }
 ```
 
@@ -157,7 +158,7 @@ IEnumerable<MyType> myRows = /* ... */
 
 using(TextWriter writer = /* .. */)
 {
-	await CesilUtilities.WriteAsync(myRows, writer);
+  await CesilUtilities.WriteAsync(myRows, writer);
 }
 ```
 
@@ -177,7 +178,7 @@ IBoundConfiguration<MyType> myConfig = Configuration.For<MyType>(myOptions);
 using(TextWriter writer = /* ... */)
 await using(IWriter<MyType> csv = myConfig.CreateAsyncWriter(writer))
 {
-	await csv.WriteAllAsync(myRows);
+  await csv.WriteAllAsync(myRows);
 }
 ```
 
