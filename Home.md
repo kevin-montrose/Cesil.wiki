@@ -227,12 +227,12 @@ By default when dealing with concrete types, Cesil will use [`Options.Default`](
  - Headers are always written
  - Types are (de)serialized in keeping with "normal" .NET conventions
    * This is covered in more detail in [[the Default Type Describer|Default Type Describer]]
- - The final row is NOT ended with a new line, when writing
+ - The final row will NOT be terminated with a new line when writing
  - Allocations come out of [`MemoryPool<char>.Shared`](https://docs.microsoft.com/en-us/dotnet/api/system.buffers.memorypool-1.shared?view=netcore-3.0)
  - Comments are not supported
  - Write buffering is enabled, but no size hint is given
  - Read buffering (which is always enabled) is not given a size hint
- - Dynamically read rows are disposed when the IReader or IAsyncReader that last returned them is disposed
+ - Dynamically read rows are disposed when the [`IReader<TRow>`](https://kevin-montrose.github.io/Cesil/api/Cesil.IReader-1.html) or [`IAsyncReader<TRow>`](https://kevin-montrose.github.io/Cesil/api/Cesil.IAsyncReader-1.html) that last returned them is disposed
  - Whitespace is preserved
 
 When dealing with `dynamic` (ie. using configurations obtained via [`Configuration.ForDynamic`](https://kevin-montrose.github.io/Cesil/api/Cesil.Configuration.html#Cesil_Configuration_ForDynamic)), Cesil will us `Options.DynamicDefault` which is identical to `Options.Default` _except_ that headers are not optional when reading, and are assumed to be present.
@@ -254,7 +254,7 @@ You can read more about what Cesil considers [["normal" here|Default Type Descri
  - Any properties or fields with [`IgnoreDataMemberAttribute`](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.serialization.ignoredatamemberattribute?view=netcore-3.0) are ignored
  - `ShouldSerializeXXX()` and `ResetXXX()` methods are discovered and used for (de)serialized properties
 
-The above behavior applies to concrete types, when (de)serializing in a dynamic context Cesil falls back to that behavior for types that don't participate in the Dynamic Language Runtime.  For more details on dynamic behaviors, [read here](TODO).
+The above behavior applies to concrete types, when (de)serializing in a dynamic context Cesil falls back to that behavior for types that don't participate in the Dynamic Language Runtime.
 
 `DefaultTypeDescriber` is extensible, with a [[number of virtual methods documented here|Default Type Describer]].  Cesil actually works in terms of the [`ITypeDescriber` interface](https://kevin-montrose.github.io/Cesil/api/Cesil.ITypeDescriber.html), which allows for behaviors that are completely unrelated to the "normal" .NET way.
 
@@ -268,10 +268,13 @@ TODO
 
 # Contributing
 
-Cesil is open source, under the [MIT](https://github.com/kevin-montrose/Cesil/blob/master/LICENSE) license.  It uses the latest C# (8.0 at time of writing) and the latest .NET Core runtime (3.0 at time of writing), and being relatively cutting edge is the point.
+Cesil is open source, under the [MIT](https://github.com/kevin-montrose/Cesil/blob/master/LICENSE) license.
 
-Further reading
+Cesil intentionally exploits new functionality found in C# 8 and .NET Core 3.0+.  Early frameworks are not supported, by design.
+
+Further reading:
 
  - [[Style guide|Style Guide]]
  - [[Testing and coverage|Testing And Coverage]]
  - [[Opinionated things|Opinions]]
+ - [[Open Questions|Open Questions]]
