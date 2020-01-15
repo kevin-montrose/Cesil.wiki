@@ -4,8 +4,8 @@
  - [Reading](#reading)
  - [Writing](#writing)
  - [Inefficiency](#inefficiency)
-   - [IBoundConfiguration&lt;TRow&gt; Cannot Be Reused](#config)
-   - [Async Fast Paths in IAsyncReader&lt;TRow&gt; And IAsyncWriter&lt;TRow&gt;](#async)
+   - [`IBoundConfiguration<TRow>` Cannot Be Reused](#config)
+   - [Async Fast Paths in `IAsyncReader<TRow>` And `IAsyncWriter<TRow>`](#async)
    - [Control](#control)
 
 <a name="introduction"/>
@@ -39,7 +39,7 @@ Cesil provides the [`CesilUtils`](https://kevin-montrose.github.io/Cesil/api/Ces
 
 All returned enumerations are lazy, that is work will happen as you enumerate them.
 
-When reading from a file, Cesil will attempt to detect encodings automatically using the [`StreamReader`](https://docs.microsoft.com/en-us/dotnet/api/system.io.streamreader?view=netcore-3.0) byte-order mark (BOM) inspection logic.
+When reading from a file, Cesil will attempt to detect encodings automatically using [`StreamReader's`](https://docs.microsoft.com/en-us/dotnet/api/system.io.streamreader?view=netcore-3.0) byte-order mark (BOM) inspection logic.
 
 <a name="writing"/>
 
@@ -82,7 +82,7 @@ Using [`CesilUtils`](https://kevin-montrose.github.io/Cesil/api/Cesil.CesilUtils
 
 <a name="config" />
 
-## IBoundConfiguration<TRow> Cannot Be Reused
+## `IBoundConfiguration<TRow>` Cannot Be Reused
 
 [`CesilUtils`](https://kevin-montrose.github.io/Cesil/api/Cesil.CesilUtils.html) has to make a new [[configuration|Configurations]] object for each invocation.  This involves extensively consulting the [`ITypeDescriber`](https://kevin-montrose.github.io/Cesil/api/Cesil.ITypeDescriber.html) of the given (or default) [[Options|Options]], and generating some code for reading or writing members of various types.  Explicitly creating and managing your [`IBoundConfiguration<TRow>`](https://kevin-montrose.github.io/Cesil/api/Cesil.IBoundConfiguration-1.html) will let you re-use this work.
 
@@ -90,7 +90,7 @@ This inefficiency is only present if your code repeatedly reads or writes the sa
 
 <a name="async" />
 
-## Async Fast Paths in IAsyncReader<TRow> And IAsyncWriter<TRow>
+## Async Fast Paths in `IAsyncReader<TRow>` And `IAsyncWriter<TRow>`
 
 The `async` code behind the interfaces goes through substantial effort to avoid using any `async` machinery _if_ the code can complete synchronously without blocking.  By constrast, the code behind [`CesilUtils`](https://kevin-montrose.github.io/Cesil/api/Cesil.CesilUtils.html) is relatively simple and naive - only leveraging [`ValueTask`](https://docs.microsoft.com/en-us/dotnet/api/system.threading.tasks.valuetask?view=netcore-3.0) to avoid unnecessary allocations.
 
