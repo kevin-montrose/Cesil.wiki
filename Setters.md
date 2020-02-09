@@ -2,6 +2,7 @@
 
  - [Introduction](#introduction)
  - [Supported Backers](#backers)
+   - [Constructor Parameters](#cons-parameters)
    - [Delegates](#delegates)
    - [Fields](#fields)
    - [Methods](#methods)
@@ -18,7 +19,15 @@ The [`Setter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Setter.html) cla
 
 # Supported Backers
 
-[`Setter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Setter.html) instances can be backed by methods, fields, and delegates.  All backers directly take a value, there is no notion of failure.
+[`Setter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Setter.html) instances can be backed by methods, fields, constructor parameters, and delegates.  All backers directly take a value, there is no notion of failure.
+
+<a name="cons-parameters" />
+
+## Constructor Parameters
+
+A [`Setter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Setter.html) can be backed by a parameter to a constructor, provided that the constructor is also used to back the [`InstanceProvider`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html) returned by the associated [`ITypeDescriber`](https://kevin-montrose.github.io/Cesil/api/Cesil.ITypeDescriber.html).
+
+Use the [`Setter.ForConstructorParameter(ParameterInfo)`](https://kevin-montrose.github.io/Cesil/api/Cesil.Setter.html#Cesil_Setter_ForConstructorParameter_ParameterInfo_) method to create a [`Setter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Setter.html) backed by a constructor parameter.  You can also explicitly cast any [`ParameterInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.parameterinfo?view=netcore-3.0) to a [`Setter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Setter.html).
 
 <a name="delegates" />
 
@@ -75,4 +84,4 @@ It is logically equivalent to passing a property's `set` method to [`Setter.ForM
 
 # Explicit Casts
 
-Cesil provides [explicit casts](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/conversions#explicit-conversions) of [`MethodInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.methodinfo?view=netcore-3.0), [`FieldInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.fieldinfo?view=netcore-3.0) and [`Delegate`](https://docs.microsoft.com/en-us/dotnet/api/system.delegate?view=netcore-3.0) to [`Setter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Setter.html).  These are roughly equivalent to calling the static `ForXXX(...)` methods on [`Setter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Setter.html), but differ by allowing `null`  values.
+Cesil provides [explicit casts](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/conversions#explicit-conversions) of [`MethodInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.methodinfo?view=netcore-3.0), [`FieldInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.fieldinfo?view=netcore-3.0), [`ParameterInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.parameterinfo?view=netcore-3.0), and [`Delegate`](https://docs.microsoft.com/en-us/dotnet/api/system.delegate?view=netcore-3.0) to [`Setter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Setter.html).  These are roughly equivalent to calling the static `ForXXX(...)` methods on [`Setter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Setter.html), but differ by allowing `null`  values.

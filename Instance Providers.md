@@ -26,7 +26,11 @@ Delegates and methods return a `bool` value where `true` indicates success and `
 
 ## Constructors
 
-Only zero parameter constructors can back [`InstanceProviders`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html), all other constructors must be mediated through a method or delegate.  You can create an [`InstanceProvider`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html) backed by a zero parameter constructor with the [`InstanceProvider.ForParameterlessConstructor(ConstructorInfo)`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html#Cesil_InstanceProvider_ForParameterlessConstructor_ConstructorInfo_) method.
+Two kinds of constructors are supported, those taking zero parameters and those taking some set of parameters that have corresponding [`Setters`](https://kevin-montrose.github.io/Cesil/api/Cesil.Setter.html).
+
+You can create an [`InstanceProvider`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html) backed by a zero parameter constructor with the [`InstanceProvider.ForParameterlessConstructor(ConstructorInfo)`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html#Cesil_InstanceProvider_ForParameterlessConstructor_ConstructorInfo_) method.
+
+You can create an [`InstanceProvider`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html) backed by a constructor taking parameters with the [`InstanceProvider.ForConstructorWithParameters(ConstructorInfo)`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html#Cesil_InstanceProvider_ForConstructorWithParameters_ConstructorInfo_) method.  [`InstanceProvider`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html) of this kind will not be invoked until all values are available for the corresponding setters, and row reuse is not supported.
 
 Constructors are assumed to never fail, and therefore will never fallback to another [`InstanceProvider`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html).  If a constructor is failible, it should be wrapped in a method or delegate that detects failures and returns `false`.
 
