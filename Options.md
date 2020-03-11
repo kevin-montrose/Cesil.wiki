@@ -16,6 +16,7 @@
    - [Read Buffer Size Hint](#read-buffer-hint)
    - [Dynamic Row Disposal](#dynamic-disposal)
    - [Whitespace Treatment](#whitespace)
+   - [Extra Column Treatment](#extra-column)
  - [Building Options](#building)
    - [Creating An `OptionsBuilder`](#create-builder)
    - [Setting Options](#setting-options)
@@ -215,6 +216,26 @@ Set whitespace treatment to some combination of `WhitespaceTreatments.TrimBefore
 `WhitespaceTreatments.Trim` trims leading and trailing whitespace both inside and outside of values.
 
 This option is not required, which results in the equivalent of `WhitespaceTreatments.Preserve`.
+
+<a name="extra-column" />
+
+## Extra Column Treatment
+
+When reading CSVs it is possible for there to be "extra" columns, and Cesil can be configured to respond to this in different ways.
+
+Cesil expects each row to have a number of columns equal to or less than the number of columns in the header row (if present), the number of columns returned from the configured [`ITypeDescriber`'s'](https://kevin-montrose.github.io/Cesil/api/Cesil.ITypeDescriber.html) [`EnumerateMembersToDeserialize(TypeInfo)`](https://kevin-montrose.github.io/Cesil/api/Cesil.ITypeDescriber.html#Cesil_ITypeDescriber_EnumerateMembersToDeserialize_TypeInfo_) method (if no header row is present and reading a static type), or the number of columns in the first row (if no header row is present and reading a dynamic type).  Any additional columns past that are considered "extra".
+
+Cesil can respond to extra columns in three ways, indicated with an [`ExtraColumnTreatment`](https://kevin-montrose.github.io/Cesil/api/Cesil.ExtraColumnTreatment.html):
+
+ - `ExtraColumnTreatment.Ignore`
+   * The column will be silently ignored as if it were not present.  It will not be parsed or passed to any user code.
+ - `ExtraColumnTreatment.IncludeDynamic`
+   * If reading into a `dynamic`, the column will be included in the row.  Because the column was unexpected, it will not be accesible with name but can be accessed by index and will be present if the dynamic row is treated as an enumerable.
+   * For static types, this is equivalent to `ExtraColumnTreatment.Ignore`
+ - `ExtraColumnTreatment.ThrowException`
+   * An expection will be thrown if any extra column is encountered.
+
+This option is required.
 
 <a name="building" />
 
