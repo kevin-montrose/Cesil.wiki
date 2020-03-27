@@ -11,6 +11,7 @@
    - [`DateTimeOffset`](#datetimeoffset)
    - [`Guid`](#guid)
    - [`TimeSpan`](#timespan)
+   - [`Uri`](#uri)
    - [Nullables](#nullable)
 
 <a name="introduction" />
@@ -47,6 +48,7 @@ Every type that has a default `Formatter` also has a [[Default Parser|Default Pa
  - [`TimeSpan`](https://docs.microsoft.com/en-us/dotnet/api/system.timespan?view=netcore-3.0)
  - [`Index`](https://docs.microsoft.com/en-us/dotnet/api/system.index?view=netcore-3.0)
  - [`Range`](https://docs.microsoft.com/en-us/dotnet/api/system.range?view=netcore-3.0)
+ - [`Uri`](https://docs.microsoft.com/en-us/dotnet/api/system.uri?view=netcore-3.0)
 
 For value types, their [`Nullable`](https://docs.microsoft.com/en-us/dotnet/api/system.nullable-1?view=netcore-3.0) equivalent is also supported.
 
@@ -107,6 +109,12 @@ The `Guid` type is formatted using a [format string](https://docs.microsoft.com/
 ## `TimeSpan`
 
 The `TimeSpan` type is formatted using a [format string](https://docs.microsoft.com/en-us/dotnet/standard/base-types/custom-timespan-format-strings?view=netcore-3.0) of [`"c"`](https://docs.microsoft.com/en-us/dotnet/standard/base-types/standard-timespan-format-strings?view=netcore-3.0#the-constant-c-format-specifier).
+
+<a name="uri" />
+
+The `Uri` type is formatted by calling [`ToString()`](https://docs.microsoft.com/en-us/dotnet/api/system.uri.tostring?view=netcore-3.0), which returns a canonical form of the `Uri`.  Accordingly, only the `?`, `#`, and `%` characters are escaped and the port is elided if it is the default for the `Uri's` scheme.
+
+`Uri` is parsed by first parsing the value as a string, and then calling [`Uri.TryCreate`](https://docs.microsoft.com/en-us/dotnet/api/system.uri.trycreate?view=netcore-3.0#System_Uri_TryCreate_System_String_System_UriKind_System_Uri__) with that string and [`UriKind.RelativeOrAbsolute`](https://docs.microsoft.com/en-us/dotnet/api/system.urikind?view=netcore-3.0).
 
 <a name="nullable" />
 

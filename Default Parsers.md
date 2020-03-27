@@ -12,6 +12,7 @@
    - [`Guid`](#guid)
    - [`TimeSpan`](#timespan)
    - [`Index` & `Range`](#index-range)
+   - [`Uri`](#uri)
    - [Nullables vs Non-Nullables](#nullable)
 
 <a name="introduction" />
@@ -48,6 +49,7 @@ Every type that has a default `Parser` also has a [[Default Formatter|Default Fo
  - [`TimeSpan`](https://docs.microsoft.com/en-us/dotnet/api/system.timespan?view=netcore-3.0)
  - [`Index`](https://docs.microsoft.com/en-us/dotnet/api/system.index?view=netcore-3.0)
  - [`Range`](https://docs.microsoft.com/en-us/dotnet/api/system.range?view=netcore-3.0)
+ - [`Uri`](https://docs.microsoft.com/en-us/dotnet/api/system.uri?view=netcore-3.0)
 
 For value types, their [`Nullable`](https://docs.microsoft.com/en-us/dotnet/api/system.nullable-1?view=netcore-3.0) equivalent is also supported.
 
@@ -114,6 +116,10 @@ All floating point types (`float`, `double`, and `decimal`) are parsed in the in
 `Index` and `Range` are new types .NET Standard 2.1 / .NET Core 3.0.
 
 `Index` must be formatted as `[^]\d+`, and `Range` as `[(index)]..[(index)]`.
+
+<a name="uri" />
+
+`Uri` is parsed by first parsing the value as a string, and then calling [`Uri.TryCreate`](https://docs.microsoft.com/en-us/dotnet/api/system.uri.trycreate?view=netcore-3.0#System_Uri_TryCreate_System_String_System_UriKind_System_Uri__) with that string and [`UriKind.RelativeOrAbsolute`](https://docs.microsoft.com/en-us/dotnet/api/system.urikind?view=netcore-3.0).
 
 <a name="nullable" />
 
