@@ -14,6 +14,7 @@
    - [Check non-nullable reference types for null at interface boundaries](#null-checks)
    - [Parameter names must be whitelisted](#parameters)
    - [Helpful ToString() overrides for public types](#tostring)
+   - [Avoid static constructors](#static-constructors)
  - [Changed Guidelines](#changed-guidelines)
    - [Prefer to seal public classes](#seal)
    - [No 0 value for non-Flags public enums](#zero-enums)
@@ -131,6 +132,21 @@ If it makes sense, use an already whitelisted name for any new parameters.
 To aid in debugging, all public types or types implementing public interfaces must have a helpful ToString() override.
 
 This override must _begin_ with the type name.  This is checked in `PublicInterfaceTests.HelpfulToString`
+
+<a name="static-constructors"/>
+
+## Avoid static constructors
+
+Static constructors (also known as Type Initializors) are a .NET feature that allows you to provide code that runs when a type is intialized.  They're tempting to use when you need more control than can be easily put in member initializers.
+
+.NET makes pretty strong guarantees about when static constructors will run, namely at:
+
+ - First access to any static or instance field of that type, or
+ - First invocation of any static, instance or virtual method of that type
+
+In order to uphold these guarantees, the JIT will typically inject checks before every access that might trigger a type's static constructor.  The overhead of these checks isn't worth it unless the stronger guarantees are actually needed, and I do not believe most code legitimately does.  Accordingly, Cesil does not use static constructors.
+
+Another way to state this, though one that is less familiar is "all classes must be [BeforeFieldInit](https://stackoverflow.com/a/610837/80572)" - and in fact that is [what Cesil tests for](https://github.com/kevin-montrose/Cesil/blob/da2dc07efa9eb790440787ba4bade23242b8114f/Cesil.Tests/PublicInterfaceTests.cs#L2307).
 
 <a name="changed-guidelines" />
 

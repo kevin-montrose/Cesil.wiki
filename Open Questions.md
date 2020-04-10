@@ -91,6 +91,7 @@ Cesil has built in support for parsing and formatting:
  - [`TimeSpan`](https://docs.microsoft.com/en-us/dotnet/api/system.timespan?view=netcore-3.0)
  - [`Index`](https://docs.microsoft.com/en-us/dotnet/api/system.index?view=netcore-3.0)
  - [`Range`](https://docs.microsoft.com/en-us/dotnet/api/system.range?view=netcore-3.0)
+ - [`Uri`](https://docs.microsoft.com/en-us/dotnet/api/system.uri?view=netcore-3.0)
 
 The open question is: Are there any other types that Cesil should support by default?
 
