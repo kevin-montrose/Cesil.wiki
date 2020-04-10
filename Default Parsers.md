@@ -119,6 +119,8 @@ All floating point types (`float`, `double`, and `decimal`) are parsed in the in
 
 <a name="uri" />
 
+## `Uri`
+
 `Uri` is parsed by first parsing the value as a string, and then calling [`Uri.TryCreate`](https://docs.microsoft.com/en-us/dotnet/api/system.uri.trycreate?view=netcore-3.0#System_Uri_TryCreate_System_String_System_UriKind_System_Uri__) with that string and [`UriKind.RelativeOrAbsolute`](https://docs.microsoft.com/en-us/dotnet/api/system.urikind?view=netcore-3.0).
 
 <a name="nullable" />
