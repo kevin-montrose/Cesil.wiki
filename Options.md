@@ -229,8 +229,9 @@ Cesil can respond to extra columns in three ways, indicated with an [`ExtraColum
 
  - `ExtraColumnTreatment.Ignore`
    * The column will be silently ignored as if it were not present.  It will not be parsed or passed to any user code.
+   * Although ignored, the extra columns must still be validly formatted.
  - `ExtraColumnTreatment.IncludeDynamic`
-   * If reading into a `dynamic`, the column will be included in the row.  Because the column was unexpected, it will not be accesible with name but can be accessed by index and will be present if the dynamic row is treated as an enumerable.
+   * If reading into a `dynamic`, the column will be included in the row.  Because the column was unexpected, it will not be accesible by name but can be accessed by index and will be present if the dynamic row is treated as an enumerable.
    * For static types, this is equivalent to `ExtraColumnTreatment.Ignore`
  - `ExtraColumnTreatment.ThrowException`
    * An expection will be thrown if any extra column is encountered.
