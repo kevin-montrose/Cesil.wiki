@@ -5,6 +5,7 @@
    - [Constructors](#constructors)
    - [Delegates](#delegates)
    - [Methods](#methods)
+ - [Defaults](#defaults)  
  - [Chaining With `Else(InstanceProvider)`](#chaining)
  - [Explicit Casts](#casts)
 
@@ -61,6 +62,20 @@ Concretely, the method must:
 Use the [`InstanceProvider.ForMethod(MethodInfo)`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html#Cesil_InstanceProvider_ForMethod_MethodInfo_) method to create a [`InstanceProvider`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html) backed by a method.  You can also explicitly cast any [`MethodInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.methodinfo?view=netcore-3.0) to [`InstanceProvider`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html), provided it is logically equivalent to [`InstanceProviderDelegate<TInstance>`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProviderDelegate-1.html).
 
 If a method backed [`InstanceProvider`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html) returns `false`, the [`InstanceProvider`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html) configured by [`Else(InstanceProvider)`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html#Cesil_InstanceProvider_Else_Cesil_InstanceProvider_) (if any) will be tried next.
+
+<a name="defaults" />
+
+## Defaults
+
+For convenience, [`InstanceProvider`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html) has a [`GetDefault(TypeInfo)`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html#Cesil_InstanceProvider_GetDefault_TypeInfo_) method which will return an [`InstanceProvider`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html) for any of the following:
+
+ - All value types, the returned provider will create the default value
+ - Reference types with a public zero parameter constructors, the returned provider will invoke the zero parameter constructor
+ - [`string`](https://docs.microsoft.com/en-us/dotnet/api/system.string?view=netcore-3.0), the returned provider will create a null value
+ - [`Version`](https://docs.microsoft.com/en-us/dotnet/api/system.version?view=netcore-3.0), the returned provider will create a null value
+ - [`Uri`](https://docs.microsoft.com/en-us/dotnet/api/system.uri?view=netcore-3.0), the returned provider will create a null value
+
+These default [`InstanceProvider`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html) are used by the [[Default Type Describer]] to implement [`ITypeDescriber.GetInstanceProvider(TypeInfo)`](https://kevin-montrose.github.io/Cesil/api/Cesil.ITypeDescriber.html#Cesil_ITypeDescriber_GetInstanceProvider_TypeInfo_).
 
 <a name="chaining" />
 

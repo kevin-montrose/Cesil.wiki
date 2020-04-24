@@ -158,7 +158,7 @@ This behavior can be customized by overriding [`ShouldDeserialize(TypeInfo, Prop
 
 For selected members, fields will be set directly and properties will be set via their set method.
 
-This behavior can be customized by overriding [`GetSetter(TypeInfo, PropertyInfo)`](https://kevin-montrose.github.io/Cesil/api/Cesil.DefaultTypeDescriber.html#Cesil_DefaultTypeDescriber_GetSetter_TypeInfo_PropertyInfo_) and/or [`GetSetter(TypeInfo, FieldInfo)`](https://kevin-montrose.github.io/Cesil/api/Cesil.DefaultTypeDescriber.html#Cesil_DefaultTypeDescriber_GetSetter_TypeInfo_FieldInfo_).
+This behavior can be customized by overriding [`GetSetter(TypeInfo, PropertyInfo)`](https://kevin-montrose.github.io/Cesil/api/Cesil.DefaultTypeDescriber.html#Cesil_DefaultTypeDescriber_GetSetter_TypeInfo_PropertyInfo_), [`GetSetter(TypeInfo, FieldInfo)`](https://kevin-montrose.github.io/Cesil/api/Cesil.DefaultTypeDescriber.html#Cesil_DefaultTypeDescriber_GetSetter_TypeInfo_FieldInfo_), or [`GetSetter(TypeInfo)`]()
 
 <a name="ds-parsing" />
 
@@ -166,7 +166,7 @@ This behavior can be customized by overriding [`GetSetter(TypeInfo, PropertyInfo
 
 The default `Parser`, obtained via calling [`Parser.GetDefault(TypeInfo)`](https://kevin-montrose.github.io/Cesil/api/Cesil.Parser.html#Cesil_Parser_GetDefault_TypeInfo_) with `FieldInfo.FieldType` or `PropertyInfo.PropertyType` as appropriate, is used for all selected members.
 
-This behavior can be customized by overriding [`GetParser(TypeInfo, PropertyInfo)`](https://kevin-montrose.github.io/Cesil/api/Cesil.DefaultTypeDescriber.html#Cesil_DefaultTypeDescriber_GetParser_TypeInfo_PropertyInfo_) and/or [`GetParser(TypeInfo, FieldInfo)`](https://kevin-montrose.github.io/Cesil/api/Cesil.DefaultTypeDescriber.html#Cesil_DefaultTypeDescriber_GetParser_TypeInfo_FieldInfo_).
+This behavior can be customized by overriding [`GetParser(TypeInfo, PropertyInfo)`](https://kevin-montrose.github.io/Cesil/api/Cesil.DefaultTypeDescriber.html#Cesil_DefaultTypeDescriber_GetParser_TypeInfo_PropertyInfo_), [`GetParser(TypeInfo, FieldInfo)`](https://kevin-montrose.github.io/Cesil/api/Cesil.DefaultTypeDescriber.html#Cesil_DefaultTypeDescriber_GetParser_TypeInfo_FieldInfo_), or [`GetParser(TypeInfo)`](https://kevin-montrose.github.io/Cesil/api/Cesil.DefaultTypeDescriber.html#Cesil_DefaultTypeDescriber_GetParser_TypeInfo_).
 
 <a name="ds-ordering" />
 
