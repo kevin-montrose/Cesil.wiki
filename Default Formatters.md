@@ -116,10 +116,8 @@ The `TimeSpan` type is formatted using a [format string](https://docs.microsoft.
 
 The `Uri` type is formatted by calling [`ToString()`](https://docs.microsoft.com/en-us/dotnet/api/system.uri.tostring?view=netcore-3.0), which returns a canonical form of the `Uri`.  Accordingly, only the `?`, `#`, and `%` characters are escaped and the port is elided if it is the default for the `Uri's` scheme.
 
-`Uri` is parsed by first parsing the value as a string, and then calling [`Uri.TryCreate`](https://docs.microsoft.com/en-us/dotnet/api/system.uri.trycreate?view=netcore-3.0#System_Uri_TryCreate_System_String_System_UriKind_System_Uri__) with that string and [`UriKind.RelativeOrAbsolute`](https://docs.microsoft.com/en-us/dotnet/api/system.urikind?view=netcore-3.0).
-
 <a name="nullable" />
 
 ## Nullables
 
-For any nullable value type, the `null` value is formatted as the empty string.
+For any nullable value type, the `null` value is formatted as the empty string.  Likewise, `null` `strings`, `Versions`, and `Uris` are formatted as the empty string.
