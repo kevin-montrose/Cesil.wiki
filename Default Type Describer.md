@@ -27,7 +27,7 @@
  - [Deserializing With `dynamic`](#deserializing-dynamic)
    - [Converting Rows](#dd-rows)
    - [Converting Cells](#dd-cells)
- - [Special Hanlding Of Single Column Rows](#single-column)
+ - [Special Handling Of Single Column Rows](#single-column)
  - [Extension Guidance](#extension)
 
 <a name="introduction" />
@@ -291,7 +291,7 @@ This behavior can be customized by overriding [`GetDynamicCellParserFor(in ReadC
 
 <a name="single-column" />
 
-# Special Hanlding Of Single Column Rows
+# Special Handling Of Single Column Rows
 
 For convience, the `DefaultTypeDescriber` special cases reading and writing _rows_ of certain well known types to elide the need for a wrapper row type.
 
