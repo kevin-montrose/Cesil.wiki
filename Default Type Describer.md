@@ -27,6 +27,7 @@
  - [Deserializing With `dynamic`](#deserializing-dynamic)
    - [Converting Rows](#dd-rows)
    - [Converting Cells](#dd-cells)
+ - [Special Hanlding Of Single Column Rows](#single-column)
  - [Extension Guidance](#extension)
 
 <a name="introduction" />
@@ -287,6 +288,37 @@ When converting individual cells, `DefaultTypeDescriber` will use a [`Parser`](h
  - the parser returned by [`Parser.GetDefaultParser(TypeInfo)`](https://kevin-montrose.github.io/Cesil/api/Cesil.Parser.html#Cesil_Parser_GetDefault_TypeInfo_)
 
 This behavior can be customized by overriding [`GetDynamicCellParserFor(in ReadContext, IEnumerable<ColumnIdentifier>, TypeInfo)`](https://kevin-montrose.github.io/Cesil/api/Cesil.DefaultTypeDescriber.html#Cesil_DefaultTypeDescriber_GetDynamicCellParserFor_Cesil_ReadContext__TypeInfo_).
+
+<a name="single-column" />
+
+# Special Hanlding Of Single Column Rows
+
+For convience, the `DefaultTypeDescriber` special cases reading and writing _rows_ of certain well known types to elide the need for a wrapper row type.
+
+For example, if you have a CSV where each row has a single `int` column rather than doing something like:
+
+```csharp
+class IntWrapper
+{
+   public int Column { get; set; }
+}
+
+// ...
+
+CesilUtils.Enumerate<IntWrapper>(/* some reader */);  // CesilUtils defaults to the DefaultTypeDescriber
+```
+
+you can instead do the following:
+
+```csharp
+CesilUtils.Enumerate<int>(/* some reader */);  // CesilUtils defaults to the DefaultTypeDescriber
+```
+
+Without a wrapper type column names become implicit - the `DefaultTypeDescriber` will assign a name based on the row type.  The name chosen will be is either the value of [`TypeInfo.Name`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.typeinfo?view=netcore-3.0), or that value prefixed with `"Nullable"` if the type is a [`Nullable<T>`](https://docs.microsoft.com/en-us/dotnet/api/system.nullable-1?view=netcore-3.0).  For example, `string` becomes `"String"` and `int?` becomes `"NullableInt32"`.
+
+A type is considered well known if it has a [[Default Parser|Default Parsers]] or [[Default Formatter|Default Formatters]].
+
+This behavior is a property of the `DefaultTypeDescriber`, _not_ Cesil in general.  If you use a custom [`ITypeDescriber`](https://kevin-montrose.github.io/Cesil/api/Cesil.ITypeDescriber.html) you will have to implementing this behavior yourself.
 
 <a name="extension" />
 
