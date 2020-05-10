@@ -21,21 +21,29 @@ Cesil provides the [`CesilUtils`](https://kevin-montrose.github.io/Cesil/api/Ces
 [`CesilUtils`](https://kevin-montrose.github.io/Cesil/api/Cesil.CesilUtils.html) exposes the following methods for quick reading:
 
  - [`IEnumerable<TRow> Enumerate<TRow>(TextReader, Options?, object?)`](https://kevin-montrose.github.io/Cesil/api/Cesil.CesilUtils.html#Cesil_CesilUtils_Enumerate__1_TextReader_Cesil_Options_System_Object_)
-   * Enumerate static rows off the reader with an optional [[Options|Options]] and [[context object|Contexts]]
+   * Enumerate static rows with an optional [[Options|Options]] and [[context object|Contexts]] from a TextReader
  - [`IEnumerable<TRow> EnumerateFromFile<TRow>(string, Options?, object?)`](https://kevin-montrose.github.io/Cesil/api/Cesil.CesilUtils.html#Cesil_CesilUtils_EnumerateFromFile__1_System_String_Cesil_Options_System_Object_)
-   * Enumerate static rows off the reader with an optional [[Options|Options]] and [[context object|Contexts]] from a file
+   * Enumerate static rows with an optional [[Options|Options]] and [[context object|Contexts]] from a file
+ - [`IEnumerable<TRow> EnumerateFromString<TRow>(string, Options?, object?)`](https://kevin-montrose.github.io/Cesil/api/Cesil.CesilUtils.html#Cesil_CesilUtils_EnumerateFromString__1_System_String_Cesil_Options_System_Object_)
+   * Enumerate static rows with an optional [[Options|Options]] and [[context object|Contexts]] from a string
  - [`IEnumerable<dynamic> EnumerateDynamic(TextReader, Options?, object?)`](https://kevin-montrose.github.io/Cesil/api/Cesil.CesilUtils.html#Cesil_CesilUtils_EnumerateDynamic_TextReader_Cesil_Options_System_Object_)
-   * Enumerate dynamic rows off the reader with an optional [[Options|Options]] and [[context object|Contexts]]
+   * Enumerate dynamic rows with an optional [[Options|Options]] and [[context object|Contexts]] from a TextReader
  - [`IEnumerable<dynamic> EnumerateDynamicFromFile(string, Options?, object?)`](https://kevin-montrose.github.io/Cesil/api/Cesil.CesilUtils.html#Cesil_CesilUtils_EnumerateDynamicFromFile_System_String_Cesil_Options_System_Object_)
-   * Enumerate dynamic rows off the reader with an optional [[Options|Options]] and [[context object|Contexts]] from a file
+   * Enumerate dynamic rows with an optional [[Options|Options]] and [[context object|Contexts]] from a file
+ - [`IEnumerable<dynamic> EnumerateDynamicFromString(string, Options?, object?)`](https://kevin-montrose.github.io/Cesil/api/Cesil.CesilUtils.html#Cesil_CesilUtils_EnumerateDynamicFromString_System_String_Cesil_Options_System_Object_)
+   * Enumerate dynamic rows with an optional [[Options|Options]] and [[context object|Contexts]] from a string
  - [`IAsyncEnumerable<TRow> EnumerateAsync<TRow>(TextReader, Options?, object?, CancellationToken)`](https://kevin-montrose.github.io/Cesil/api/Cesil.CesilUtils.html#Cesil_CesilUtils_EnumerateAsync__1_TextReader_Cesil_Options_System_Object_CancellationToken_)
-   * Enumerate static rows asynchronously off the reader with an optional [[Options|Options]], [[context object|Contexts]], and [`CancellationToken`](https://docs.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken.none?view=netcore-3.0)
+   * Enumerate static rows asynchronously with an optional [[Options|Options]], [[context object|Contexts]], and [`CancellationToken`](https://docs.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken.none?view=netcore-3.0) from a TextReader
  - [`IAsyncEnumerable<TRow> EnumerateFromFileAsync<TRow>(string, Options?, object?, CancellationToken)`](https://kevin-montrose.github.io/Cesil/api/Cesil.CesilUtils.html#Cesil_CesilUtils_EnumerateFromFileAsync__1_System_String_Cesil_Options_System_Object_CancellationToken_)
-   * Enumerate static rows asynchronously off the reader with an optional [[Options|Options]], [[context object|Contexts]], and [`CancellationToken`](https://docs.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken.none?view=netcore-3.0) from a file
+   * Enumerate static rows asynchronously with an optional [[Options|Options]], [[context object|Contexts]], and [`CancellationToken`](https://docs.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken.none?view=netcore-3.0) from a file
+ - [`IAsyncEnumerable<TRow> EnumerateFromStringAsync<TRow>(string, Options?, object?, CancellationToken)`](https://kevin-montrose.github.io/Cesil/api/Cesil.CesilUtils.html#Cesil_CesilUtils_EnumerateFromStringAsync__1_System_String_Cesil_Options_System_Object_CancellationToken_)
+   * Enumerate static rows asynchronously with an optional [[Options|Options]], [[context object|Contexts]], and [`CancellationToken`](https://docs.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken.none?view=netcore-3.0) from a string
  - [`IAsyncEnumerable<dynamic> EnumerateDynamicAsync(TextReader, Options?, object?, CancellationToken)`](https://kevin-montrose.github.io/Cesil/api/Cesil.CesilUtils.html#Cesil_CesilUtils_EnumerateDynamicAsync_TextReader_Cesil_Options_System_Object_CancellationToken_)
-   * Enumerate dynamic rows asynchronously off the reader with an optional [[Options|Options]], [[context object|Contexts]], and [`CancellationToken`](https://docs.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken.none?view=netcore-3.0)
+   * Enumerate dynamic rows asynchronously with an optional [[Options|Options]], [[context object|Contexts]], and [`CancellationToken`](https://docs.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken.none?view=netcore-3.0) from a TextReader
  - [`IAsyncEnumerable<dynamic> EnumerateDynamicFromFileAsync(TextReader, Options?, object?, CancellationToken)`](https://kevin-montrose.github.io/Cesil/api/Cesil.CesilUtils.html#Cesil_CesilUtils_EnumerateDynamicFromFileAsync_System_String_Cesil_Options_System_Object_CancellationToken_)
-   * Enumerate dynamic rows asynchronously off the reader with an optional [[Options|Options]], [[context object|Contexts]], and [`CancellationToken`](https://docs.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken.none?view=netcore-3.0) from a file
+   * Enumerate dynamic rows asynchronously with an optional [[Options|Options]], [[context object|Contexts]], and [`CancellationToken`](https://docs.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken.none?view=netcore-3.0) from a file
+ - [`IAsyncEnumerable<dynamic> EnumerateDynamicFromStringAsync(TextReader, Options?, object?, CancellationToken)`](https://kevin-montrose.github.io/Cesil/api/Cesil.CesilUtils.html#Cesil_CesilUtils_EnumerateDynamicFromStringAsync_System_String_Cesil_Options_System_Object_CancellationToken_)
+   * Enumerate dynamic rows asynchronously with an optional [[Options|Options]], [[context object|Contexts]], and [`CancellationToken`](https://docs.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken.none?view=netcore-3.0) from a string
 
 All returned enumerations are lazy, that is work will happen as you enumerate them.
 
