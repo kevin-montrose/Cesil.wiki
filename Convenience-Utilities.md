@@ -104,7 +104,7 @@ Using [`CesilUtils`](https://kevin-montrose.github.io/Cesil/api/Cesil.CesilUtils
 
 ## `IBoundConfiguration<TRow>` Cannot Be Reused
 
-[`CesilUtils`](https://kevin-montrose.github.io/Cesil/api/Cesil.CesilUtils.html) has to make a new [[configuration|Configurations]] object for each invocation.  This involves extensively consulting the [`ITypeDescriber`](https://kevin-montrose.github.io/Cesil/api/Cesil.ITypeDescriber.html) of the given (or default) [[Options|Options]], and generating some code for reading or writing members of various types.  Explicitly creating and managing your [`IBoundConfiguration<TRow>`](https://kevin-montrose.github.io/Cesil/api/Cesil.IBoundConfiguration-1.html) will let you re-use this work.
+[`CesilUtils`](https://kevin-montrose.github.io/Cesil/api/Cesil.CesilUtils.html) makes a new [[configuration|Configurations]] object for each invocation.  This involves extensively consulting the [`ITypeDescriber`](https://kevin-montrose.github.io/Cesil/api/Cesil.ITypeDescriber.html) of the given (or default) [[Options|Options]], and generating some code for reading or writing members of various types.  Explicitly creating and managing your [`IBoundConfiguration<TRow>`](https://kevin-montrose.github.io/Cesil/api/Cesil.IBoundConfiguration-1.html) will let you re-use this work.
 
 This inefficiency is only present if your code repeatedly reads or writes the same types with the same [[Options|Options]], giving you an opportunity to benefit from re-using the work.
 
@@ -112,7 +112,7 @@ This inefficiency is only present if your code repeatedly reads or writes the sa
 
 ## Async Fast Paths in `IAsyncReader<TRow>` And `IAsyncWriter<TRow>`
 
-The `async` code behind the interfaces goes through substantial effort to avoid using any `async` machinery _if_ the code can complete synchronously without blocking.  By constrast, the code behind [`CesilUtils`](https://kevin-montrose.github.io/Cesil/api/Cesil.CesilUtils.html) is relatively simple and naive - only leveraging [`ValueTask`](https://docs.microsoft.com/en-us/dotnet/api/system.threading.tasks.valuetask?view=netcore-3.0) to avoid unnecessary allocations.
+The `async` code behind the interfaces goes through substantial effort to avoid using any `async` machinery _if_ the code can complete synchronously without blocking.  By contrast, the code behind [`CesilUtils`](https://kevin-montrose.github.io/Cesil/api/Cesil.CesilUtils.html) is relatively simple and naive - only leveraging [`ValueTask`](https://docs.microsoft.com/en-us/dotnet/api/system.threading.tasks.valuetask?view=netcore-3.0) to avoid unnecessary allocations.
 
 This inefficiency is only likely to matter in very hot code paths where completing synchronously is commonplace.
 
@@ -120,7 +120,7 @@ This inefficiency is only likely to matter in very hot code paths where completi
 
 ## Control
 
-The various [[reading|Reading]], [[writing|Writing]], and [[configuration|Configurations]] interfaces provide many methods that allow to control exactly what Cesil does in a fine grained manner.  By contrast, [`CesilUtils`](https://kevin-montrose.github.io/Cesil/api/Cesil.CesilUtils.html) only supports lazily reading and writing batches of rows to streams or files.
+The various [[reading|Reading]], [[writing|Writing]], and [[configuration|Configurations]] interfaces provide many methods that allow to control exactly what Cesil does in a fine grained manner.  By contrast, [`CesilUtils`](https://kevin-montrose.github.io/Cesil/api/Cesil.CesilUtils.html) only supports lazily reading and writing batches of rows to streams, files, or strings.
 
 An incomplete list of things you can do with Cesil, but not directly with [`CesilUtils`](https://kevin-montrose.github.io/Cesil/api/Cesil.CesilUtils.html) is:
  - read/write single rows
