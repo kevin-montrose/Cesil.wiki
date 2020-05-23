@@ -71,7 +71,7 @@ Cesil uses [`OpenCover`](https://github.com/OpenCover/opencover) to produce test
 
 In order to produce a report, run `RunCodeCoverage.bat` in Cesil's root directory, this will place a report in the `TestCoverageResults` folder.
 
-Cesil aims for complete coverage of all branches and lines, however certain edge cases prevent complete coverage from being acheived:
+Cesil aims for complete coverage of all branches and lines, however certain edge cases prevent complete coverage from being achieved:
 
  - `await` hides a couple branches, often resulting in partial branch coverage (this appears as a yellow line in reports)
  - methods that never return can leave some trivial lines (typically a `}`) completely uncovered
