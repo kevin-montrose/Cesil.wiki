@@ -38,7 +38,7 @@ These are further restrictions on top of Microsoft's guidelines.
 
 ## Prefer a file per code unit (class, struct, interface, etc.), _except_ for delegates
 
-Discourages extermely large files, and imposes consistency in structure.  It is acceptable to split a code unit into multiple files if needed.
+Discourages extremely large files, and imposes consistency in structure.  It is acceptable to split a code unit into multiple files if needed.
 
 <a name="builder" />
 
@@ -137,7 +137,7 @@ This override must _begin_ with the type name.  This is checked in `PublicInterf
 
 ## Avoid static constructors
 
-Static constructors (also known as Type Initializors) are a .NET feature that allows you to provide code that runs when a type is intialized.  They're tempting to use when you need more control than can be easily put in member initializers.
+Static constructors (also known as Type Initializors) are a .NET feature that allows you to provide code that runs when a type is initialized.  They're tempting to use when you need more control than can be easily put in member initializers.
 
 .NET makes pretty strong guarantees about when static constructors will run, namely at:
 
@@ -154,25 +154,25 @@ Another way to state this, though one that is less familiar is "all classes must
 
 These are changes to Microsoft's guidelines.
 
-Some guidelines were laid down two decards ago, and don't make a ton of sense if you're starting from scratch.  Others don't make much sense in the context of Cesil, and some I just personally disagree with (and, to be clear, I could be wrong).
+Some guidelines were laid down two decades ago, and don't make a ton of sense if you're starting from scratch.  Others don't make much sense in the context of Cesil, and some I just personally disagree with (and, to be clear, I could be wrong).
 
 <a name="seal" />
 
 ## Prefer to seal public classes
 
-Inheritence as an extension point requires really careful planing, and the use cases that made more sense in the past can now be handled with extension methods or generics.
+Inheritance as an extension point requires really careful planing, and the use cases that made more sense in the past can now be handled with extension methods or generics.
 
 In the rare cases where a class has many logical extension points, and subclassing thus makes sense, apply [`IntentionallyExtensibleAttribute`](https://github.com/kevin-montrose/Cesil/blob/master/Cesil/Common/Attributes/IntentionallyExtensibleAttribute.cs).
 
 As an example, there is a single case of this in Cesil currently, and that's [`DefaultTypeDescriber`](https://kevin-montrose.github.io/Cesil/api/Cesil.DefaultTypeDescriber.html) - which implements "normal" .NET (de)serialization rules.  These rules are complicated, and have about a dozen decision making points that a user might want to augment.
 
-Internally, unsealed classes and inheritence are fine as implementation details.
+Internally, unsealed classes and inheritance are fine as implementation details.
 
 <a name="zero-enums" />
 
 ## No 0 value for non-Flags public enums
 
-`default` and value types can sneak `0` values into unexpected places, so Cesil make a distinction between initialized and defaulted enumeration values.  This ony works if there is no `0` value for public enums.
+`default` and value types can sneak `0` values into unexpected places, so Cesil make a distinction between initialized and defaulted enumeration values.  This only works if there is no `0` value for public enums.
 
 <a name="byte-sized" />
 
@@ -180,6 +180,6 @@ Internally, unsealed classes and inheritence are fine as implementation details.
 
 .NET is finding itself placed in more places where minimizing allocations and maximizing performance are paramount.  While it is certainly _unusual_ to create large allocations of Cesil's enums, either directly or indirectly, we cannot prohibit.
 
-Therefore, if possible, prefer to add `: byte` to `enum` declartions.
+Therefore, if possible, prefer to add `: byte` to `enum` declarations.
 
 Do _not_ do this for a public enum if it is reasonable to expect that 7 or more variants will be needed in the future, resizing a public enum is a breaking change.
