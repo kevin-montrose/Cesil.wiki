@@ -32,7 +32,7 @@ Two kinds of [`ConstructorInfo`](https://docs.microsoft.com/en-us/dotnet/api/sys
  - [`ConstructorInfos`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.constructorinfo?view=netcore-3.0) that takes a single parameter of [`ReadOnlySpan<char>`](https://docs.microsoft.com/en-us/dotnet/api/system.readonlyspan-1?view=netcore-3.0)
  - [`ConstructorInfos`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.constructorinfo?view=netcore-3.0) that takes two parameters, the first being [`ReadOnlySpan<char>`](https://docs.microsoft.com/en-us/dotnet/api/system.readonlyspan-1?view=netcore-3.0) and the second [`in ReadContext`](https://kevin-montrose.github.io/Cesil/api/Cesil.ReadContext.html)
 
-Constructors are assumed to never fail, and therefore will never fallback to another [`Parser`](https://kevin-montrose.github.io/Cesil/api/Cesil.Parser.html).  If a constructor is failible, it should be wrapped in a method or delegate that detects failures and returns `false`.
+Constructors are assumed to never fail, and therefore will never fallback to another [`Parser`](https://kevin-montrose.github.io/Cesil/api/Cesil.Parser.html).  If a constructor is fallible, it should be wrapped in a method or delegate that detects failures and returns `false`.
 
 <a name="delegates" />
 
