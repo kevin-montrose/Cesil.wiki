@@ -40,7 +40,7 @@ These methods all block if data is not available, and the underlying data stream
 
 If you know the underlying data stream will always return data and immediately complete (such as reading from a [`MemoryStream`](https://docs.microsoft.com/en-us/dotnet/api/system.io.memorystream?view=netcore-3.0) that has already been completely populated), this is the more efficient interface to use.
 
-If your use case is entirely synchronous (ie. there's no other work your code could yield its thread to, you're calling [`ValueTask<T>.Result`](https://docs.microsoft.com/en-us/dotnet/api/system.threading.tasks.valuetask-1.result?view=netcore-3.0), etc.), then use this interface to avoid the inefficency of [sync-over-async](https://devblogs.microsoft.com/pfxteam/should-i-expose-synchronous-wrappers-for-asynchronous-methods/).
+If your use case is entirely synchronous (ie. there's no other work your code could yield its thread to, you're calling [`ValueTask<T>.Result`](https://docs.microsoft.com/en-us/dotnet/api/system.threading.tasks.valuetask-1.result?view=netcore-3.0), etc.), then use this interface to avoid the inefficiency of [sync-over-async](https://devblogs.microsoft.com/pfxteam/should-i-expose-synchronous-wrappers-for-asynchronous-methods/).
 
 <a name="enumerateall" />
 
@@ -166,11 +166,11 @@ Modifying or re-using the instance, if any, the `ref` parameter was pointing to 
 
 # Disposing
 
-Reading can block, or return tasks that do not complete in the asynchronous case, until the underlying data stream completes - and accordingly readers take conceptual ownership of the underlying data stream.  This means that calling [`Dispose()`](https://docs.microsoft.com/en-us/dotnet/api/system.idisposable.dispose?view=netcore-3.0#System_IDisposable_Dispose) (on [`IReader<TRow>`](https://kevin-montrose.github.io/Cesil/api/Cesil.IReader-1.html)) or [`DisposeAsync()`](https://docs.microsoft.com/en-us/dotnet/api/system.iasyncdisposable.disposeasync?view=netcore-3.0#System_IAsyncDisposable_DisposeAsync) (on [`IAsyncReader<TRow>`](https://kevin-montrose.github.io/Cesil/api/Cesil.IAsyncReader-1.html)) will invoke the equvialent method on the underlying data stream.
+Reading can block, or return tasks that do not complete in the asynchronous case, until the underlying data stream completes - and accordingly readers take conceptual ownership of the underlying data stream.  This means that calling [`Dispose()`](https://docs.microsoft.com/en-us/dotnet/api/system.idisposable.dispose?view=netcore-3.0#System_IDisposable_Dispose) (on [`IReader<TRow>`](https://kevin-montrose.github.io/Cesil/api/Cesil.IReader-1.html)) or [`DisposeAsync()`](https://docs.microsoft.com/en-us/dotnet/api/system.iasyncdisposable.disposeasync?view=netcore-3.0#System_IAsyncDisposable_DisposeAsync) (on [`IAsyncReader<TRow>`](https://kevin-montrose.github.io/Cesil/api/Cesil.IAsyncReader-1.html)) will invoke the equivalent method on the underlying data stream.
 
 If `TRow` is bound to `dynamic`, disposing _may_ result in all returned rows also being disposed - this behavior is controlled by the used [[Options|Options#dynamic-disposal]].
 
-Typically, disposing will be handled with either `using` or `await using` statements rather than direct calls to the appropiate methods.
+Typically, disposing will be handled with either `using` or `await using` statements rather than direct calls to the appropriate methods.
 
 <a name="threadsafety" />
 
