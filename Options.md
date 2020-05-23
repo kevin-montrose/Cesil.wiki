@@ -123,7 +123,7 @@ This option is required.
 
 Which [`ITypeDescriber`](https://kevin-montrose.github.io/Cesil/api/Cesil.ITypeDescriber.html) to use to control what is read or written for a given type or `dynamic` instance.
 
-[[DefaultTypeDescriber|Default Type Describer]] implements "normal" .NET behavior, and should accomidate most needs.
+[[DefaultTypeDescriber|Default Type Describer]] implements "normal" .NET behavior, and should accommodate most needs.
 
 This option is required.
 
@@ -234,7 +234,7 @@ Cesil can respond to extra columns in three ways, indicated with an [`ExtraColum
    * If reading into a `dynamic`, the column will be included in the row.  Because the column was unexpected, it will not be accesible by name but can be accessed by index and will be present if the dynamic row is treated as an enumerable.
    * For static types, this is equivalent to `ExtraColumnTreatment.Ignore`
  - `ExtraColumnTreatment.ThrowException`
-   * An expection will be thrown if any extra column is encountered.
+   * An exception will be thrown if any extra column is encountered.
 
 This option is required.
 
@@ -277,4 +277,4 @@ After creating an [`Options`](https://kevin-montrose.github.io/Cesil/api/Cesil.O
 
 # Thread Safety
 
-[`Options`](https://kevin-montrose.github.io/Cesil/api/Cesil.Options.html) is immutable, while [`OptionBuilder`](https://kevin-montrose.github.io/Cesil/api/Cesil.OptionsBuilder.html) is mutable.  Accordingly, all members on [`Options`](https://kevin-montrose.github.io/Cesil/api/Cesil.Options.html) are always thread safe and no members on [`OptionBuilder`](https://kevin-montrose.github.io/Cesil/api/Cesil.OptionsBuilder.html) can be safely accessed from multiple threads simultanously.
+[`Options`](https://kevin-montrose.github.io/Cesil/api/Cesil.Options.html) is immutable, while [`OptionBuilder`](https://kevin-montrose.github.io/Cesil/api/Cesil.OptionsBuilder.html) is mutable.  Accordingly, all members on [`Options`](https://kevin-montrose.github.io/Cesil/api/Cesil.Options.html) are always thread safe and no members on [`OptionBuilder`](https://kevin-montrose.github.io/Cesil/api/Cesil.OptionsBuilder.html) can be safely accessed from multiple threads simultaneously.
