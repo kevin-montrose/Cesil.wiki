@@ -56,7 +56,7 @@ For value types, their [`Nullable`](https://docs.microsoft.com/en-us/dotnet/api/
 
 # Additional Details
 
-For most built-in types, formatting is either unambigiuous (like with `string` and `char`) or there's a single `TryFormat` method to use.
+For most built-in types, formatting is either unambiguous (like with `string` and `char`) or there's a single `TryFormat` method to use.
 
 For other types, there are additional decisions that must be made to specify how they're formatted.
 
