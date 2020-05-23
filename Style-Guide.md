@@ -47,6 +47,7 @@ Cesil's code is organized into the following directory structure:
    + **Reader** - code backing read functionality
      - **Adapaters** - code that abstracts over various supported "stream" types for read purposes
      - **Dynamic** - parts of reading that are particular to `dynamic` deserialization
+     - **RowConstructors** - code that manages constructing instances of different types, in particular managing the gradual deserialization of columns and how that interacts with constructors
    + **Result** - code for the various `ReadXXXResult<TRow>` types
    + **TypeDescriber** - code backing [`ITypeDescriber`](https://kevin-montrose.github.io/Cesil/api/Cesil.ITypeDescriber.html) and its consumption, along with provided implementations like the [[Default Type Describer|Default Type Describer]]
      - **Defaults** - code backing [[Default Parsers|Default Parsers]] and [[Default Formatters|Default Formatters]]
@@ -57,3 +58,8 @@ Cesil's code is organized into the following directory structure:
  - **Cesil.Tests** - project containing tests for Cesil
    + **Helpers** - utilities classes and methods used by tests, that are not themselves tests
  - **Cesil.Benchmark** - [BenchmarkDotNet](https://github.com/dotnet/BenchmarkDotNet) project of benchmarks for Cesil's performance
+   + **Internals** - benchmarks for internal types, typically used to verify that certain operations are indeed faster than a built-in or naive alternative
+   + **Read** - benchmarks for read operations, comparing either to other .NET libraries or comparing dynamic operations to static ones
+   + **Write** - benchmarks for write operations, comparing either to other .NET libraries or comparing dynamic operations ot static ones
+   + **Helpers** - utility classes used by benchmarks, that are not themselves benchmarks
+   + **Models** - common data classes used by benchmarks
