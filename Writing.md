@@ -131,9 +131,9 @@ Data may not be written to the underlying stream when the returned [`ValueTask`]
 
 Writing takes conceptual ownership of the underlying data stream for symmetry with [[reading|Reading]].  This means that calling [`Dispose()`](https://docs.microsoft.com/en-us/dotnet/api/system.idisposable.dispose?view=netcore-3.0) (on `IWriter<TRow>`) or [`DisposeAsync()`](https://docs.microsoft.com/en-us/dotnet/api/system.iasyncdisposable.disposeasync?view=netcore-3.0) (on `IAsyncWriter<TRow>`) will invoke the equvialent method on the underlying data stream.
 
-Flushing any buffered writes may be defered until a writer is disposed - failing to dispose a writer may result in data not being written.
+Flushing any buffered writes may be deferred until a writer is disposed - failing to dispose a writer may result in data not being written.
 
-Typically, disposing will be handled with either `using` or `await using` statements rather than direct calls to the appropiate methods.
+Typically, disposing will be handled with either `using` or `await using` statements rather than direct calls to the appropriate methods.
 
 <a name="threadsafety" />
 
