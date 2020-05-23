@@ -40,7 +40,7 @@ Three kinds of constructors are supported:
  - Constructors taking no parameters, paired with a [`Setter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Setter.html) and [`ColumnIdentifier`](https://kevin-montrose.github.io/Cesil/api/Cesil.ColumnIdentifier.html) set mapping columns to specific setters
    * Created with [`DynamicRowConverter.ForEmptyConstructorAndSetters(ConstructorInfo, IEnumerable<Setter>, IEnumerable<ColumnIdentifier>)`](https://kevin-montrose.github.io/Cesil/api/Cesil.DynamicRowConverter.html#Cesil_DynamicRowConverter_ForEmptyConstructorAndSetters_ConstructorInfo_System_Collections_Generic_IEnumerable_Cesil_Setter__System_Collections_Generic_IEnumerable_Cesil_ColumnIdentifier__)
 
-Constructors are assumed to never fail, and therefore will never fallback to another [`DynamicRowConverter`](https://kevin-montrose.github.io/Cesil/api/Cesil.DynamicRowConverter.html).  If a constructor is failible, it should be wrapped in a method or delegate that detects failures and returns `false`.
+Constructors are assumed to never fail, and therefore will never fallback to another [`DynamicRowConverter`](https://kevin-montrose.github.io/Cesil/api/Cesil.DynamicRowConverter.html).  If a constructor is fallible, it should be wrapped in a method or delegate that detects failures and returns `false`.
 
 <a name="delegates" />
 
