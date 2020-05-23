@@ -50,4 +50,4 @@ These families of methods are:
 
 For each of these convenience methods, all parameters must be non-null.
 
-The base method that backs all of these convience methods is [`SerializableMember.Create(TypeInfo, string, Getter, Formatter, ShouldSerialize?, EmitDefaultValue)`](https://kevin-montrose.github.io/Cesil/api/Cesil.SerializableMember.html#Cesil_SerializableMember_Create_TypeInfo_System_String_Cesil_Getter_Cesil_Formatter_Cesil_ShouldSerialize_Cesil_EmitDefaultValue_).
+The base method that backs all of these convenience methods is [`SerializableMember.Create(TypeInfo, string, Getter, Formatter, ShouldSerialize?, EmitDefaultValue)`](https://kevin-montrose.github.io/Cesil/api/Cesil.SerializableMember.html#Cesil_SerializableMember_Create_TypeInfo_System_String_Cesil_Getter_Cesil_Formatter_Cesil_ShouldSerialize_Cesil_EmitDefaultValue_).
