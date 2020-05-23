@@ -9,7 +9,7 @@
    - [Per-Row Conditional Serialization](#ss-should-serialize)
    - [Formatting](#ss-formatting)
    - [Ordering](#ss-ordering)
-   - [Emiting Default Values](#ss-emiting)
+   - [Emitting Default Values](#ss-emitting)
  - [Deserializing With Static Types](#deserializing-static)
    - [Providing Instances](#ds-instance)
    - [Choosing Members](#ds-choosing)
@@ -106,7 +106,7 @@ This behavior can be customized by overriding [`GetFormatter(TypeInfo, PropertyI
 
 ## Ordering
 
-If a member has an explicit [`[DataMemberAttribute]`](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.serialization.datamemberattribute?view=netcore-3.0) with a non-null [`Order`](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.serialization.datamemberattribute.order?view=netcore-3.0), that is respected.
+If a member has an explicit [`[DataMemberAttribute]`](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.serialization.datamemberattribute?view=netcore-3.0) with an [`Order`](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.serialization.datamemberattribute.order?view=netcore-3.0), != -1 that is respected.
 
 If these is a mix of explicit orders and null orders, members with explicit orders are moved to the front.
 
@@ -114,9 +114,9 @@ If no orders are specified, members will be ordered such that properties are ser
 
 This behavior can be customized by overriding [`GetOrder(TypeInfo, PropertyInfo)`](https://kevin-montrose.github.io/Cesil/api/Cesil.DefaultTypeDescriber.html#Cesil_DefaultTypeDescriber_GetOrder_TypeInfo_PropertyInfo_) and/or [`GetOrder(TypeInfo, FieldInfo)`](https://kevin-montrose.github.io/Cesil/api/Cesil.DefaultTypeDescriber.html#Cesil_DefaultTypeDescriber_GetOrder_TypeInfo_FieldInfo_).
 
-<a name="ss-emiting" />
+<a name="ss-emitting" />
 
-## Emiting Default Values
+## Emitting Default Values
 
 By default, any selected member's value will always be written.
 
@@ -136,7 +136,7 @@ Controlling static deserialization is done with the [`EnumerateMembersToDeserial
 
 ## Providing Instances
 
-When deserializing, instances of the row type to populate must be provided.  `DefaultTypeDescriber` will use the parameterless constructor of the row type by default.
+When deserializing, instances of the row type to populate must be provided.  `DefaultTypeDescriber` will use the parameter-less constructor of the row type by default.
 
 This behavior can be customized by overriding [`GetInstanceProvider(TypeInfo)`](https://kevin-montrose.github.io/Cesil/api/Cesil.DefaultTypeDescriber.html#Cesil_DefaultTypeDescriber_GetInstanceProvider_TypeInfo_).
 
@@ -263,11 +263,11 @@ When working with dynamic deserialization, no customization is done at "read tim
 The `DefaultTypeDescriber` supports converting `dynamic` rows to:
 
  - [`ValueTuple`](https://docs.microsoft.com/en-us/dotnet/api/system.valuetuple?view=netcore-3.0)
-    * Any arity is supported
+   * Any arity is supported
  - [`Tuple`](https://docs.microsoft.com/en-us/dotnet/api/system.tuple?view=netcore-3.0)
-    * Any arity is supported
+   * Any arity is supported
  - [`IEnumerable<T>`](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1?view=netcore-3.0)
- 	* Assuming all cells can be converted to `T`
+   * Assuming all cells can be converted to `T`
  - [`IEnumerable`](https://docs.microsoft.com/en-us/dotnet/api/system.collections.ienumerable?view=netcore-3.0)
  - Any custom type with a constructor of the same arity as the row
    * Assumes the cells in the row are in the same order as the constructor parameters, and can be converted to the parameter types
@@ -293,7 +293,7 @@ This behavior can be customized by overriding [`GetDynamicCellParserFor(in ReadC
 
 # Special Handling Of Single Column Rows
 
-For convience, the `DefaultTypeDescriber` special cases reading and writing _rows_ of certain well known types to elide the need for a wrapper row type.
+For convenience, the `DefaultTypeDescriber` special cases reading and writing _rows_ of certain well known types to elide the need for a wrapper row type.
 
 For example, if you have a CSV where each row has a single `int` column rather than doing something like:
 
