@@ -67,7 +67,7 @@ The [`IDisposalTests.IDisposable`](https://github.com/kevin-montrose/Cesil/blob/
 
 # Code Coverage
 
-Cesil uses [`OpenCover`](https://github.com/OpenCover/opencover) to produce test coverage reports.  Unfortunately this only runs on Windows at the moment.
+Cesil uses [`Coverlet`](https://github.com/coverlet-coverage/coverlet) to produce test coverage reports. 
 
 In order to produce a report, run `RunCodeCoverage.bat` in Cesil's root directory, this will place a report in the `TestCoverageResults` folder.
 
