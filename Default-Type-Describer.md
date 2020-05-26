@@ -28,6 +28,7 @@
    - [Converting Rows](#dd-rows)
    - [Converting Cells](#dd-cells)
  - [Special Handling Of Single Column Rows](#single-column)
+ - [Caches](#caches)
  - [Extension Guidance](#extension)
 
 <a name="introduction" />
@@ -320,11 +321,21 @@ A type is considered well known if it has a [[Default Parser|Default Parsers]] o
 
 This behavior is a property of the `DefaultTypeDescriber`, _not_ Cesil in general.  If you use a custom [`ITypeDescriber`](https://kevin-montrose.github.io/Cesil/api/Cesil.ITypeDescriber.html) you will have to implementing this behavior yourself.
 
+<a name="caches" />
+
+# Caches
+
+Each [`DefaultTypeDescriber`](https://kevin-montrose.github.io/Cesil/api/Cesil.DefaultTypeDescriber.html) instance maintains a numer of internal caches - these caches are used to speed up member enumeration and dynamic operations.
+
+Under certain rare use cases, these caches may grow without bound.  For these cases, the [`ClearCache()`](https://kevin-montrose.github.io/Cesil/api/Cesil.DefaultTypeDescriber.html#Cesil_DefaultTypeDescriber_ClearCache) method is provided.
+
+When more precise control of caching behavior is desired, it is recommended that clients switch to their own [`ITypeDescriber`](https://kevin-montrose.github.io/Cesil/api/Cesil.ITypeDescriber.html) implementation.  A middle ground is also available - when subclassed the [`DefaultTypeDescriber`](https://kevin-montrose.github.io/Cesil/api/Cesil.DefaultTypeDescriber.html) will disable most caching behavior, allowing a client to provide their own in its place.
+
 <a name="extension" />
 
 # Extension Guidance
 
-When extending `DefaultTypeDescriber` remember that it can be accessed from many different threads simultaneously, including threads that are far removed from the act of deserialization in cases involving `dynamic`.
+When extending [`DefaultTypeDescriber`](https://kevin-montrose.github.io/Cesil/api/Cesil.DefaultTypeDescriber.html) remember that it can be accessed from many different threads simultaneously, including threads that are far removed from the act of deserialization in cases involving `dynamic`.
 
 Generally, assume that:
 
