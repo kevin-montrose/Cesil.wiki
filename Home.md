@@ -262,7 +262,23 @@ The above behavior applies to concrete types, when (de)serializing in a dynamic 
 
 # Performance
 
-TODO
+Cesil's focuses on ease of use and flexibility, but performance is important - especially as .NET is increasingly adopted for more performance critical code.  A set of benchmarks can be found Cesil's repo that cover the following cases:
+
+ - [Synchronously writing rows a with single column of a built in type (`int`, `string`, `Uri`, etc.)](https://github.com/kevin-montrose/Cesil/blob/master/Cesil.Benchmark/Benchmarks/Write/NarrowRowWriteSyncBenchmark.cs)
+ - [Synchronously writing rows that columns for each built-in type](https://github.com/kevin-montrose/Cesil/blob/master/Cesil.Benchmark/Benchmarks/Write/WideRowWriteSyncBenchmark.cs)
+ - [Synchronously reading rows with a single column of a built in type](https://github.com/kevin-montrose/Cesil/blob/master/Cesil.Benchmark/Benchmarks/Read/NarrowRowReadSyncBenchmark.cs)
+ - [Synchronously reading rows with columns for each built-in type](https://github.com/kevin-montrose/Cesil/blob/master/Cesil.Benchmark/Benchmarks/Read/WideRowReadSyncBenchmark.cs)
+ - [Dynamic](https://github.com/kevin-montrose/Cesil/blob/master/Cesil.Benchmark/Benchmarks/Write/NarrowRowDynamicWriteSyncBenchmark.cs) [versions](https://github.com/kevin-montrose/Cesil/blob/master/Cesil.Benchmark/Benchmarks/Write/WideRowDynamicWriteSyncBenchmark.cs) [of](https://github.com/kevin-montrose/Cesil/blob/master/Cesil.Benchmark/Benchmarks/Read/NarrowRowDynamicReadSyncBenchmark.cs) [the](https://github.com/kevin-montrose/Cesil/blob/master/Cesil.Benchmark/Benchmarks/Read/WideRowDynamicReadSyncBenchmark.cs) read and write benchmarks above
+
+The benchmarks for static operations use [CsvHelper](https://joshclose.github.io/CsvHelper/) as a baseline comparison and the dynamic benchmarks compare to Cesil's static equivalent.  Each benchmark has an `InitializeAndTest()` method that assures, in DEBUG builds, that the output of the compared variants is identical.
+
+A [sample run](https://github.com/kevin-montrose/Cesil/tree/master/BenchmarkResults/results) of all benchmarks (including some ones for internal implementation details) can be found in the repo.  A select subset of those results for static operations is shown below.
+
+[![Benchmarking reading and writing for different row types and row counts](https://user-images.githubusercontent.com/1219467/83191920-c415f000-a102-11ea-8647-c2ca82607168.png)](https://user-images.githubusercontent.com/1219467/83191920-c415f000-a102-11ea-8647-c2ca82607168.png)
+
+More work has spent on making read performance acceptable - accordingly write performance could still use some work, but is at least comparable to [CsvHelper](https://joshclose.github.io/CsvHelper/).
+
+Dynamic operations aim to be no more than 3x slower than their static equivalent, but this naturally varies based on exactly is done with the returned `dynamic` rows.
 
 <a name="contributing" />
 
