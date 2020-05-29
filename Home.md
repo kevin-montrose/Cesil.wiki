@@ -274,9 +274,7 @@ The benchmarks for static operations use [CsvHelper](https://joshclose.github.io
 
 A [sample run](https://github.com/kevin-montrose/Cesil/tree/master/BenchmarkResults/results) of all benchmarks (including some ones for internal implementation details) can be found in the repo.  A select subset of those results for static operations is shown below.
 
-[![Benchmarking reading and writing for different row types and row counts](https://user-images.githubusercontent.com/1219467/83191920-c415f000-a102-11ea-8647-c2ca82607168.png)](https://user-images.githubusercontent.com/1219467/83191920-c415f000-a102-11ea-8647-c2ca82607168.png)
-
-More work has spent on making read performance acceptable - accordingly write performance could still use some work, but is at least comparable to [CsvHelper](https://joshclose.github.io/CsvHelper/).
+[![Benchmarking reading and writing for different row types and row counts](https://user-images.githubusercontent.com/1219467/83262812-8e691980-a18b-11ea-9915-7088b178a35e.png)](https://user-images.githubusercontent.com/1219467/83262812-8e691980-a18b-11ea-9915-7088b178a35e.png)
 
 Dynamic operations aim to be no more than 3x slower than their static equivalent, but this naturally varies based on exactly is done with the returned `dynamic` rows.
 
