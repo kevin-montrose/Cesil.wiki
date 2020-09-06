@@ -10,7 +10,7 @@
    - [Write Header](#write-header)
    - [Type Describer](#type-describer)
    - [Write Trailing Row Ending](#write-trailing)
-   - [Memory Pool](#memory-pool)
+   - [Memory Pool Provider](#memory-pool-provider)
    - [Write Buffer Size Hint](#write-buffer-hint)
    - [Comment Character](#comment-char)
    - [Read Buffer Size Hint](#read-buffer-hint)
@@ -41,11 +41,11 @@ The available options are as follows.
 
 ## Value Separator
 
-The character used to separate different cells in a row.
+The string used to separate different cells in a row.
 
 For comma separated values (CSV) this is `,`, while for tab separated values (TSV) this is `\t`.
 
-This option is required, and must not be the same as [`Escaped Value Start And End`](#escape-start-end) or [`Comment Character`](#comment-char)
+This option is required, and must not start with the same character as [`Escaped Value Start And End`](#escape-start-end) or [`Comment Character`](#comment-char)
 
 <a name="row-ending" />
 
@@ -137,13 +137,13 @@ Whether or not to end the last written row with a row ending as a [`WriteTrailin
 
 This option is required.
 
-<a name="memory-pool" />
+<a name="memory-pool-provider" />
 
-## Memory Pool
+## Memory Pool Provider
 
-The [`MemoryPool<char>`](https://docs.microsoft.com/en-us/dotnet/api/system.buffers.memorypool-1?view=netcore-3.0) Cesil will use during normal operations.
+The [`IMemoryPoolProvider`](https://kevin-montrose.github.io/Cesil/api/Cesil.IMemoryPoolProvider.html) Cesil will use during normal operations.
 
-While there are cases where Cesil still has to allocate "normally" (via `new` or similar), considerable effort is taken to avoid allocations.  For cases where temporary scratch space (including the buffers documented below) is needed, it is rented from the configured [`MemoryPool<char>`](https://docs.microsoft.com/en-us/dotnet/api/system.buffers.memorypool-1?view=netcore-3.0).
+While there are cases where Cesil still has to allocate "normally" (via `new` or similar), considerable effort is taken to avoid allocations.  For cases where temporary scratch space (including the buffers documented below) is needed, it is rented from [`MemoryPool<T>s`](https://docs.microsoft.com/en-us/dotnet/api/system.buffers.memorypool-1?view=netcore-3.0) obtained from the configured [`IMemoryPoolProvider`](https://kevin-montrose.github.io/Cesil/api/Cesil.IMemoryPoolProvider.html).
 
 This option is required.
 

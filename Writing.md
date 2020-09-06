@@ -5,11 +5,13 @@
    - [`Write(TRow)`](#write)
    - [`WriteAll(IEnumerable<TRow>)`](#writeall)
    - [`WriteComment(string)`](#writecomment)
+   - [`WriteComment(ReadOnlySpan<char>)`](#writecomment-span)
  - [Asynchronous Writing](#asynchronous)
    - [`WriteAsync(TRow, CancellationToken)`](#writeasync)
    - [`WriteAllAsync(IEnumerable<TRow>, CancellationToken)`](#writeallasync)
    - [`WriteAllAsync(IAsyncEnumerable<TRow>, CancellationToken)`](#writeallasyncasync)
    - [`WriteCommentAsync(string, CancellationToken)`](#writecommentasync)
+   - [`WriteCommentAsync(ReadOnlyMemory<char>, CancellationToken)`](#writecommentasync-memory)
  - [Disposing](#disposing)
  - [Thread Safety](#threadsafety)
 
@@ -49,7 +51,7 @@ Data may not be written to the underlying stream when this method returns, as pe
 
 ## `WriteAll(IEnumerable<TRow>)`
 
-This method fully enumerates the given [`IEnumerable<TRow>`](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1?view=netcore-3.0), writing each row in order.
+This method fully enumerates the given [`IEnumerable<TRow>`](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1?view=netcore-3.0), writing each row in order.  This method returns the number of rows written.
 
 After this method returns, mutating the provided rows or [`IEnumerable<TRow>`](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1?view=netcore-3.0) will not affect serialization.
 
@@ -58,6 +60,18 @@ Data may not be written to the underlying stream when this method returns, as pe
 <a name="writecomment" />
 
 ## `WriteComment(string)`
+
+This method writes a comment, if the [[Options|Options#comment-char]] used supports it.
+
+If comments are not supported, this method will throw an exception.
+
+If a comment contains the row ending sequence in [[Options|Options#row-ending]] the comment will be split into multiple comments lines.
+
+Data may not be written to the underlying stream when this method returns, as pending data may be buffered across calls.  Write buffering can be influenced by the [[Options|Options#write-buffer-hint]] used.
+
+<a name="writecomment-span" />
+
+## `WriteComment(ReadOnlySpan<char>)`
 
 This method writes a comment, if the [[Options|Options#comment-char]] used supports it.
 
@@ -93,7 +107,7 @@ Data may not be written to the underlying stream when the returned [`ValueTask`]
 
 ## `WriteAllAsync(IEnumerable<TRow>, CancellationToken)`
 
-This method fully enumerates the given [`IEnumerable<TRow>`](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1?view=netcore-3.0), writing each row in order.
+This method fully enumerates the given [`IEnumerable<TRow>`](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1?view=netcore-3.0), writing each row in order.  This method returns the number of rows written.
 
 Mutating the [`IEnumerable<TRow>`](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1?view=netcore-3.0) or the `TRow` instances it enumerates prior to the returned [`ValueTask`](https://docs.microsoft.com/en-us/dotnet/api/system.threading.tasks.valuetask?view=netcore-3.0) completing may result in undefined behavior.
 
@@ -105,7 +119,7 @@ Data may not be written to the underlying stream when the returned [`ValueTask`]
 
 ## `WriteAllAsync(IAsyncEnumerable<TRow>, CancellationToken)`
 
-This method fully enumerates the given [`IAsyncEnumerable<TRow>`](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.iasyncenumerable-1?view=netcore-3.0), writing each row in order.
+This method fully enumerates the given [`IAsyncEnumerable<TRow>`](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.iasyncenumerable-1?view=netcore-3.0), writing each row in order.  This method returns the number of rows written.
 
 Mutating the [`IAsyncEnumerable<TRow>`](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.iasyncenumerable-1?view=netcore-3.0) or the `TRow` instances it enumerates prior to the returned [`ValueTask`](https://docs.microsoft.com/en-us/dotnet/api/system.threading.tasks.valuetask?view=netcore-3.0) completing may result in undefined behavior.
 
@@ -113,9 +127,21 @@ This method differs from [`WriteAllAsync(IEnumerable<TRow>, CancellationToken)`]
 
 Data may not be written to the underlying stream when the returned [`ValueTask`](https://docs.microsoft.com/en-us/dotnet/api/system.threading.tasks.valuetask?view=netcore-3.0) completes, as pending data may be buffered across calls.  Write buffering can be influenced by the [[Options|Options#write-buffer-hint]] used.
 
-<a name="writecomment" />
+<a name="writecommentasync" />
 
 ## `WriteCommentAsync(string, CancellationToken)`
+
+This method writes a comment, if the [[Options|Options#comment-char]] used supports it.
+
+If comments are not supported, this method will throw an exception.
+
+If a comment contains the row ending sequence in [[Options|Options#row-ending]] the comment will be split into multiple comments lines.
+
+Data may not be written to the underlying stream when the returned [`ValueTask`](https://docs.microsoft.com/en-us/dotnet/api/system.threading.tasks.valuetask?view=netcore-3.0) completes, as pending data may be buffered across calls.  Write buffering can be influenced by the [[Options|Options#write-buffer-hint]] used.
+
+<a name="writecommentasync-memory" />
+
+## `WriteCommentAsync(ReadOnlyMemory<char>, CancellationToken)`
 
 This method writes a comment, if the [[Options|Options#comment-char]] used supports it.
 

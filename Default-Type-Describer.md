@@ -276,7 +276,7 @@ The `DefaultTypeDescriber` supports converting `dynamic` rows to:
    * Assumes that all the cells in the row are in named columns
    * Any properties (public, non-public, static, or instance) that share a name with a column will be assigned the matching cell value
 
-This behavior can be customized by overriding [`GetDynamicRowConverter(in ReadContext, IEnumerable<ColumnIdentifier>, TypeInfo)`](https://kevin-montrose.github.io/Cesil/api/Cesil.DefaultTypeDescriber.html#Cesil_DefaultTypeDescriber_GetDynamicRowConverter_Cesil_ReadContext__System_Collections_Generic_IEnumerable_Cesil_ColumnIdentifier__TypeInfo_).
+This behavior can be customized by overriding [`GetCellsForDynamicRow(WriteContext, dynamic, Span<DynamicCellValue>)`](https://kevin-montrose.github.io/Cesil/api/Cesil.DefaultTypeDescriber.html#Cesil_DefaultTypeDescriber_GetCellsForDynamicRow_Cesil_WriteContext__System_Object_Span_Cesil_DynamicCellValue__).
 
 <a name="dd-cells" />
 
