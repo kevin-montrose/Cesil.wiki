@@ -9,6 +9,7 @@
  - [Supported Data Streams](#streams)
  - [Customization](#customization)
  - [Type Describers](#type-describers)
+ - [Source Generators](#sourcegenerators)
  - [Performance](#performance)
  - [Contributing](#contributing)
 
@@ -257,6 +258,118 @@ You can read more about what Cesil considers [["normal" here|Default Type Descri
 The above behavior applies to concrete types, when (de)serializing in a dynamic context Cesil falls back to that behavior for types that don't participate in the Dynamic Language Runtime.
 
 `DefaultTypeDescriber` is extensible, with a [[number of virtual methods documented here|Default Type Describer]].  Cesil actually works in terms of the [`ITypeDescriber` interface](https://kevin-montrose.github.io/Cesil/api/Cesil.ITypeDescriber.html), which allows for behaviors that are completely unrelated to the "normal" .NET way.
+
+<a name="sourcegenerators" />
+
+# Source Generators
+
+Cesil can be used without runtime code generation using Source Generators, which were added in C# 9.
+
+To use them, you must add the [Cesil.SourceGenerator](https://www.nuget.org/packages/Cesil.SourceGenerator/) nuget package, and attach various attributes to the types you want to read and write.  Most of the customization options provided by Cesil can be achieved with Cesil.SourceGenerator, although there are some additional restrictions (primarily not being able to use delegates, and not being able to ignore member accessibility) due to the nature of source generators.
+
+A simple example for reading a type:
+
+```csharp
+using System;
+using Cesil;
+
+namespace Foo 
+{   
+    [GenerateDeserializer]
+    public class ReadMe
+    {
+        [DeserializerMember(ParserType=typeof(ReadMe), ParserMethodName=nameof(ForInt))]
+        public int Bar { get; set; }
+        [DeserializerMember(ParserType=typeof(ReadMe), ParserMethodName=nameof(ForString))]
+        public string Fizz = """";
+        
+        private DateTime _Hello;
+        [DeserializerMember(Name=""Hello"", ParserType=typeof(ReadMe), ParserMethodName=nameof(ForDateTime))]
+        public void SomeMtd(DateTime dt) 
+        { 
+            _Hello = dt;
+        }
+
+        public DateTime GetHello()
+        => _Hello;
+
+        public ReadMe() { }
+
+        public static bool ForInt(ReadOnlySpan<char> data, in ReadContext ctx, out int val)
+        => int.TryParse(data, out val);
+
+        public static bool ForString(ReadOnlySpan<char> data, in ReadContext ctx, out string val)
+        {
+            val = new string(data);
+            return true;
+        }
+
+        public static bool ForDateTime(ReadOnlySpan<char> data, in ReadContext ctx, out DateTime val)
+        => DateTime.TryParse(data, out val);
+    }
+}
+```
+
+And one for writing a type:
+
+```csharp
+using System;
+using System.Buffers;
+using Cesil;
+
+namespace Foo 
+{   
+    [GenerateSerializer]
+    public class WriteMe
+    {
+        [SerializerMember(FormatterType=typeof(WriteMe), FormatterMethodName=nameof(ForInt))]
+        public int Bar { get; set; }
+        [SerializerMember(FormatterType=typeof(WriteMe), FormatterMethodName=nameof(ForString))]
+        public string Fizz = """";
+        [SerializerMember(Name=""Hello"", FormatterType=typeof(WriteMe), FormatterMethodName=nameof(ForDateTime))]
+        public DateTime SomeMtd() => new DateTime(2020, 11, 15, 0, 0, 0);
+
+        public WriteMe() { }
+
+        public static bool ForInt(int val, in WriteContext ctx, IBufferWriter<char> buffer)
+        {
+            var span = buffer.GetSpan(100);
+            if(!val.TryFormat(span, out var written))
+            {
+                return false;
+            }
+
+            buffer.Advance(written);
+            return true;
+        }
+
+        public static bool ForString(string val, in WriteContext ctx, IBufferWriter<char> buffer)
+        {
+            var span = buffer.GetSpan(val.Length);
+            val.AsSpan().CopyTo(span);
+
+            buffer.Advance(val.Length);
+            return true;
+        }
+
+        public static bool ForDateTime(DateTime val, in WriteContext ctx, IBufferWriter<char> buffer)
+        {
+            var span = buffer.GetSpan(4);
+            if(!val.Year.TryFormat(span, out var written))
+            {
+                return false;
+            }
+
+            buffer.Advance(written);
+            return true;
+        }
+    }
+}
+```
+
+Both examples include custom parsers or formatters, but this is just for demonstration's sake.  If you do not specify parsers or formatters, a [[default parser|Default Parsers]] or ][default formatter|Default Formatters]] will be used if on exists.
+
+More details can be read in [[Source Generators]].
 
 <a name="performance" />
 
