@@ -49,7 +49,7 @@ If a delegate backed [`InstanceProvider`](https://kevin-montrose.github.io/Cesil
 
 ## Methods
 
-Any static [`MethodInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.methodinfo?view=netcore-3.0) that exposes the same interface as [`InstanceProviderDelegate<TInstance>`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProviderDelegate-1.html) can back an [`InstanceProvider`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html).
+Any static [`MethodInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.methodinfo?view=net-5.0) that exposes the same interface as [`InstanceProviderDelegate<TInstance>`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProviderDelegate-1.html) can back an [`InstanceProvider`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html).
 
 Concretely, the method must:
 
@@ -59,7 +59,7 @@ Concretely, the method must:
    - The first parameter must be `in ReadContext`
    - The second parameter must be an `out` parameter of the desired type
 
-Use the [`InstanceProvider.ForMethod(MethodInfo)`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html#Cesil_InstanceProvider_ForMethod_MethodInfo_) method to create a [`InstanceProvider`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html) backed by a method.  You can also explicitly cast any [`MethodInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.methodinfo?view=netcore-3.0) to [`InstanceProvider`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html), provided it is logically equivalent to [`InstanceProviderDelegate<TInstance>`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProviderDelegate-1.html).
+Use the [`InstanceProvider.ForMethod(MethodInfo)`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html#Cesil_InstanceProvider_ForMethod_MethodInfo_) method to create a [`InstanceProvider`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html) backed by a method.  You can also explicitly cast any [`MethodInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.methodinfo?view=net-5.0) to [`InstanceProvider`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html), provided it is logically equivalent to [`InstanceProviderDelegate<TInstance>`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProviderDelegate-1.html).
 
 If a method backed [`InstanceProvider`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html) returns `false`, the [`InstanceProvider`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html) configured by [`Else(InstanceProvider)`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html#Cesil_InstanceProvider_Else_Cesil_InstanceProvider_) (if any) will be tried next.
 
@@ -71,9 +71,9 @@ For convenience, [`InstanceProvider`](https://kevin-montrose.github.io/Cesil/api
 
  - All value types, the returned provider will create the default value
  - Reference types with a public zero parameter constructors, the returned provider will invoke the zero parameter constructor
- - [`string`](https://docs.microsoft.com/en-us/dotnet/api/system.string?view=netcore-3.0), the returned provider will create a null value
- - [`Version`](https://docs.microsoft.com/en-us/dotnet/api/system.version?view=netcore-3.0), the returned provider will create a null value
- - [`Uri`](https://docs.microsoft.com/en-us/dotnet/api/system.uri?view=netcore-3.0), the returned provider will create a null value
+ - [`string`](https://docs.microsoft.com/en-us/dotnet/api/system.string?view=net-5.0), the returned provider will create a null value
+ - [`Version`](https://docs.microsoft.com/en-us/dotnet/api/system.version?view=net-5.0), the returned provider will create a null value
+ - [`Uri`](https://docs.microsoft.com/en-us/dotnet/api/system.uri?view=net-5.0), the returned provider will create a null value
 
 These default [`InstanceProvider`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html) are used by the [[Default Type Describer]] to implement [`ITypeDescriber.GetInstanceProvider(TypeInfo)`](https://kevin-montrose.github.io/Cesil/api/Cesil.ITypeDescriber.html#Cesil_ITypeDescriber_GetInstanceProvider_TypeInfo_).
 
@@ -93,4 +93,4 @@ If a [`InstanceProvider`](https://kevin-montrose.github.io/Cesil/api/Cesil.Insta
 
 # Explicit Casts
 
-Cesil provides [explicit casts](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/conversions#explicit-conversions) [`MethodInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.methodinfo?view=netcore-3.0), [`ConstructorInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.constructorinfo?view=netcore-3.0) and [`Delegate`](https://docs.microsoft.com/en-us/dotnet/api/system.delegate?view=netcore-3.0) to [`InstanceProvider`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html).  These are roughly equivalent to calling the static `ForXXX(...)` methods on [`InstanceProvider`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html), but differ by allowing `null`  values.
+Cesil provides [explicit casts](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/conversions#explicit-conversions) [`MethodInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.methodinfo?view=net-5.0), [`ConstructorInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.constructorinfo?view=net-5.0) and [`Delegate`](https://docs.microsoft.com/en-us/dotnet/api/system.delegate?view=net-5.0) to [`InstanceProvider`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html).  These are roughly equivalent to calling the static `ForXXX(...)` methods on [`InstanceProvider`](https://kevin-montrose.github.io/Cesil/api/Cesil.InstanceProvider.html), but differ by allowing `null`  values.

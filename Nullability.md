@@ -11,7 +11,7 @@
 
 Cesil can be configured to perform some checks at runtime to prevent null values from occuring where they are not expected.  While this functionality is primarily for supporting C# 8's new [nullable reference types](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/nullable-reference-types), checks can be configured in null oblivious contexts and for nullable value types.
 
-Runtime null checks are intended to prevent the subversion of user nullability annotations.  Accordingly, if the .NET runtime would prevent null from appearing then Cesil may decline to emit any additional null checks.  For example, if a `Setter` is backed by an instance method and forbids null rows then Cesil may not explicitly check that a row is non-null as the runtime will raise a [`NullReferenceException`](https://docs.microsoft.com/en-us/dotnet/api/system.nullreferenceexception?view=netcore-3.0) before the `Setter`'s method executes.
+Runtime null checks are intended to prevent the subversion of user nullability annotations.  Accordingly, if the .NET runtime would prevent null from appearing then Cesil may decline to emit any additional null checks.  For example, if a `Setter` is backed by an instance method and forbids null rows then Cesil may not explicitly check that a row is non-null as the runtime will raise a [`NullReferenceException`](https://docs.microsoft.com/en-us/dotnet/api/system.nullreferenceexception?view=net-5.0) before the `Setter`'s method executes.
 
 <a name="row-nullability" />
 

@@ -14,7 +14,7 @@
 
 The [`DynamicRowConverter`](https://kevin-montrose.github.io/Cesil/api/Cesil.DynamicRowConverter.html) class provides a way to control what happens when a row read into a `dynamic` variable is cast to a static type.  You obtain `dynamic` rows using an [`IReader<dynamic>`](https://kevin-montrose.github.io/Cesil/api/Cesil.IReader-1.html) or [`IAsyncReader<dynamic>`](https://kevin-montrose.github.io/Cesil/api/Cesil.IAsyncReader-1.html) created by a [`IBoundConfiguration<dynamic>`](https://kevin-montrose.github.io/Cesil/api/Cesil.IBoundConfiguration-1.html) you made with a call to [`Configuration.ForDynamic(Options)`](https://kevin-montrose.github.io/Cesil/api/Cesil.Configuration.html#Cesil_Configuration_ForDynamic).
 
-There is one kind of cast that will always succeed, and will not consult a [`DynamicRowConverter`](https://kevin-montrose.github.io/Cesil/api/Cesil.DynamicRowConverter.html) - casts to [`IDisposable`](https://docs.microsoft.com/en-us/dotnet/api/system.idisposable?view=netcore-3.0).  This is to allow disposal to always function appropriately, whether done explicitly with calls to [`IDisposable.Dispose()`](https://docs.microsoft.com/en-us/dotnet/api/system.idisposable.dispose?view=netcore-3.0#System_IDisposable_Dispose) or implicit with `using` statements.
+There is one kind of cast that will always succeed, and will not consult a [`DynamicRowConverter`](https://kevin-montrose.github.io/Cesil/api/Cesil.DynamicRowConverter.html) - casts to [`IDisposable`](https://docs.microsoft.com/en-us/dotnet/api/system.idisposable?view=net-5.0).  This is to allow disposal to always function appropriately, whether done explicitly with calls to [`IDisposable.Dispose()`](https://docs.microsoft.com/en-us/dotnet/api/system.idisposable.dispose?view=net-5.0#System_IDisposable_Dispose) or implicit with `using` statements.
 
 The [[Default Type Describer|Default Type Describer#dd-rows]] supports common conversions and may be adequate for your needs.
 
@@ -34,7 +34,7 @@ Three kinds of constructors are supported:
 
  - Constructors taking a single `dynamic` (or, equivalently, `object`) parameter
    * Created with [`DynamicRowConverter.ForConstructorTakingDynamic(ConstructorInfo)`](https://kevin-montrose.github.io/Cesil/api/Cesil.DynamicRowConverter.html#Cesil_DynamicRowConverter_ForConstructorTakingDynamic_ConstructorInfo_)
-   * You may also explicitly cast such a [`ConstructorInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.constructorinfo?view=netcore-3.0) to a [`DynamicRowConverter`](https://kevin-montrose.github.io/Cesil/api/Cesil.DynamicRowConverter.html)
+   * You may also explicitly cast such a [`ConstructorInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.constructorinfo?view=net-5.0) to a [`DynamicRowConverter`](https://kevin-montrose.github.io/Cesil/api/Cesil.DynamicRowConverter.html)
  - Constructors taking some number of parameters, paired with a [`ColumnIdentifier`](https://kevin-montrose.github.io/Cesil/api/Cesil.ColumnIdentifier.html) set mapping columns to specific parameters
    * Created with [`DynamicRowConverter.ForConstructorTakingTypedParameters(ConstructorInfo, IEnumerable<ColumnIdentifier>)`](https://kevin-montrose.github.io/Cesil/api/Cesil.DynamicRowConverter.html#Cesil_DynamicRowConverter_ForConstructorTakingTypedParameters_ConstructorInfo_System_Collections_Generic_IEnumerable_Cesil_ColumnIdentifier__)
  - Constructors taking no parameters, paired with a [`Setter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Setter.html) and [`ColumnIdentifier`](https://kevin-montrose.github.io/Cesil/api/Cesil.ColumnIdentifier.html) set mapping columns to specific setters
@@ -56,7 +56,7 @@ If a delegate backed [`DynamicRowConverter`](https://kevin-montrose.github.io/Ce
 
 ## Methods
 
-Any static [`MethodInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.methodinfo?view=netcore-3.0) that exposes the same interface as [`DynamicRowConverterDelegate<TOutput>`](https://kevin-montrose.github.io/Cesil/api/Cesil.DynamicRowConverterDelegate-1.html) can back a [`DynamicRowConverter`](https://kevin-montrose.github.io/Cesil/api/Cesil.DynamicRowConverter.html).
+Any static [`MethodInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.methodinfo?view=net-5.0) that exposes the same interface as [`DynamicRowConverterDelegate<TOutput>`](https://kevin-montrose.github.io/Cesil/api/Cesil.DynamicRowConverterDelegate-1.html) can back a [`DynamicRowConverter`](https://kevin-montrose.github.io/Cesil/api/Cesil.DynamicRowConverter.html).
 
 Concretely, the method must:
 
@@ -85,10 +85,10 @@ If a [`DynamicRowConverter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Dy
 
 # Explicit Casts
 
-Cesil provides [explicit casts](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/conversions#explicit-conversions) from [`ConstructorInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.constructorinfo?view=netcore-3.0), [`MethodInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.methodinfo?view=netcore-3.0), and [`Delegate`](https://docs.microsoft.com/en-us/dotnet/api/system.delegate?view=netcore-3.0) to [`DynamicRowConverter`](https://kevin-montrose.github.io/Cesil/api/Cesil.DynamicRowConverter.html).  These are roughly equivalent to calling the static `ForXXX(...)` methods on [`DynamicRowConverter`](https://kevin-montrose.github.io/Cesil/api/Cesil.DynamicRowConverter.html), but differ in a few ways.
+Cesil provides [explicit casts](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/conversions#explicit-conversions) from [`ConstructorInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.constructorinfo?view=net-5.0), [`MethodInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.methodinfo?view=net-5.0), and [`Delegate`](https://docs.microsoft.com/en-us/dotnet/api/system.delegate?view=net-5.0) to [`DynamicRowConverter`](https://kevin-montrose.github.io/Cesil/api/Cesil.DynamicRowConverter.html).  These are roughly equivalent to calling the static `ForXXX(...)` methods on [`DynamicRowConverter`](https://kevin-montrose.github.io/Cesil/api/Cesil.DynamicRowConverter.html), but differ in a few ways.
 
 For all explicit casts, unlike the `ForXXX(...)` methods, `null` values are allowed (returning `null` themselves).
 
-The [`ConstructorInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.constructorinfo?view=netcore-3.0) explicit cast only accepts constructors that accept a single `object` or `dynamic` parameter, other types of constructors must use the appropriate `ForXXX(...)` methods.
+The [`ConstructorInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.constructorinfo?view=net-5.0) explicit cast only accepts constructors that accept a single `object` or `dynamic` parameter, other types of constructors must use the appropriate `ForXXX(...)` methods.
 
-The [`Delegate`](https://docs.microsoft.com/en-us/dotnet/api/system.delegate?view=netcore-3.0) explicit cast accepts non-[`DynamicRowConverterDelegate<TOutput>`](https://kevin-montrose.github.io/Cesil/api/Cesil.DynamicRowConverterDelegate-1.html) delegates, unlike the [`DynamicRowConverter.ForDelegate<TOutput>(DynamicRowConverterDelegate<TOutput>)`](https://kevin-montrose.github.io/Cesil/api/Cesil.DynamicRowConverter.html#Cesil_DynamicRowConverter_ForDelegate__1_Cesil_DynamicRowConverterDelegate___0__) method.
+The [`Delegate`](https://docs.microsoft.com/en-us/dotnet/api/system.delegate?view=net-5.0) explicit cast accepts non-[`DynamicRowConverterDelegate<TOutput>`](https://kevin-montrose.github.io/Cesil/api/Cesil.DynamicRowConverterDelegate-1.html) delegates, unlike the [`DynamicRowConverter.ForDelegate<TOutput>(DynamicRowConverterDelegate<TOutput>)`](https://kevin-montrose.github.io/Cesil/api/Cesil.DynamicRowConverter.html#Cesil_DynamicRowConverter_ForDelegate__1_Cesil_DynamicRowConverterDelegate___0__) method.

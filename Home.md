@@ -193,25 +193,25 @@ Cesil can read and write to a number of different "stream" types, classes or int
 
 For [[synchronously reading|Reading#synchronous]] with the [`IReader<TRow>`](https://kevin-montrose.github.io/Cesil/api/Cesil.IReader-1.html) interface, Cesil supports:
 
- - [`ReadOnlySequence<byte>`](https://docs.microsoft.com/en-us/dotnet/api/system.buffers.readonlysequence-1?view=netcore-3.0) with an accompanying [`Encoding`](https://docs.microsoft.com/en-us/dotnet/api/system.text.encoding?view=netcore-3.0)
- - [`ReadOnlySequence<char>`](https://docs.microsoft.com/en-us/dotnet/api/system.buffers.readonlysequence-1?view=netcore-3.0)
- - [`TextReader`](https://docs.microsoft.com/en-us/dotnet/api/system.io.textreader?view=netcore-3.0)
+ - [`ReadOnlySequence<byte>`](https://docs.microsoft.com/en-us/dotnet/api/system.buffers.readonlysequence-1?view=net-5.0) with an accompanying [`Encoding`](https://docs.microsoft.com/en-us/dotnet/api/system.text.encoding?view=net-5.0)
+ - [`ReadOnlySequence<char>`](https://docs.microsoft.com/en-us/dotnet/api/system.buffers.readonlysequence-1?view=net-5.0)
+ - [`TextReader`](https://docs.microsoft.com/en-us/dotnet/api/system.io.textreader?view=net-5.0)
 
 For [[asynchronously reading|Reading#asynchronous]] with the [`IAsyncReader<TRow>`](https://kevin-montrose.github.io/Cesil/api/Cesil.IAsyncReader-1.html) interface, Cesil supports:
 
- - [`PipeReader`](https://docs.microsoft.com/en-us/dotnet/api/system.io.pipelines.pipereader?view=dotnet-plat-ext-3.0) with an accompanying [`Encoding`](https://docs.microsoft.com/en-us/dotnet/api/system.text.encoding?view=netcore-3.0)
- - [`TextReader`](https://docs.microsoft.com/en-us/dotnet/api/system.io.textreader?view=netcore-3.0)
+ - [`PipeReader`](https://docs.microsoft.com/en-us/dotnet/api/system.io.pipelines.pipereader?view=dotnet-plat-ext-3.0) with an accompanying [`Encoding`](https://docs.microsoft.com/en-us/dotnet/api/system.text.encoding?view=net-5.0)
+ - [`TextReader`](https://docs.microsoft.com/en-us/dotnet/api/system.io.textreader?view=net-5.0)
 
 For [[synchronously writing|Writing#synchronous]] with the [`IWriter<TRow>`](https://kevin-montrose.github.io/Cesil/api/Cesil.IWriter-1.html) interface, Cesil supports:
 
- - [`IBufferWriter<byte>`](https://docs.microsoft.com/en-us/dotnet/api/system.buffers.ibufferwriter-1?view=netcore-3.0) with an accompanying [`Encoding`](https://docs.microsoft.com/en-us/dotnet/api/system.text.encoding?view=netcore-3.0)
- - [`IBufferWriter<char>`](https://docs.microsoft.com/en-us/dotnet/api/system.buffers.ibufferwriter-1?view=netcore-3.0)
- - [`TextWriter`](https://docs.microsoft.com/en-us/dotnet/api/system.io.textwriter?view=netcore-3.0)
+ - [`IBufferWriter<byte>`](https://docs.microsoft.com/en-us/dotnet/api/system.buffers.ibufferwriter-1?view=net-5.0) with an accompanying [`Encoding`](https://docs.microsoft.com/en-us/dotnet/api/system.text.encoding?view=net-5.0)
+ - [`IBufferWriter<char>`](https://docs.microsoft.com/en-us/dotnet/api/system.buffers.ibufferwriter-1?view=net-5.0)
+ - [`TextWriter`](https://docs.microsoft.com/en-us/dotnet/api/system.io.textwriter?view=net-5.0)
 
 For [[asynchronously writing|Writing#asynchronous]] with the [`IAsyncWriter<TRow>`](https://kevin-montrose.github.io/Cesil/api/Cesil.IAsyncWriter-1.html) interface, Cesil supports:
 
- - [`PipeWriter`](https://docs.microsoft.com/en-us/dotnet/api/system.io.pipelines.pipewriter?view=dotnet-plat-ext-3.0) with an accompanying [`Encoding`](https://docs.microsoft.com/en-us/dotnet/api/system.text.encoding?view=netcore-3.0)
- - [`TextWriter`](https://docs.microsoft.com/en-us/dotnet/api/system.io.textwriter?view=netcore-3.0)
+ - [`PipeWriter`](https://docs.microsoft.com/en-us/dotnet/api/system.io.pipelines.pipewriter?view=dotnet-plat-ext-3.0) with an accompanying [`Encoding`](https://docs.microsoft.com/en-us/dotnet/api/system.text.encoding?view=net-5.0)
+ - [`TextWriter`](https://docs.microsoft.com/en-us/dotnet/api/system.io.textwriter?view=net-5.0)
 
 <a name="customization" />
 
@@ -229,7 +229,7 @@ By default when dealing with concrete types, Cesil will use [`Options.Default`](
  - Types are (de)serialized in keeping with "normal" .NET conventions
    * This is covered in more detail in [[the Default Type Describer|Default Type Describer]]
  - The final row will NOT be terminated with a new line when writing
- - Allocations come out of [`MemoryPool<char>.Shared`](https://docs.microsoft.com/en-us/dotnet/api/system.buffers.memorypool-1.shared?view=netcore-3.0)
+ - Allocations come out of [`MemoryPool<char>.Shared`](https://docs.microsoft.com/en-us/dotnet/api/system.buffers.memorypool-1.shared?view=net-5.0)
  - Comments are not supported
  - Write buffering is enabled, but no size hint is given
  - Read buffering (which is always enabled) is not given a size hint
@@ -250,9 +250,9 @@ You can read more about what Cesil considers [["normal" here|Default Type Descri
 
  - Requires any constructed types have a parameter-less constructor
  - Public properties are (de)serialized, provided they have public setters (for reading) and getters (for writing), and their type has a [[default formatter|Default Formatters]] and a [[default parser|Default Parsers]].
- - Any properties or fields with [`DataMemberAttribute`](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.serialization.datamemberattribute?view=netcore-3.0) are (de)serialized, subject to the same setter/getter and type rules as above
- - Name, Order, and IsRequired on [`DataMemberAtribute`](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.serialization.datamemberattribute?view=netcore-3.0) are respected
- - Any properties or fields with [`IgnoreDataMemberAttribute`](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.serialization.ignoredatamemberattribute?view=netcore-3.0) are ignored
+ - Any properties or fields with [`DataMemberAttribute`](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.serialization.datamemberattribute?view=net-5.0) are (de)serialized, subject to the same setter/getter and type rules as above
+ - Name, Order, and IsRequired on [`DataMemberAtribute`](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.serialization.datamemberattribute?view=net-5.0) are respected
+ - Any properties or fields with [`IgnoreDataMemberAttribute`](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.serialization.ignoredatamemberattribute?view=net-5.0) are ignored
  - `ShouldSerializeXXX()` and `ResetXXX()` methods are discovered and used for (de)serialized properties
 
 The above behavior applies to concrete types, when (de)serializing in a dynamic context Cesil falls back to that behavior for types that don't participate in the Dynamic Language Runtime.

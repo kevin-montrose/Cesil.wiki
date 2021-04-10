@@ -40,7 +40,7 @@ Files may be organized into directories, grouping common functions together.
 Cesil's code is organized into the following directory structure:
  - **Cesil** - project for the main Cesil library
    + **Common** - helper and utility classes used across Cesil
-     - **Attributes** - various [`Attribute`](https://docs.microsoft.com/en-us/dotnet/api/system.attribute?view=netcore-3.0) classes, mostly used for public interface tests
+     - **Attributes** - various [`Attribute`](https://docs.microsoft.com/en-us/dotnet/api/system.attribute?view=net-5.0) classes, mostly used for public interface tests
    + **Configuration** - classes for building [[Options|Options]] and creating [`IBoundConfiguration<TRow>`](https://kevin-montrose.github.io/Cesil/api/Cesil.IBoundConfiguration-1.html)
    + **Context** - classes for creating [[Contexts|Contexts]]
    + **Interface** - definitions of the major public interfaces for [[Reading|Reading]], [[Writing|Writing]], and [[Convenience Utilities|Convenience Utilities]]

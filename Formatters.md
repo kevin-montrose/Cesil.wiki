@@ -36,7 +36,7 @@ If a delegate backed [`Formatter`](https://kevin-montrose.github.io/Cesil/api/Ce
 
 ## Methods
 
-Any static [`MethodInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.methodinfo?view=netcore-3.0) that exposes the same interface as [`FormatterDelegate<TValue>`](https://kevin-montrose.github.io/Cesil/api/Cesil.FormatterDelegate-1.html) can back a [`Formatter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Formatter.html).
+Any static [`MethodInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.methodinfo?view=net-5.0) that exposes the same interface as [`FormatterDelegate<TValue>`](https://kevin-montrose.github.io/Cesil/api/Cesil.FormatterDelegate-1.html) can back a [`Formatter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Formatter.html).
 
 Concretely, the method must:
 
@@ -45,7 +45,7 @@ Concretely, the method must:
  - have 3 parameters
    - The first parameter can be any type
    - The second parameter must be [`in WriteContext`](https://kevin-montrose.github.io/Cesil/api/Cesil.WriteContext.html)
-   - The third parameter must be [`IBufferWriter<char>`](https://docs.microsoft.com/en-us/dotnet/api/system.buffers.ibufferwriter-1?view=netcore-3.0)
+   - The third parameter must be [`IBufferWriter<char>`](https://docs.microsoft.com/en-us/dotnet/api/system.buffers.ibufferwriter-1?view=net-5.0)
 
 If a method backed [`Formatter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Formatter.html) returns `false`, the [`Formatter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Formatter.html) configured by [`Else(Formatter)`](https://kevin-montrose.github.io/Cesil/api/Cesil.Formatter.html#Cesil_Formatter_Else_Cesil_Formatter_) (if any) will be tried next.
 
@@ -65,7 +65,7 @@ These [`Formatters`](https://kevin-montrose.github.io/Cesil/api/Cesil.Formatter.
 
 To try another [`Formatter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Formatter.html) after one fails, you chain them with the [`Else(Formatter)`](https://kevin-montrose.github.io/Cesil/api/Cesil.Formatter.html#Cesil_Formatter_Else_Cesil_Formatter_) method.  [`Else(Formatter)`](https://kevin-montrose.github.io/Cesil/api/Cesil.Formatter.html#Cesil_Formatter_Else_Cesil_Formatter_) specifies which [`Formatter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Formatter.html) to try if the current one fails.
 
-In order to support this behavior, a failing [`Formatter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Formatter.html) must not write to the [`IBufferWriter<char>`](https://docs.microsoft.com/en-us/dotnet/api/system.buffers.ibufferwriter-1?view=netcore-3.0).  Requesting a `Span<char>` or `Memory<char>` does not count as a write, [`Advance(int)`](https://docs.microsoft.com/en-us/dotnet/api/system.buffers.ibufferwriter-1.advance?view=netcore-3.0#System_Buffers_IBufferWriter_1_Advance_System_Int32_) "commits" to writing.  Be aware of helper methods that call [`Advance(int)`](https://docs.microsoft.com/en-us/dotnet/api/system.buffers.ibufferwriter-1.advance?view=netcore-3.0#System_Buffers_IBufferWriter_1_Advance_System_Int32_) internally, as they may write even in a failure case.
+In order to support this behavior, a failing [`Formatter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Formatter.html) must not write to the [`IBufferWriter<char>`](https://docs.microsoft.com/en-us/dotnet/api/system.buffers.ibufferwriter-1?view=net-5.0).  Requesting a `Span<char>` or `Memory<char>` does not count as a write, [`Advance(int)`](https://docs.microsoft.com/en-us/dotnet/api/system.buffers.ibufferwriter-1.advance?view=net-5.0#System_Buffers_IBufferWriter_1_Advance_System_Int32_) "commits" to writing.  Be aware of helper methods that call [`Advance(int)`](https://docs.microsoft.com/en-us/dotnet/api/system.buffers.ibufferwriter-1.advance?view=net-5.0#System_Buffers_IBufferWriter_1_Advance_System_Int32_) internally, as they may write even in a failure case.
 
 [`Else(Formatter)`](https://kevin-montrose.github.io/Cesil/api/Cesil.Formatter.html#Cesil_Formatter_Else_Cesil_Formatter_) returns a new [`Formatter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Formatter.html), the original is not modified.
 
@@ -75,4 +75,4 @@ If a [`Formatter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Formatter.ht
 
 # Explicit Casts
 
-Cesil provides [explicit casts](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/conversions#explicit-conversions) of [`MethodInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.methodinfo?view=netcore-3.0), and [`Delegate`](https://docs.microsoft.com/en-us/dotnet/api/system.delegate?view=netcore-3.0) to [`Formatter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Formatter.html).  These are roughly equivalent to calling the static `ForXXX(...)` methods on [`Formatter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Formatter.html), but differ by allowing `null`  values.
+Cesil provides [explicit casts](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/conversions#explicit-conversions) of [`MethodInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.methodinfo?view=net-5.0), and [`Delegate`](https://docs.microsoft.com/en-us/dotnet/api/system.delegate?view=net-5.0) to [`Formatter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Formatter.html).  These are roughly equivalent to calling the static `ForXXX(...)` methods on [`Formatter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Formatter.html), but differ by allowing `null`  values.

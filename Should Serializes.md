@@ -39,7 +39,7 @@ Cesil provides [`StaticShouldSerializeDelegate`](https://kevin-montrose.github.i
 
 ## Methods
 
-A [`ShouldSerialize`](https://kevin-montrose.github.io/Cesil/api/Cesil.ShouldSerialize.html) can be backed by many different kinds of [`MethodInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.methodinfo?view=netcore-3.0).
+A [`ShouldSerialize`](https://kevin-montrose.github.io/Cesil/api/Cesil.ShouldSerialize.html) can be backed by many different kinds of [`MethodInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.methodinfo?view=net-5.0).
 
 All supported methods must have a boolean return.
 
@@ -55,10 +55,10 @@ An instance method must:
  - be on the row type and take zero parameters or
  - be on the row type and take one parameter of type [`in WriteContext`](https://kevin-montrose.github.io/Cesil/api/Cesil.WriteContext.html)
 
-Use the [`ShouldSerialize.ForMethod(MethodInfo)`](https://kevin-montrose.github.io/Cesil/api/Cesil.ShouldSerialize.html#Cesil_ShouldSerialize_ForMethod_MethodInfo_) method to create a [`ShouldSerialize`](https://kevin-montrose.github.io/Cesil/api/Cesil.ShouldSerialize.html) backed by a method.  You can also explicitly cast any [`MethodInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.methodinfo?view=netcore-3.0) to a [`ShouldSerialize`](https://kevin-montrose.github.io/Cesil/api/Cesil.ShouldSerialize.html), provided it follows the above rules.
+Use the [`ShouldSerialize.ForMethod(MethodInfo)`](https://kevin-montrose.github.io/Cesil/api/Cesil.ShouldSerialize.html#Cesil_ShouldSerialize_ForMethod_MethodInfo_) method to create a [`ShouldSerialize`](https://kevin-montrose.github.io/Cesil/api/Cesil.ShouldSerialize.html) backed by a method.  You can also explicitly cast any [`MethodInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.methodinfo?view=net-5.0) to a [`ShouldSerialize`](https://kevin-montrose.github.io/Cesil/api/Cesil.ShouldSerialize.html), provided it follows the above rules.
 
 <a name="casts" />
 
 # Explicit Casts
 
-Cesil provides [explicit casts](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/conversions#explicit-conversions) of [`MethodInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.methodinfo?view=netcore-3.0), and [`Delegate`](https://docs.microsoft.com/en-us/dotnet/api/system.delegate?view=netcore-3.0) to [`ShouldSerialize`](https://kevin-montrose.github.io/Cesil/api/Cesil.ShouldSerialize.html).  These are roughly equivalent to calling the static `ForXXX(...)` methods on [`ShouldSerialize`](https://kevin-montrose.github.io/Cesil/api/Cesil.ShouldSerialize.html), but differ by allowing `null`  values.
+Cesil provides [explicit casts](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/conversions#explicit-conversions) of [`MethodInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.methodinfo?view=net-5.0), and [`Delegate`](https://docs.microsoft.com/en-us/dotnet/api/system.delegate?view=net-5.0) to [`ShouldSerialize`](https://kevin-montrose.github.io/Cesil/api/Cesil.ShouldSerialize.html).  These are roughly equivalent to calling the static `ForXXX(...)` methods on [`ShouldSerialize`](https://kevin-montrose.github.io/Cesil/api/Cesil.ShouldSerialize.html), but differ by allowing `null`  values.

@@ -57,11 +57,11 @@ Controlling static serialization is done with the [`EnumerateMembersToSerialize(
 
 The `DefaultTypeDescriber` serializes all:
 
- - public instance properties, or field and properties with the [`DataMemberAttribute`](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.serialization.datamemberattribute?view=netcore-3.0)
+ - public instance properties, or field and properties with the [`DataMemberAttribute`](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.serialization.datamemberattribute?view=net-5.0)
    * without parameters
    * with getters
    * with non-void return type that have a default [`Formatter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Formatter.html)
-   * unless decorated with [`IgnoreDataMember`](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.serialization.ignoredatamemberattribute?view=netcore-3.0)
+   * unless decorated with [`IgnoreDataMember`](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.serialization.ignoredatamemberattribute?view=net-5.0)
 
 This behavior can be customized by overriding [`ShouldSerialize(TypeInfo, PropertyInfo)`](https://kevin-montrose.github.io/Cesil/api/Cesil.DefaultTypeDescriber.html#Cesil_DefaultTypeDescriber_ShouldSerialize_TypeInfo_PropertyInfo_) and/or [`ShouldSerialize(TypeInfo, FieldInfo)`](https://kevin-montrose.github.io/Cesil/api/Cesil.DefaultTypeDescriber.html#Cesil_DefaultTypeDescriber_ShouldSerialize_TypeInfo_FieldInfo_).
 
@@ -77,7 +77,7 @@ This behavior can be customized by overriding [`GetGetter(TypeInfo, PropertyInfo
 
 ## Naming Columns
 
-Each member is given their source name, unless they are decorated with a [`DataMemberAttribute`](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.serialization.datamemberattribute?view=netcore-3.0) with a non-null [`Name`](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.serialization.datamemberattribute.name?view=netcore-3.0).
+Each member is given their source name, unless they are decorated with a [`DataMemberAttribute`](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.serialization.datamemberattribute?view=net-5.0) with a non-null [`Name`](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.serialization.datamemberattribute.name?view=net-5.0).
 
 This behavior can be customized by overriding [`GetSerializationName(TypeInfo, PropertyInfo)`](https://kevin-montrose.github.io/Cesil/api/Cesil.DefaultTypeDescriber.html#Cesil_DefaultTypeDescriber_GetSerializationName_TypeInfo_PropertyInfo_) and/or [`GetSerializationName(TypeInfo, FieldInfo)`](https://kevin-montrose.github.io/Cesil/api/Cesil.DefaultTypeDescriber.html#Cesil_DefaultTypeDescriber_GetSerializationName_TypeInfo_FieldInfo_).
 
@@ -107,7 +107,7 @@ This behavior can be customized by overriding [`GetFormatter(TypeInfo, PropertyI
 
 ## Ordering
 
-If a member has an explicit [`[DataMemberAttribute]`](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.serialization.datamemberattribute?view=netcore-3.0) with an [`Order`](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.serialization.datamemberattribute.order?view=netcore-3.0), != -1 that is respected.
+If a member has an explicit [`[DataMemberAttribute]`](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.serialization.datamemberattribute?view=net-5.0) with an [`Order`](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.serialization.datamemberattribute.order?view=net-5.0), != -1 that is respected.
 
 If these is a mix of explicit orders and null orders, members with explicit orders are moved to the front.
 
@@ -121,7 +121,7 @@ This behavior can be customized by overriding [`GetOrder(TypeInfo, PropertyInfo)
 
 By default, any selected member's value will always be written.
 
-If a member has been decorated with [`[DataMemberAttribute]`](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.serialization.datamemberattribute?view=netcore-3.0) and a has [`EmitDefaultValue`](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.serialization.datamemberattribute.emitdefaultvalue?view=netcore-3.0) set to `false` then the default value of a member will not be written.
+If a member has been decorated with [`[DataMemberAttribute]`](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.serialization.datamemberattribute?view=net-5.0) and a has [`EmitDefaultValue`](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.serialization.datamemberattribute.emitdefaultvalue?view=net-5.0) set to `false` then the default value of a member will not be written.
 
 The default value for any reference type is `null`, and for value types is either 0 or (for user defined structs) a struct having all it's fields set to their default values.
 
@@ -147,10 +147,10 @@ This behavior can be customized by overriding [`GetInstanceProvider(TypeInfo)`](
 
 The `DefaultTypeDescriber` deserializes all:
 
- - public instance properties, or field and properties with the [`DataMemberAttribute`](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.serialization.datamemberattribute?view=netcore-3.0)
+ - public instance properties, or field and properties with the [`DataMemberAttribute`](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.serialization.datamemberattribute?view=net-5.0)
    * with setters that take a single parameter
    * with property type that have a default [`Parser`](https://kevin-montrose.github.io/Cesil/api/Cesil.Parser.html)
-   * unless decorated with [`IgnoreDataMember`](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.serialization.ignoredatamemberattribute?view=netcore-3.0)
+   * unless decorated with [`IgnoreDataMember`](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.serialization.ignoredatamemberattribute?view=net-5.0)
 
 This behavior can be customized by overriding [`ShouldDeserialize(TypeInfo, PropertyInfo)`](https://kevin-montrose.github.io/Cesil/api/Cesil.DefaultTypeDescriber.html#Cesil_DefaultTypeDescriber_ShouldDeserialize_TypeInfo_PropertyInfo_) and/or [`ShouldDeserialize(TypeInfo, FieldInfo)`](https://kevin-montrose.github.io/Cesil/api/Cesil.DefaultTypeDescriber.html#Cesil_DefaultTypeDescriber_ShouldDeserialize_TypeInfo_FieldInfo_).
 
@@ -182,7 +182,7 @@ Otherwise, ordering logical is identical to (and shared with) [serializing logic
 
 ## Required Members
 
-If a member is decorated with a [`DataMemberAttribute`](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.serialization.datamemberattribute?view=netcore-3.0) with `IsRequired` set to true, then a member is required during deserialization.
+If a member is decorated with a [`DataMemberAttribute`](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.serialization.datamemberattribute?view=net-5.0) with `IsRequired` set to true, then a member is required during deserialization.
 
 If a member is required then, if a cell is empty, an exception will be thrown rather than leaving the member set to it's default value.
 
@@ -223,7 +223,7 @@ The kind of value will influence exact behavior, as documented below.  Generally
 
 ## Enumerating Members
 
-For DLR types (kind #1 above), [`DynamicMetaObject.GetDynamicMemberNames()`](https://docs.microsoft.com/en-us/dotnet/api/system.dynamic.dynamicmetaobject.getdynamicmembernames?view=netcore-3.0) will be used to enumerate members unless a type is "well known" in which case a faster, but logically equivalent, alternative will be used.
+For DLR types (kind #1 above), [`DynamicMetaObject.GetDynamicMemberNames()`](https://docs.microsoft.com/en-us/dotnet/api/system.dynamic.dynamicmetaobject.getdynamicmembernames?view=net-5.0) will be used to enumerate members unless a type is "well known" in which case a faster, but logically equivalent, alternative will be used.
 
 For all other types (kind #2 above), [`EnumerateMembersToSerialize`](https://kevin-montrose.github.io/Cesil/api/Cesil.DefaultTypeDescriber.html#Cesil_DefaultTypeDescriber_EnumerateMembersToSerialize_TypeInfo_) will be used to discover members.
 
@@ -263,18 +263,20 @@ When working with dynamic deserialization, no customization is done at "read tim
 
 The `DefaultTypeDescriber` supports converting `dynamic` rows to:
 
- - [`ValueTuple`](https://docs.microsoft.com/en-us/dotnet/api/system.valuetuple?view=netcore-3.0)
+ - [`ValueTuple`](https://docs.microsoft.com/en-us/dotnet/api/system.valuetuple?view=net-5.0)
    * Any arity is supported
- - [`Tuple`](https://docs.microsoft.com/en-us/dotnet/api/system.tuple?view=netcore-3.0)
+ - [`Tuple`](https://docs.microsoft.com/en-us/dotnet/api/system.tuple?view=net-5.0)
    * Any arity is supported
- - [`IEnumerable<T>`](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1?view=netcore-3.0)
+ - [`IEnumerable<T>`](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1?view=net-5.0)
    * Assuming all cells can be converted to `T`
- - [`IEnumerable`](https://docs.microsoft.com/en-us/dotnet/api/system.collections.ienumerable?view=netcore-3.0)
+ - [`IEnumerable`](https://docs.microsoft.com/en-us/dotnet/api/system.collections.ienumerable?view=net-5.0)
  - Any custom type with a constructor of the same arity as the row
    * Assumes the cells in the row are in the same order as the constructor parameters, and can be converted to the parameter types
  - Any custom type with a zero-parameter constructor
    * Assumes that all the cells in the row are in named columns
    * Any properties (public, non-public, static, or instance) that share a name with a column will be assigned the matching cell value
+ - `record` types, assuming the row's cells can be converted to invoke it's default constructor
+   * Other public properties on a `record` will also be set if possible, but are treated as optional
 
 This behavior can be customized by overriding [`GetCellsForDynamicRow(WriteContext, dynamic, Span<DynamicCellValue>)`](https://kevin-montrose.github.io/Cesil/api/Cesil.DefaultTypeDescriber.html#Cesil_DefaultTypeDescriber_GetCellsForDynamicRow_Cesil_WriteContext__System_Object_Span_Cesil_DynamicCellValue__).
 
@@ -284,8 +286,8 @@ This behavior can be customized by overriding [`GetCellsForDynamicRow(WriteConte
 
 When converting individual cells, `DefaultTypeDescriber` will use a [`Parser`](https://kevin-montrose.github.io/Cesil/api/Cesil.Parser.html) backed by:
 
- - a one parameter constructor for the target type, taking [`ReadOnlySpan<char>`](https://docs.microsoft.com/en-us/dotnet/api/system.readonlyspan-1?view=netcore-3.0)
- - a two parameter constructor for the target type, taking [`ReadOnlySpan<char>`](https://docs.microsoft.com/en-us/dotnet/api/system.readonlyspan-1?view=netcore-3.0) and [`in ReadContext`](https://kevin-montrose.github.io/Cesil/api/Cesil.ReadContext.html)
+ - a one parameter constructor for the target type, taking [`ReadOnlySpan<char>`](https://docs.microsoft.com/en-us/dotnet/api/system.readonlyspan-1?view=net-5.0)
+ - a two parameter constructor for the target type, taking [`ReadOnlySpan<char>`](https://docs.microsoft.com/en-us/dotnet/api/system.readonlyspan-1?view=net-5.0) and [`in ReadContext`](https://kevin-montrose.github.io/Cesil/api/Cesil.ReadContext.html)
  - the parser returned by [`Parser.GetDefaultParser(TypeInfo)`](https://kevin-montrose.github.io/Cesil/api/Cesil.Parser.html#Cesil_Parser_GetDefault_TypeInfo_)
 
 This behavior can be customized by overriding [`GetDynamicCellParserFor(in ReadContext, IEnumerable<ColumnIdentifier>, TypeInfo)`](https://kevin-montrose.github.io/Cesil/api/Cesil.DefaultTypeDescriber.html#Cesil_DefaultTypeDescriber_GetDynamicCellParserFor_Cesil_ReadContext__TypeInfo_).
@@ -315,7 +317,7 @@ you can instead do the following:
 CesilUtils.Enumerate<int>(/* some reader */);  // CesilUtils defaults to the DefaultTypeDescriber
 ```
 
-Without a wrapper type column names become implicit - the `DefaultTypeDescriber` will assign a name based on the row type.  The name chosen will be is either the value of [`TypeInfo.Name`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.typeinfo?view=netcore-3.0), or that value prefixed with `"Nullable"` if the type is a [`Nullable<T>`](https://docs.microsoft.com/en-us/dotnet/api/system.nullable-1?view=netcore-3.0).  For example, `string` becomes `"String"` and `int?` becomes `"NullableInt32"`.
+Without a wrapper type column names become implicit - the `DefaultTypeDescriber` will assign a name based on the row type.  The name chosen will be is either the value of [`TypeInfo.Name`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.typeinfo?view=net-5.0), or that value prefixed with `"Nullable"` if the type is a [`Nullable<T>`](https://docs.microsoft.com/en-us/dotnet/api/system.nullable-1?view=net-5.0).  For example, `string` becomes `"String"` and `int?` becomes `"NullableInt32"`.
 
 A type is considered well known if it has a [[Default Parser|Default Parsers]] or [[Default Formatter|Default Formatters]].
 

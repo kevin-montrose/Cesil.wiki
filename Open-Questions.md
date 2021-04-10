@@ -24,13 +24,13 @@ A number of pieces in Cesil's design are still "up for debate" while it is pre-1
 
 <a name="typeinfo" />
 
-## [`TypeInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.typeinfo?view=netcore-3.0) VS [`Type`](https://docs.microsoft.com/en-us/dotnet/api/system.type?view=netcore-3.0)
+## [`TypeInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.typeinfo?view=net-5.0) VS [`Type`](https://docs.microsoft.com/en-us/dotnet/api/system.type?view=net-5.0)
 
-For configuration purposes Cesil uses the [`TypeInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.typeinfo?view=netcore-3.0) class in preference of the [`Type`](https://docs.microsoft.com/en-us/dotnet/api/system.type?view=netcore-3.0) class.  [`TypeInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.typeinfo?view=netcore-3.0) is newer, and lacks a number of historical "mistakes" of [`Type`](https://docs.microsoft.com/en-us/dotnet/api/system.type?view=netcore-3.0) like array returns.
+For configuration purposes Cesil uses the [`TypeInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.typeinfo?view=net-5.0) class in preference of the [`Type`](https://docs.microsoft.com/en-us/dotnet/api/system.type?view=net-5.0) class.  [`TypeInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.typeinfo?view=net-5.0) is newer, and lacks a number of historical "mistakes" of [`Type`](https://docs.microsoft.com/en-us/dotnet/api/system.type?view=net-5.0) like array returns.
 
-That said, [`TypeInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.typeinfo?view=netcore-3.0) requires extra calisthenics to use.
+That said, [`TypeInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.typeinfo?view=net-5.0) requires extra calisthenics to use.
 
-The open question is: Should Cesil interfaces use [`TypeInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.typeinfo?view=netcore-3.0), [`Type`](https://docs.microsoft.com/en-us/dotnet/api/system.type?view=netcore-3.0), or something else (perhaps both)?
+The open question is: Should Cesil interfaces use [`TypeInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.typeinfo?view=net-5.0), [`Type`](https://docs.microsoft.com/en-us/dotnet/api/system.type?view=net-5.0), or something else (perhaps both)?
 
 <a name="delegates" />
 
@@ -70,28 +70,28 @@ The open question is: Should all wrapper types in Cesil have a `GetDefault(...)`
 
 Cesil has built in support for parsing and formatting:
  - Enums, including `[Flags]`
- - [`string`](https://docs.microsoft.com/en-us/dotnet/api/system.string?view=netcore-3.0)
- - [`Version`](https://docs.microsoft.com/en-us/dotnet/api/system.version?view=netcore-3.0)
- - [`bool`](https://docs.microsoft.com/en-us/dotnet/api/system.boolean?view=netcore-3.0)
- - [`char`](https://docs.microsoft.com/en-us/dotnet/api/system.char?view=netcore-3.0)
- - [`DateTime`](https://docs.microsoft.com/en-us/dotnet/api/system.datetime?view=netcore-3.0)
- - [`DateTimeOffset`](https://docs.microsoft.com/en-us/dotnet/api/system.datetimeoffset?view=netcore-3.0)
- - [`byte`](https://docs.microsoft.com/en-us/dotnet/api/system.byte?view=netcore-3.0)
- - [`sbyte`](https://docs.microsoft.com/en-us/dotnet/api/system.sbyte?view=netcore-3.0)
- - [`short`](https://docs.microsoft.com/en-us/dotnet/api/system.uint16?view=netcore-3.0)
- - [`ushort`](https://docs.microsoft.com/en-us/dotnet/api/system.int16?view=netcore-3.0)
- - [`int`](https://docs.microsoft.com/en-us/dotnet/api/system.int32?view=netcore-3.0)
- - [`uint`](https://docs.microsoft.com/en-us/dotnet/api/system.uint32?view=netcore-3.0)
- - [`long`](https://docs.microsoft.com/en-us/dotnet/api/system.int64?view=netcore-3.0)
- - [`ulong`](https://docs.microsoft.com/en-us/dotnet/api/system.uint64?view=netcore-3.0)
- - [`float`](https://docs.microsoft.com/en-us/dotnet/api/system.single?view=netcore-3.0)
- - [`double`](https://docs.microsoft.com/en-us/dotnet/api/system.double?view=netcore-3.0)
- - [`decimal`](https://docs.microsoft.com/en-us/dotnet/api/system.decimal?view=netcore-3.0)
- - [`Guid`](https://docs.microsoft.com/en-us/dotnet/api/system.guid?view=netcore-3.0)
- - [`TimeSpan`](https://docs.microsoft.com/en-us/dotnet/api/system.timespan?view=netcore-3.0)
- - [`Index`](https://docs.microsoft.com/en-us/dotnet/api/system.index?view=netcore-3.0)
- - [`Range`](https://docs.microsoft.com/en-us/dotnet/api/system.range?view=netcore-3.0)
- - [`Uri`](https://docs.microsoft.com/en-us/dotnet/api/system.uri?view=netcore-3.0)
+ - [`string`](https://docs.microsoft.com/en-us/dotnet/api/system.string?view=net-5.0)
+ - [`Version`](https://docs.microsoft.com/en-us/dotnet/api/system.version?view=net-5.0)
+ - [`bool`](https://docs.microsoft.com/en-us/dotnet/api/system.boolean?view=net-5.0)
+ - [`char`](https://docs.microsoft.com/en-us/dotnet/api/system.char?view=net-5.0)
+ - [`DateTime`](https://docs.microsoft.com/en-us/dotnet/api/system.datetime?view=net-5.0)
+ - [`DateTimeOffset`](https://docs.microsoft.com/en-us/dotnet/api/system.datetimeoffset?view=net-5.0)
+ - [`byte`](https://docs.microsoft.com/en-us/dotnet/api/system.byte?view=net-5.0)
+ - [`sbyte`](https://docs.microsoft.com/en-us/dotnet/api/system.sbyte?view=net-5.0)
+ - [`short`](https://docs.microsoft.com/en-us/dotnet/api/system.uint16?view=net-5.0)
+ - [`ushort`](https://docs.microsoft.com/en-us/dotnet/api/system.int16?view=net-5.0)
+ - [`int`](https://docs.microsoft.com/en-us/dotnet/api/system.int32?view=net-5.0)
+ - [`uint`](https://docs.microsoft.com/en-us/dotnet/api/system.uint32?view=net-5.0)
+ - [`long`](https://docs.microsoft.com/en-us/dotnet/api/system.int64?view=net-5.0)
+ - [`ulong`](https://docs.microsoft.com/en-us/dotnet/api/system.uint64?view=net-5.0)
+ - [`float`](https://docs.microsoft.com/en-us/dotnet/api/system.single?view=net-5.0)
+ - [`double`](https://docs.microsoft.com/en-us/dotnet/api/system.double?view=net-5.0)
+ - [`decimal`](https://docs.microsoft.com/en-us/dotnet/api/system.decimal?view=net-5.0)
+ - [`Guid`](https://docs.microsoft.com/en-us/dotnet/api/system.guid?view=net-5.0)
+ - [`TimeSpan`](https://docs.microsoft.com/en-us/dotnet/api/system.timespan?view=net-5.0)
+ - [`Index`](https://docs.microsoft.com/en-us/dotnet/api/system.index?view=net-5.0)
+ - [`Range`](https://docs.microsoft.com/en-us/dotnet/api/system.range?view=net-5.0)
+ - [`Uri`](https://docs.microsoft.com/en-us/dotnet/api/system.uri?view=net-5.0)
 
 The open question is: Are there any other types that Cesil should support by default?
 
@@ -100,13 +100,13 @@ The open question is: Are there any other types that Cesil should support by def
 ## Missing "Stream" Types
 
 Cesil supports reading from:
- - [`TextReader`](https://docs.microsoft.com/en-us/dotnet/api/system.io.textreader?view=netcore-3.0)
- - [`ReadOnlySequence<byte|char>`](https://docs.microsoft.com/en-us/dotnet/api/system.buffers.readonlysequence-1?view=netcore-3.0)
+ - [`TextReader`](https://docs.microsoft.com/en-us/dotnet/api/system.io.textreader?view=net-5.0)
+ - [`ReadOnlySequence<byte|char>`](https://docs.microsoft.com/en-us/dotnet/api/system.buffers.readonlysequence-1?view=net-5.0)
  - [`PipeReader`](https://docs.microsoft.com/en-us/dotnet/api/system.io.pipelines.pipereader?view=dotnet-plat-ext-3.0)
 
 Cesil supports writing to:
- - [`TextWriter`](https://docs.microsoft.com/en-us/dotnet/api/system.io.textwriter?view=netcore-3.0)
- - [`IBufferWriter<byte|char>`](https://docs.microsoft.com/en-us/dotnet/api/system.buffers.ibufferwriter-1?view=netcore-3.0)
+ - [`TextWriter`](https://docs.microsoft.com/en-us/dotnet/api/system.io.textwriter?view=net-5.0)
+ - [`IBufferWriter<byte|char>`](https://docs.microsoft.com/en-us/dotnet/api/system.buffers.ibufferwriter-1?view=net-5.0)
  - [`PipeWriter`](https://docs.microsoft.com/en-us/dotnet/api/system.io.pipelines.pipewriter?view=dotnet-plat-ext-3.0)
 
 The open question is: Are there any other "stream" types that Cesil should support reading from or writing to?

@@ -37,15 +37,15 @@ Cesil provides [`StaticGetterDelegate<TValue>`](https://kevin-montrose.github.io
 
 ## Fields
 
-Any [`FieldInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.fieldinfo?view=netcore-3.0) may back a [`Getter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Getter.html).  If it is an instance field, it must be on the row type or a type it is assignable to.
+Any [`FieldInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.fieldinfo?view=net-5.0) may back a [`Getter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Getter.html).  If it is an instance field, it must be on the row type or a type it is assignable to.
 
-Use the [`Getter.ForField(FieldInfo)`](https://kevin-montrose.github.io/Cesil/api/Cesil.Getter.html#Cesil_Getter_ForField_FieldInfo_) method to create a [`Getter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Getter.html) backed by a field.  You can also explicit cast any [`FieldInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.fieldinfo?view=netcore-3.0) to a [`Getter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Getter.html).
+Use the [`Getter.ForField(FieldInfo)`](https://kevin-montrose.github.io/Cesil/api/Cesil.Getter.html#Cesil_Getter_ForField_FieldInfo_) method to create a [`Getter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Getter.html) backed by a field.  You can also explicit cast any [`FieldInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.fieldinfo?view=net-5.0) to a [`Getter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Getter.html).
 
 <a name="methods" />
 
 ## Methods
 
-A [`Getter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Getter.html) can be backed by many different kinds of [`MethodInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.methodinfo?view=netcore-3.0).
+A [`Getter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Getter.html) can be backed by many different kinds of [`MethodInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.methodinfo?view=net-5.0).
 
 All supported methods must return a non-void value.
 
@@ -61,7 +61,7 @@ An instance method must:
  - be on the row type and have zero parameters
  - be on the row type and have a single parameter of `in WriteContext`
 
-Use the [`Getter.ForMethod(MethodInfo)`](https://kevin-montrose.github.io/Cesil/api/Cesil.Getter.html#Cesil_Getter_ForMethod_MethodInfo_) method to create a [`Getter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Getter.html) backed by a method.  You can also explicitly cast any [`MethodInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.methodinfo?view=netcore-3.0) to a [`Getter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Getter.html), provided it follows the above rules.
+Use the [`Getter.ForMethod(MethodInfo)`](https://kevin-montrose.github.io/Cesil/api/Cesil.Getter.html#Cesil_Getter_ForMethod_MethodInfo_) method to create a [`Getter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Getter.html) backed by a method.  You can also explicitly cast any [`MethodInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.methodinfo?view=net-5.0) to a [`Getter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Getter.html), provided it follows the above rules.
 
 <a name="properties" />
 
@@ -75,4 +75,4 @@ It is logically equivalent to passing a property's `get` method to [`Getter.ForM
 
 # Explicit Casts
 
-Cesil provides [explicit casts](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/conversions#explicit-conversions) of [`MethodInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.methodinfo?view=netcore-3.0), [`FieldInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.fieldinfo?view=netcore-3.0) and [`Delegate`](https://docs.microsoft.com/en-us/dotnet/api/system.delegate?view=netcore-3.0) to [`Getter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Getter.html).  These are roughly equivalent to calling the static `ForXXX(...)` methods on [`Getter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Getter.html), but differ by allowing `null`  values.
+Cesil provides [explicit casts](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/conversions#explicit-conversions) of [`MethodInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.methodinfo?view=net-5.0), [`FieldInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.fieldinfo?view=net-5.0) and [`Delegate`](https://docs.microsoft.com/en-us/dotnet/api/system.delegate?view=net-5.0) to [`Getter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Getter.html).  These are roughly equivalent to calling the static `ForXXX(...)` methods on [`Getter`](https://kevin-montrose.github.io/Cesil/api/Cesil.Getter.html), but differ by allowing `null`  values.

@@ -32,7 +32,7 @@ Then, for each row it writes, Cesil will:
     3. If the configured `EmitDefaultValue` == `EmitDefaultValue.No` and the value is default, Cesil will skip the remaining steps for this cell
        - For value types, the default value is an instance with all 0 fields
        - For reference types, the default value is `null`
-       - If the cell type implements [`IEquatable<T>`](https://docs.microsoft.com/en-us/dotnet/api/system.iequatable-1?view=netcore-3.0), [`Equals(T)`](https://docs.microsoft.com/en-us/dotnet/api/system.iequatable-1.equals?view=netcore-3.0#System_IEquatable_1_Equals__0_) is used to determine equality
+       - If the cell type implements [`IEquatable<T>`](https://docs.microsoft.com/en-us/dotnet/api/system.iequatable-1?view=net-5.0), [`Equals(T)`](https://docs.microsoft.com/en-us/dotnet/api/system.iequatable-1.equals?view=net-5.0#System_IEquatable_1_Equals__0_) is used to determine equality
     4. Call the configured [[Formatter|Formatters]] to write the cell value to the stream
 
 <a name="creating" />
@@ -44,9 +44,9 @@ Then, for each row it writes, Cesil will:
 These families of methods are:
 
  - `ForField(...)`
-   * Automatically discovers unspecified parameters by looking at the given [`FieldInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.fieldinfo?view=netcore-3.0)
+   * Automatically discovers unspecified parameters by looking at the given [`FieldInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.fieldinfo?view=net-5.0)
  - `ForProperty(...)`
-   * Automatically discovers unspecified parameters by looking at the given [`PropertyInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.propertyinfo?view=netcore-3.0)
+   * Automatically discovers unspecified parameters by looking at the given [`PropertyInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.propertyinfo?view=net-5.0)
 
 For each of these convenience methods, all parameters must be non-null.
 

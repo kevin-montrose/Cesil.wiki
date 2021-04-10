@@ -27,10 +27,10 @@ Delegates and methods return a `bool` value where `true` indicates success and `
 
 ## Constructors
 
-Two kinds of [`ConstructorInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.constructorinfo?view=netcore-3.0) can back a [`Parser`](https://kevin-montrose.github.io/Cesil/api/Cesil.Parser.html).
+Two kinds of [`ConstructorInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.constructorinfo?view=net-5.0) can back a [`Parser`](https://kevin-montrose.github.io/Cesil/api/Cesil.Parser.html).
 
- - [`ConstructorInfos`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.constructorinfo?view=netcore-3.0) that takes a single parameter of [`ReadOnlySpan<char>`](https://docs.microsoft.com/en-us/dotnet/api/system.readonlyspan-1?view=netcore-3.0)
- - [`ConstructorInfos`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.constructorinfo?view=netcore-3.0) that takes two parameters, the first being [`ReadOnlySpan<char>`](https://docs.microsoft.com/en-us/dotnet/api/system.readonlyspan-1?view=netcore-3.0) and the second [`in ReadContext`](https://kevin-montrose.github.io/Cesil/api/Cesil.ReadContext.html)
+ - [`ConstructorInfos`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.constructorinfo?view=net-5.0) that takes a single parameter of [`ReadOnlySpan<char>`](https://docs.microsoft.com/en-us/dotnet/api/system.readonlyspan-1?view=net-5.0)
+ - [`ConstructorInfos`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.constructorinfo?view=net-5.0) that takes two parameters, the first being [`ReadOnlySpan<char>`](https://docs.microsoft.com/en-us/dotnet/api/system.readonlyspan-1?view=net-5.0) and the second [`in ReadContext`](https://kevin-montrose.github.io/Cesil/api/Cesil.ReadContext.html)
 
 Constructors are assumed to never fail, and therefore will never fallback to another [`Parser`](https://kevin-montrose.github.io/Cesil/api/Cesil.Parser.html).  If a constructor is fallible, it should be wrapped in a method or delegate that detects failures and returns `false`.
 
@@ -48,18 +48,18 @@ If a delegate backed [`Parser`](https://kevin-montrose.github.io/Cesil/api/Cesil
 
 ## Methods
 
-Any static [`MethodInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.methodinfo?view=netcore-3.0) that exposes the same interface as [`ParserDelegate<TOutput>`](https://kevin-montrose.github.io/Cesil/api/Cesil.ParserDelegate-1.html) can back a [`Parser`](https://kevin-montrose.github.io/Cesil/api/Cesil.Parser.html).
+Any static [`MethodInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.methodinfo?view=net-5.0) that exposes the same interface as [`ParserDelegate<TOutput>`](https://kevin-montrose.github.io/Cesil/api/Cesil.ParserDelegate-1.html) can back a [`Parser`](https://kevin-montrose.github.io/Cesil/api/Cesil.Parser.html).
 
 Concretely, the method must:
 
  - be static
  - return a `bool`
  - have 3 parameters
-   - The first parameter must be [`ReadOnlySpan<char>`](https://docs.microsoft.com/en-us/dotnet/api/system.readonlyspan-1?view=netcore-3.0)
+   - The first parameter must be [`ReadOnlySpan<char>`](https://docs.microsoft.com/en-us/dotnet/api/system.readonlyspan-1?view=net-5.0)
    - The second parameter must be [`in ReadContext`](https://kevin-montrose.github.io/Cesil/api/Cesil.ReadContext.html)
    - The third parameter must be `out DesiredType`
 
-You can also explicitly cast any [`MethodInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.methodinfo?view=netcore-3.0) to [`Parser`](https://kevin-montrose.github.io/Cesil/api/Cesil.Parser.html), provided it is logically equivalent to [`ParserDelegate<TOutput>`](https://kevin-montrose.github.io/Cesil/api/Cesil.ParserDelegate-1.html).
+You can also explicitly cast any [`MethodInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.methodinfo?view=net-5.0) to [`Parser`](https://kevin-montrose.github.io/Cesil/api/Cesil.Parser.html), provided it is logically equivalent to [`ParserDelegate<TOutput>`](https://kevin-montrose.github.io/Cesil/api/Cesil.ParserDelegate-1.html).
 
 If a method backed [`Parser`](https://kevin-montrose.github.io/Cesil/api/Cesil.Parser.html) returns `false`, the [`Parser`](https://kevin-montrose.github.io/Cesil/api/Cesil.Parser.html) configured by [`Else(Parser)`](https://kevin-montrose.github.io/Cesil/api/Cesil.Parser.html#Cesil_Parser_Else_Cesil_Parser_) (if any) will be tried next.
 
@@ -87,4 +87,4 @@ If a [`Parser`](https://kevin-montrose.github.io/Cesil/api/Cesil.Parser.html) al
 
 # Explicit Casts
 
-Cesil provides [explicit casts](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/conversions#explicit-conversions) of [`MethodInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.methodinfo?view=netcore-3.0), [`ConstructorInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.constructorinfo?view=netcore-3.0) and [`Delegate`](https://docs.microsoft.com/en-us/dotnet/api/system.delegate?view=netcore-3.0) to [`Parser`](https://kevin-montrose.github.io/Cesil/api/Cesil.Parser.html).  These are roughly equivalent to calling the static `ForXXX(...)` methods on [`Parser`](https://kevin-montrose.github.io/Cesil/api/Cesil.Parser.html), but differ by allowing `null`  values.
+Cesil provides [explicit casts](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/conversions#explicit-conversions) of [`MethodInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.methodinfo?view=net-5.0), [`ConstructorInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.constructorinfo?view=net-5.0) and [`Delegate`](https://docs.microsoft.com/en-us/dotnet/api/system.delegate?view=net-5.0) to [`Parser`](https://kevin-montrose.github.io/Cesil/api/Cesil.Parser.html).  These are roughly equivalent to calling the static `ForXXX(...)` methods on [`Parser`](https://kevin-montrose.github.io/Cesil/api/Cesil.Parser.html), but differ by allowing `null`  values.

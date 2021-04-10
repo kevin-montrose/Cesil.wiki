@@ -3,7 +3,8 @@
  - [Introduction](#introduction)
  - [Available Options](#available-options)
    - [Value Separator](#value-separator)
-   - [Row Ending](#row-ending)
+   - [Read Row Ending](#read-row-ending)
+   - [Write Row Ending](#write-row-ending)
    - [Escaped Value Start And End](#escape-start-end)
    - [Escaped Value Escape Character](#escape-character)
    - [Read Header](#read-header)
@@ -47,18 +48,30 @@ For comma separated values (CSV) this is `,`, while for tab separated values (TS
 
 This option is required, and must not start with the same character as [`Escaped Value Start And End`](#escape-start-end) or [`Comment Character`](#comment-char)
 
-<a name="row-ending" />
+<a name="read-row-ending" />
 
-## Row Ending
+## Read Row Ending
 
-What character sequence ends a row, as a [`RowEnding`](https://kevin-montrose.github.io/Cesil/api/Cesil.RowEnding.html) - one of:
- - `RowEnding.CarriageReturn` (`\r`)
- - `RowEnding.LineFeed` (`\n`)
- - `RowEnding.CarriageReturnLineFeed` (`\r\n`).
+What character sequence ends a row, as a [`ReadRowEnding`](https://kevin-montrose.github.io/Cesil/api/Cesil.ReadRowEnding.html) - one of:
+ - `ReadRowEnding.CarriageReturn` (`\r`)
+ - `ReadRowEnding.LineFeed` (`\n`)
+ - `ReadRowEnding.CarriageReturnLineFeed` (`\r\n`).
+ - `ReadRowEnding.Detect`
 
-Typically this value is `RowEnding.CarriageReturnLineFeed`.
+Typically this value is `ReadRowEnding.Detect`.
 
-Cesil supports automatically detecting the row ending on a per [`IReader<T>`](https://kevin-montrose.github.io/Cesil/api/Cesil.IReader-1.html)/[`IAsyncReader<T>`](https://kevin-montrose.github.io/Cesil/api/Cesil.IAsyncReader-1.html) basis with `RowEnding.Detect`.
+This option is required.
+
+<a name="read-row-ending" />
+
+## Write Row Ending
+
+What character sequence ends a row, as a [`WriteRowEnding`](https://kevin-montrose.github.io/Cesil/api/Cesil.WriteRowEnding.html) - one of:
+ - `WriteRowEnding.CarriageReturn` (`\r`)
+ - `WriteRowEnding.LineFeed` (`\n`)
+ - `WriteRowEnding.CarriageReturnLineFeed` (`\r\n`).
+
+Typically this value is `WriteRowEnding.CarriageReturnLineFeed`.
 
 This option is required.
 
@@ -143,7 +156,7 @@ This option is required.
 
 The [`IMemoryPoolProvider`](https://kevin-montrose.github.io/Cesil/api/Cesil.IMemoryPoolProvider.html) Cesil will use during normal operations.
 
-While there are cases where Cesil still has to allocate "normally" (via `new` or similar), considerable effort is taken to avoid allocations.  For cases where temporary scratch space (including the buffers documented below) is needed, it is rented from [`MemoryPool<T>s`](https://docs.microsoft.com/en-us/dotnet/api/system.buffers.memorypool-1?view=netcore-3.0) obtained from the configured [`IMemoryPoolProvider`](https://kevin-montrose.github.io/Cesil/api/Cesil.IMemoryPoolProvider.html).
+While there are cases where Cesil still has to allocate "normally" (via `new` or similar), considerable effort is taken to avoid allocations.  For cases where temporary scratch space (including the buffers documented below) is needed, it is rented from [`MemoryPool<T>s`](https://docs.microsoft.com/en-us/dotnet/api/system.buffers.memorypool-1?view=net-5.0) obtained from the configured [`IMemoryPoolProvider`](https://kevin-montrose.github.io/Cesil/api/Cesil.IMemoryPoolProvider.html).
 
 This option is required.
 
@@ -193,7 +206,7 @@ This option is required.
 
 ## Whitespace Treatment
 
-How to handle whitespace encountered while reading rows, with a [`WhitespaceTreatments`](https://kevin-montrose.github.io/Cesil/api/Cesil.WhitespaceTreatments.html).  Whitespace is defined as any `char` for which [`Char.IsWhiteSpace(char)`](https://docs.microsoft.com/en-us/dotnet/api/system.char.iswhitespace?view=netcore-3.0) returns `true`.
+How to handle whitespace encountered while reading rows, with a [`WhitespaceTreatments`](https://kevin-montrose.github.io/Cesil/api/Cesil.WhitespaceTreatments.html).  Whitespace is defined as any `char` for which [`Char.IsWhiteSpace(char)`](https://docs.microsoft.com/en-us/dotnet/api/system.char.iswhitespace?view=net-5.0) returns `true`.
 
 This can be divided into two categories:
 
@@ -242,7 +255,7 @@ This option is required.
 
 # Building Options
 
-[`OptionBuilder`](https://kevin-montrose.github.io/Cesil/api/Cesil.OptionsBuilder.html) follows the [builder pattern](https://en.wikipedia.org/wiki/Builder_pattern), and in particular is patterned after .NET's [Immutable Collections](https://docs.microsoft.com/en-us/dotnet/api/system.collections.immutable?view=netcore-3.0).
+[`OptionBuilder`](https://kevin-montrose.github.io/Cesil/api/Cesil.OptionsBuilder.html) follows the [builder pattern](https://en.wikipedia.org/wiki/Builder_pattern), and in particular is patterned after .NET's [Immutable Collections](https://docs.microsoft.com/en-us/dotnet/api/system.collections.immutable?view=net-5.0).
 
 <a name="create-builder" />
 

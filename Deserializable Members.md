@@ -48,9 +48,9 @@ Then, for each row it reads, Cesil will:
 These families of methods are:
 
  - `ForField(...)`
-   * Automatically discovers unspecified parameters by looking at the given [`FieldInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.fieldinfo?view=netcore-3.0)
+   * Automatically discovers unspecified parameters by looking at the given [`FieldInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.fieldinfo?view=net-5.0)
  - `ForProperty(...)`
-   * Automatically discovers unspecified parameters by looking at the given [`PropertyInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.propertyinfo?view=netcore-3.0)
+   * Automatically discovers unspecified parameters by looking at the given [`PropertyInfo`](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.propertyinfo?view=net-5.0)
 
 For each of these convenience methods, all parameters must be non-null.
 
